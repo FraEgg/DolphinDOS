@@ -3,8 +3,8 @@
 
 Run from anywhere:  python3 tools/update_release.py [--manuals-en DIR] [--check]
 
-Copies the ROMs, the German manuals, the MS-Tools disk and the German notes into
-this repository, extracts the PRGs from the disk, writes CHECKSUMS.md5 and
+Copies the ROMs, the German manuals and the German notes into this repository,
+extracts the PRGs from the MS-Tools disk, builds the public disk from them, writes CHECKSUMS.md5 and
 CHECKSUMS.sha256, and reports what is out of date:
 
 - a German note changed after its English translation was made (docs/en stale);
@@ -26,7 +26,6 @@ import tempfile
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 ROOT = REPO.parent
-BUILDS = ROOT / 'Builds'
 # German development note -> name in docs/de and docs/en, with its git repository
 NOTES = {
     'firmware-source-notes.md': ('dd25', 'README.md'),
@@ -36,7 +35,9 @@ NOTES = {
 ROMS = ['1541DolphinDos26.bin', 'C1541_DOLPHINDOS26UL.bin', 'C64DolphinDos26.bin']
 MANUALS = {'DolphinDos26_Handbuch.pdf': 'DolphinDos26_Manual.pdf',
            'DolphinDos26UL_Handbuch.pdf': 'DolphinDos26UL_Manual.pdf'}
-PRGS = ['ms-status', 'ms-memtest512', 'ms-fastcopy512', 'ms-nibcopy512', 'ms-rs232']
+# MS-NIBCOPY512 is deliberately not published. The disk is rebuilt from scratch,
+# because deleting from a D64 leaves the data in its sectors.
+PRGS = ['ms-status', 'ms-memtest512', 'ms-fastcopy512', 'ms-rs232']
 STAMP = REPO / 'tools' / 'translated-from.json'
 
 
@@ -62,25 +63,28 @@ def git(repo, *args):
 
 
 def main():
+    global ROOT
     ap = argparse.ArgumentParser()
-    ap.add_argument('--manuals-en', default=str(BUILDS), help='folder with the English PDFs')
+    ap.add_argument('--manuals-en', help='folder with the English PDFs (default: Builds)')
     ap.add_argument('--check', action='store_true', help='report only, change nothing')
     ap.add_argument('--stamp-translations', action='store_true',
                     help='record the current German notes as translated (after updating docs/en)')
+    ap.add_argument('--root', default=str(ROOT), help='project folder with Builds, dd25, C64DD26, MS-Tools')
     a = ap.parse_args()
+    ROOT = pathlib.Path(a.root).resolve()
+    BUILDS = ROOT / 'Builds'
     bad = []
 
     for r in ROMS:
         copy(BUILDS / r, REPO / 'rom' / r, a.check, bad)
     for de, en in MANUALS.items():
         copy(BUILDS / de, REPO / 'manuals' / 'de' / de, a.check, bad)
-        src = pathlib.Path(a.manuals_en) / en
+        src = pathlib.Path(a.manuals_en or BUILDS) / en
         copy(src, REPO / 'manuals' / 'en' / en, a.check, bad)
         if src.exists() and (BUILDS / de).exists() and src.stat().st_mtime < (BUILDS / de).stat().st_mtime:
             bad.append('English manual older than German one: %s' % en)
 
     d64 = ROOT / 'MS-Tools' / 'ms-tools.d64'
-    copy(d64, REPO / 'ms-tools' / 'ms-tools.d64', a.check, bad)
     copy(BUILDS / 'RS232DRV-9800.prg', REPO / 'ms-tools' / 'prg' / 'RS232DRV-9800.prg', a.check, bad)
     with tempfile.TemporaryDirectory() as t:
         for name in PRGS:
@@ -88,6 +92,14 @@ def main():
             subprocess.run(['c1541', str(d64), '-read', name, str(out)],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
             copy(out, REPO / 'ms-tools' / 'prg' / (name.upper() + '.prg'), a.check, bad)
+        public = pathlib.Path(t) / 'ms-tools.d64'
+        cmd = ['c1541', '-format', 'ms-tools,26', 'd64', str(public)]
+        for name in PRGS:
+            cmd += ['-write', str(pathlib.Path(t) / (name + '.prg')), name]
+        subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+        if b'NIBCOPY' in public.read_bytes().upper():
+            bad.append('public disk still contains MS-NIBCOPY512')
+        copy(public, REPO / 'ms-tools' / 'ms-tools.d64', a.check, bad)
 
     stamps = json.loads(STAMP.read_text()) if STAMP.exists() else {}
     for name, (repo, path) in NOTES.items():
@@ -115,8 +127,9 @@ def main():
         files = ['C64DolphinDos26.bin', 'C1541_DOLPHINDOS26UL.bin']
         if 'UL' not in pdf.name:
             files.append('1541DolphinDos26.bin')
-        for f in [REPO / 'rom' / x for x in files] + [REPO / 'ms-tools' / 'ms-tools.d64']:
-            if f.exists() and hashlib.md5(f.read_bytes()).hexdigest() not in flat:
+        for f in [REPO / 'rom' / x for x in files]:
+            # table cells wrap long checksums in the PDF text, so compare the first 16 digits
+            if f.exists() and hashlib.md5(f.read_bytes()).hexdigest()[:16] not in flat:
                 bad.append('%s does not state the MD5 of %s' % (pdf.name, f.name))
 
     if not a.check:
