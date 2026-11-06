@@ -1,0 +1,13 @@
+# Documentation / Dokumentation
+
+| Topic / Thema | English | Deutsch |
+|---|---|---|
+| Multi-Speeder V3 manual / Handbuch | [PDF](../manuals/en/DolphinDos26_Manual.pdf) | [PDF](../manuals/de/DolphinDos26_Handbuch.pdf) |
+| C64 Ultimate / DolphinDOS 2 manual / Handbuch | [PDF](../manuals/en/DolphinDos26UL_Manual.pdf) | [PDF](../manuals/de/DolphinDos26UL_Handbuch.pdf) |
+| Firmware notes, MS-Addon-API / Firmware-Notizen | [en](en/firmware-source-notes.md) | [de](de/firmware-source-notes.md) |
+| C64 kernal, JiffyDOS provenance / C64-Kernal, JiffyDOS-Herkunft | [en](en/c64-kernal.md) | [de](de/c64-kernal.md) |
+| MS-Tools | [en](en/ms-tools.md) | [de](de/ms-tools.md) |
+
+**English:** The technical notes are the developer notes of the development folders. Paths in them, such as `../Builds`, `src/` or `Makefile`, refer to those folders, which are not part of this repository.
+
+**Deutsch:** Die technischen Notizen sind die Entwicklernotizen der Entwicklungsordner. Pfade darin, etwa `../Builds`, `src/` oder `Makefile`, beziehen sich auf diese Ordner, die nicht Teil dieses Repositorys sind.

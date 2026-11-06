@@ -1,0 +1,246 @@
+# MS-Tools
+
+C64 programs (C64 mode, 6510; on the C128 after `GO 64`) for the 1541 Switchless
+Multi-Speeder V3 with DolphinDos26, by Frank Eggen. Each tool loads like a
+BASIC program and starts with `RUN`:
+
+```
+LOAD"MS-STATUS",8
+RUN
+```
+
+Each tool carries the same identification, on `LIST` and after `RUN`:
+
+```
+10 REM MS-STATUS BUILD 1 / 2026
+20 REM BY FRANK EGGEN
+30 REM SWITCHLESS MULTI-SPEEDER V3
+40 SYS2147
+```
+
+The build number is in `buildnr/<tool>.nr` and increases with every
+successful assembly of the tool (source code, includes or shared
+routines changed); the year is the year of the build.
+
+## User interface
+
+Tools with user controls use the shared PETSCII interface (`src/ui.s`,
+`include/ui.inc`). All interface texts are in English (the comments in the
+source code in German):
+
+- Border and background red, text white, highlights yellow,
+  secondary information light gray, success light green
+- Line 0 title bar (white reverse): tool name on the left, build on the right;
+  line 1 SWITCHLESS MULTI-SPEEDER V3 (yellow), line 2 BY FRANK EGGEN (gray),
+  line 3 separator line; line 24 help line (white reverse)
+- Menu: CRSR up/down selects (yellow reverse bar), RETURN confirms,
+  RUN/STOP or `←` exits; with `ui_mlr`, CRSR left/right report a
+  changed value (e.g. number of runs)
+- On exit (`ui_exit`), border, background, text color and
+  character set switching as before the program start (remembered by `ui_init`), then
+  an empty screen in this text color
+
+Routines: `ui_init`, `ui_exit`, `ui_puts` (text at `ui_row`/`ui_col` in
+`ui_color`, `ui_rev`), `ui_clrrow`, `ui_help`, `ui_menu` (`ui_mtab`,
+`ui_mcnt`, `ui_msel`), `ui_getkey`.
+
+## Structure
+
+| File | Contents |
+|---|---|
+| `ms-tools.d64` | disk "MS-TOOLS", ID 26 – `make` writes the tools here |
+| `src/<tool>.s` | one tool (ca65): `.define TOOLNAME "NAME"`, `.include "tool.inc"`, then the entry point |
+| `include/tool.inc` | BASIC header (REM lines + SYS, address calculated) and title text `ms_title` |
+| `src/common.s` | shared routines for text output: `ms_header` (title + separator line), `print` |
+| `src/drive.s`, `include/drive.inc` | drive routines: channel 15, command, `M-E` with parameters, `M-R` (both with retries), status message; addresses of the MS-Addon API |
+| `src/ui.s`, `include/ui.inc`, `include/ui_def.inc` | PETSCII interface (see above) |
+| `include/kernal.inc` | KERNAL entry points, zero page, PETSCII |
+| `c64-prg.cfg` | ld65: load address $0801, BASIC header, then the tool's code, then common |
+| `src/drv-<name>.s`, `drive.cfg` | drive programs (from $0400, at most 512 bytes), via `.incbin` in the tool, uploaded via M-W and started via M-E |
+| `buildnr/<tool>.nr` | build number per tool |
+| `tests/test_tools.py` | LOAD, LIST, RUN, interface, colors and exit of each tool in the patched VICE (GUI); different colors are set before each start, after exit border, background and text color must be the same again |
+| `tests/test_memtest.py` | MS-MEMTEST512: select drive 9 (missing), run without errors, run with a byte corrupted via the monitor, DolphinDOS afterwards |
+| `tests/test_fastcopy.py [on/off] [40] [side2]` | MS-FASTCOPY512: read and two copies, target D64 byte-identical to the source |
+| `tests/test_nibcopy.py` | MS-NIBCOPY512: read/write via MS-RAM and REU, target bit-identical to source, TRACK INFO, presets (20 checks) |
+| `tests/test_rs232.py` | MS-RS232: LIST header, install, send/receive via VICE's RS-232 emulation (TCP test server), floppy access with an open RS-232 file, unhook, rehook (8 checks) |
+| `tests/test_import.py [name\|test] [reu]` | MS-NIBCOPY512: IMPORT G64 FILE from drive 9, WRITE DISK, target = G64 file, for games start of the copy |
+| `tests/test_led.py` | MS-NIBCOPY512: red LED on during reading, off afterwards |
+| `tests/test_export.py [name\|test] [reu]` | MS-NIBCOPY512: EXPORT G64 FILE to drive 9 (directory), file = source, for games from `../G64` start of the exported file |
+| `tests/test_protected.py` etc. | MS-NIBCOPY512 with copy-protected G64 images (folder `../G64`), profiling (`profile_*.py`) |
+
+## Building
+
+```
+make          # build tools, pack, write to ms-tools.d64 (replace files of the same name)
+make clean
+```
+
+The disk receives the versions packed with **Exomizer 3**
+(`build/<name>.exo.prg`, `tools/exopack.py`). The BASIC header with name,
+build and author stays unpacked at the front (LIST shows it as before), behind it
+is the self-extracting file, assembled for exactly the address
+the `SYS` points to (`exomizer3 sfx <einsprung> -n -Di_load_addr=… -Di_raw=1`;
+`-n`: no border flicker, the tools remember the colors at startup).
+After unpacking, it jumps to the tool's entry point. Exomizer 3.1
+is built from `../Referenzen/krill-loader-v194/loader/tools/exomizer-3.1/src`
+(`make`) and the program is placed in the path as `exomizer3`
+(`make EXOMIZER=…` for a different location). Savings: MS-NIBCOPY512 86 → 47,
+MS-FASTCOPY512 17 → 12, MS-MEMTEST512 15 → 12 blocks.
+
+New tool: create `src/<name>.s`, enter `<name>` in `TOOLS` in the Makefile,
+add a test case in `tests/test_tools.py`.
+
+## Tools
+
+| Name | Function |
+|---|---|
+| `MS-STATUS` | show the drive's error channel, menu READ STATUS / QUIT (template for further tools) |
+| `MS-MEMTEST512` | RAM test of the 512 KB SRAM (64 banks): 4 patterns, 1-99 runs, display per bank |
+| `MS-FASTCOPY512` | disk copy via the 512 KB RAM (data copy like CDR/CDW), 35/40/AUTO tracks, verify on/off, CDR1/CDR2 and CDW1/CDW2, multiple copies |
+| `MS-NIBCOPY512` | nibble copier modeled on nibtools: read and write tracks with bit accuracy (syncs, gaps, tracks 36–42, half tracks, weak bits), storage in Multi-Speeder RAM or in the REU; also runs with DolphinDos26UL (C64U), then only with REU |
+| `MS-RS232` | RS-232 driver for device 2 on the user port (the DolphinDos26 kernal has no RS-232 routines): routines of the original kernal in RAM at $9800-$9FFF, OPEN 2,2,… as on the original C64 |
+
+### MS-MEMTEST512
+
+The test program `src/drv-memtest.s` runs in the drive. One run: for each
+pattern (`$55`, `$AA`, address = offset ⊕ page ⊕ bank, address inverted)
+first fill banks 1-63, then check them all – this also reveals overlapping banks
+or pages. Bank 0 (working RAM of DolphinDOS) is tested at the end in one
+call and saved to bank 1 for this purpose. The remaining RAM contents
+(CDR sides, RAM disk) are lost: the tool switches off the RAM disk
+beforehand (`CDM0`).
+
+Display: 8×8 banks (logical numbers 00-63), gray = pending, yellow reverse =
+being tested, green = OK, black reverse = FAIL (persists across all runs),
+plus the number of faulty bytes and the first error with bank, address, expected
+and actual value. One run takes about 2 minutes.
+
+Menu: START TEST, RUNS (1-99), DRIVE (8-11, preset to the drive
+the tool was loaded from), QUIT; change values with cursor left/right or RETURN.
+The drive routines come from `src/drive.s` (`M-E`/`M-R` are
+retried up to three times on transfer errors).
+
+### MS-FASTCOPY512
+
+Copies a disk in one pass via the Multi-Speeder's RAM,
+track by track with display (data copy like `CDR`/`CDW`).
+Uses the MS-Addon API of DolphinDos26 (jump table from `$3FFF`, see
+`dd25/README.md`).
+
+- Settings (CRSR left/right or RETURN):
+  - `RAM SLOT: 1/2` – one of the two RAM halves; reading and writing
+    always use the selected slot (internally side 1/2 like `CDR1`/`CDR2`)
+  - `TRACKS: 35/40/AUTO` – AUTO checks track 36 like `CDR`
+  - `VERIFY: ON/OFF` – XV for writing only
+  - `DRIVE: 8-11` – preset to the drive the program was
+    loaded from; on a change, the API is checked on the new drive
+    ("DRIVE 09: NO MS-ADDON API" if it is missing)
+- Actions: `COPY DISK` (read, then write), `READ DISK INTO RAM`,
+  `WRITE RAM TO DISK`; after each write, `ANOTHER COPY?` asks – this
+  produces any number of copies from one read
+- If the target disk is not readable (read errors 20-29 on opening), the
+  tool asks `NOT FORMATTED - FORMAT 35 TRACKS?` (or 40) and on
+  RETURN formats with `N:` – name and ID from the BAM of the source in the RAM slot (API E6),
+  so that the ID of the sector headers matches the copied BAM
+- Grid of tracks 1–40: gray pending, yellow reverse current, green done,
+  black reverse error; below it, the activity, the drive's message and the
+  track count of the two RAM slots
+
+### MS-NIBCOPY512
+
+Nibble copier modeled on nibtools
+(github.com/rittwage/nibtools), ported to the C64. A payload
+(`src/drv-nib.s`, 1278 bytes, `$0300–$07FD`; variables in the command buffer
+`$0200`) is loaded via M-W to `$0300` and started via M-E; it
+talks to the C64 over the parallel cable (`src/nibdrv.s`). The payload detects
+by itself at startup which cable is in the drive: if there is a 6821 PIA at `$5000`
+(Multi-Speeder or DolphinDOS 3 cable; checked via the
+DDRA/ORA switching with CRA bit 2), it works via the PIA, otherwise via
+the SpeedDOS cable on VIA1 (`$1801`, CB1/CA2) like DolphinDos26UL on the C64
+Ultimate. The C64 side is the same for both cables. In VIA operation, the
+payload checks DATA while waiting only about once per second, because every read of
+`$1800` clears the CB1 flag. The evaluation runs on the C64: density (`scan_track`),
+cycle and alignment (`src/nibana.s`), write buffer (`src/nibwr.s`),
+weak bits (`src/nibweak.s`), REU (`src/reu.s`).
+
+- Two-column main menu: on the left SETTINGS – PRESET (STANDARD / EXTENDED /
+  CUSTOM 1-3), END TRACK, HALFTRACKS, EDIT PRESET (tracks, half tracks,
+  ALIGNMENT, DENSITY, RETRIES, VERIFY, SAVE PRESETS as `MS-NIBCOPY.CFG`),
+  DRIVE 8-11, STORAGE; on the right ACTIONS – COPY DISK, READ DISK, WRITE DISK
+  (then ANOTHER COPY?), IMPORT G64 FILE, EXPORT G64 FILE, TRACK INFO, QUIT.
+  CRSR up/down moves through all items, CRSR left/right changes a
+  setting or jumps from the right column to the left
+- During reading and writing, the drive's red LED is lit (payload:
+  with the motor; afterwards the DOS sets it again itself)
+- STORAGE: MS-RAM (track t -> bank t, half tracks banks 43-62) or REU
+  (8 KB per slot, size is detected; in the drive, bank 63 serves as a buffer)
+- Writing: measure write protection, rotation speed and capacity per density, then
+  track by track with verify (up to 3 attempts)
+- EXPORT G64 FILE: write the storage (MS-RAM or REU) as a G64 file to a
+  different drive, e.g. an SD2IEC. Prompts `EXPORT TO DRIVE:`
+  (CRSR left/right 8-11, RETURN; the device is checked; with MS-RAM,
+  the read drive is locked because it supplies the data) and
+  `FILE NAME:` (up to 12 characters, `.G64` is appended, a file of the same name
+  is replaced). Each half track aligned as when writing, syncs
+  lengthened; track length = capacity of the density at 300 rpm (longer
+  tracks: their length), weak bits as `$00`; G64 with 84 slots of 7928
+  bytes (about 300 KB). With MS-RAM, the tool briefly opens a
+  payload session per track so that the serial bus is free for the target.
+- IMPORT G64 FILE: load a G64 file from a drive (`IMPORT FROM DRIVE:`,
+  `FILE NAME:`) into the storage, then WRITE DISK. Per half track:
+  data to TBUF, repeated up to 8192 bytes, detect killer tracks/tracks without sync,
+  evaluate like a read; if the length found does not match the file,
+  the track applies from its start. The bytes are written unchanged
+  (only syncs of at least two `$FF` are adjusted), short syncs
+  and weak bits are also preserved. The tracks in the file must be in
+  ascending order (VICE, nibtools, EXPORT G64 FILE).
+- Memory: program $0801-$5FFF, CODE2 (import, export, menu) is loaded
+  behind it and copied to $A000 at startup (BASIC ROM off,
+  on again at exit); the waiting half track is under the KERNAL
+  at $E000 (access without interrupts)
+- **DolphinDos26UL (C64U, without Multi-Speeder):** on connecting, the
+  tool reads via M-R the text of the power-on message in the drive ROM (`$E5B8`,
+  "OLPHINDOS26 C64U"). Detected: display `READY - DRIVE 08 (C64U)`, STORAGE
+  fixed to REU; without REU `NONE (NEED REU)`, reading/writing are rejected with
+  `C64U FIRMWARE: STORAGE NEEDS A REU`. Track buffers are then the
+  8 KB of drive RAM at `$6000`; after each session the tool itself resets the
+  drive with `UJ` (DolphinDos26UL restores its
+  default settings in the process). Transfer via the C64U's VIA1 cable.
+- Tests (VICE, GUI): `tests/test_nibcopy.py` (Multi-Speeder, PIA) and
+  `tests/test_nibcopy_ul.py` (DolphinDos26UL, standard parallel cable on VIA1
+  without PIA, REU; `UL_ROM`, `MS_PORT`).
+
+### MS-RS232
+
+The DolphinDos26 kernal – like the DolphinDOS kernal before it – has no
+RS-232 routines; their space ($EEBB-$F0BC, NMI part, OPEN) is needed for
+parallel LOAD/SAVE and JiffyDOS (together around 1000 bytes, only
+167 are free in the kernal). MS-RS232 brings them back as a RAM driver:
+
+- `src/rs232drv.s`, linked for `$9800` (`rs232drv.cfg`), via `.incbin`
+  in the tool: send, receive, NMI and OPEN instruction-identical from the CBM sources
+  `KERNAL_C64_03` (rs232trans/rcvr/inout/nmi, open, channelio, irqfile)
+- Memory `$9800-$9FFF`: code up to `$9DFF`, receive buffer `$9E00`,
+  send buffer `$9F00`; the end of BASIC memory is lowered to `$9800`
+- Hooked into the kernal vectors NMINV, IOPEN, ICLOSE, ICHKIN, ICKOUT,
+  IBASIN, IBSOUT, IGETIN, ILOAD, ISAVE: the driver handles device 2, everything
+  else is passed on to the kernal; before accesses to other devices, the
+  RS-232 NMIs are paused (RSP232 as in the original before serial accesses) – floppy and
+  Dolphin parallel cable (FLAG on CIA 2) are not disturbed
+- Own variables instead of the original addresses ($A7-$AB, $B4-$B6, $BD,
+  $F7-$FA, $0293-$029E), because the DolphinDos26 kernal uses those itself;
+  only ENABL ($02A1) remains (the kernal's NMI end at $FEB6)
+- Status: READST in the DolphinDos26 kernal always returns ST ($90); the
+  RS-232 status is copied to ST after each character and cleared
+- Bug fix compared with the original: when reception is switched on
+  (CHKIN), a start bit is expected (RINONE); in the original, the first
+  character afterwards was often read shifted by one bit (in the VICE test: "?ORLD"
+  instead of "WORLD")
+- `SYS 38912` hooks it in again (e.g. after RUN/STOP-RESTORE), `SYS 38915`
+  unhooks it and sets the end of memory back to `$A000`; if the driver is
+  already hooked in, MS-RS232 does not copy it again
+- Example: `OPEN 2,2,0,CHR$(8)` = 1200 baud 8N1 (`CHR$(6)` 300,
+  `CHR$(10)` 2400), `PRINT#2,A$`, `GET#2,A$`, `CLOSE 2`
+- RS-232 and the Dolphin parallel cable share the user port; on hooking in, the
+  driver checks whether the kernal's NMI handling is at
+  `$FE56`/`$FEB6` (original kernal and DolphinDos26)

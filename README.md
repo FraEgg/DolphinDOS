@@ -1,0 +1,328 @@
+<p align="center"><img src="assets/Multi-Speeder_Logo.png" alt="Multi-Speeder logo" width="320"></p>
+
+# DolphinDos26
+
+**Drive firmware, C64 kernal and tools for the Commodore 1541, the 1541 Switchless 8x Multi-Floppy-Speeder V3 and the Commodore 64 Ultimate.**
+
+**Language:** [English](#english) · [Deutsch](#deutsch)
+
+| | English | Deutsch |
+|---|---|---|
+| Multi-Speeder V3 manual | [PDF](manuals/en/DolphinDos26_Manual.pdf) | [PDF](manuals/de/DolphinDos26_Handbuch.pdf) |
+| C64 Ultimate / DolphinDOS 2 hardware manual | [PDF](manuals/en/DolphinDos26UL_Manual.pdf) | [PDF](manuals/de/DolphinDos26UL_Handbuch.pdf) |
+| Technical notes | [docs/en](docs/en) | [docs/de](docs/de) |
+
+> **Status:** Everything has been developed and tested in the VICE emulator. Tests on real hardware (1541, Multi-Speeder V3, C64 Ultimate) are still outstanding. Reports from real hardware are very welcome.
+
+---
+
+# English
+
+## What is this?
+
+DolphinDos26 (DD26) is a further development of **DolphinDOS 3.0** by Günther Jilg and Jan Bubela. The number stands for the year 2026. It stays compatible in daily use with DolphinDOS 3.0: parallel transfer, track cache, the `@` and `X` commands, the 40-track format and the function keys work as before.
+
+The project consists of four parts:
+
+| Part | What it does | Runs on |
+|---|---|---|
+| **DolphinDos26** | Drive firmware that uses the 512 KB RAM of the Multi-Speeder | 1541 with Switchless Multi-Speeder V3 |
+| **DolphinDos26UL** | Reduced firmware with the parallel cable on VIA1 | C64 Ultimate; real 1541 with DolphinDOS 2 hardware |
+| **C64DolphinDos26** | C64 kernal that combines DolphinDOS parallel, JiffyDOS and standard serial | C64, and C128 in C64 mode |
+| **MS-Tools** | C64 programs for testing and copying | C64 mode, with the firmware above |
+
+<p align="center"><img src="assets/01_startbild.png" alt="Boot screen of the DolphinDos26 kernal" width="480"></p>
+
+## Which files do I need?
+
+| Your hardware | Drive ROM | C64 kernal | Manual |
+|---|---|---|---|
+| **1541 with Switchless Multi-Speeder V3** (512 KB, 6821 PIA) | [`1541DolphinDos26.bin`](rom/1541DolphinDos26.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Manual](manuals/en/DolphinDos26_Manual.pdf) |
+| **Commodore 64 Ultimate** (emulated drive) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL manual](manuals/en/DolphinDos26UL_Manual.pdf) |
+| **Real 1541 with DolphinDOS 2 hardware** (VIA1 cable, 8 KB RAM) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL manual](manuals/en/DolphinDos26UL_Manual.pdf) |
+
+> **The drive ROMs are not interchangeable.** DolphinDos26 transfers over the PIA of the Multi-Speeder, DolphinDos26UL over VIA1. With the wrong ROM the parallel transfer hangs.
+
+## Features
+
+### DolphinDos26 (Multi-Speeder V3)
+
+- Read whole disks (35 or 40 tracks) into the drive RAM and write them to any number of target disks without transferring data to the C64 (`CDR`/`CDW`).
+- A RAM disk: drive 8 works directly from memory (`CDM1`/`CDM2`).
+- Faster read and write routines, faster write-back of the directory track, real error messages instead of blanket errors.
+- A fixed programming interface for C64 programs (MS-Addon-API).
+
+### C64DolphinDos26 kernal
+
+- Three protocols in one kernal: DolphinDOS parallel, JiffyDOS and standard serial. For each access it picks the fastest method the addressed device supports, without any switching.
+- Shows the transfer type while loading: `LOADING DD:` for DolphinDOS parallel, `LOADING JF:` for JiffyDOS.
+- Function keys for SD2IEC to change directories and disk images and to load directly from the directory.
+- Saves and loads game states of programs with their own interrupt handler completely (for example Eye of the Beholder), which the original DolphinDOS 2/3 kernal aborts.
+
+### DolphinDos26UL
+
+- Parallel transfer on the C64 Ultimate, which only emulates the SpeedDOS-style cable on VIA1, using the parallel routines of DolphinDOS 2.0.
+- Clean cold start even if the drive RAM holds random values at power-on.
+- Fixed head phase when formatting.
+- No soldering and no EPROM programmer on the C64 Ultimate: drive ROM, kernal, drive RAM and cable are set in its menu.
+
+## MS-Tools
+
+The disk image [`ms-tools.d64`](ms-tools/ms-tools.d64) holds all tools. The single programs are also in [`ms-tools/prg`](ms-tools/prg). Each one loads like a BASIC program:
+
+```
+LOAD"MS-STATUS",8
+RUN
+```
+
+| Tool | Build | Purpose |
+|---|---|---|
+| `MS-STATUS` | 23 | Shows the drive error channel |
+| `MS-MEMTEST512` | 26 | Tests the 512 KB SRAM (64 banks) with 4 patterns, 1 to 99 runs, result per bank |
+| `MS-FASTCOPY512` | 22 | Disk copy through the 512 KB RAM, 35/40/auto tracks, verify on/off, several copies |
+| `MS-RS232` | 3 | RS-232 driver in RAM at $9800 to $9FFF, because the kernal has no RS-232 routines |
+
+`MS-MEMTEST512` and `MS-FASTCOPY512` need the Multi-Speeder. The raw driver [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) is included as well.
+
+> **MS-NIBCOPY512 is not published for now.** The manuals and technical notes describe it, but it is not on this disk and not in this repository. That is why the MD5 of `ms-tools.d64` stated in the manuals differs from the disk published here; use [CHECKSUMS.md5](CHECKSUMS.md5).
+
+<p align="center">
+<img src="assets/ms_03_memtest.png" alt="MS-MEMTEST512" width="380">
+<img src="assets/ms_05_fastcopy.png" alt="MS-FASTCOPY512" width="380">
+</p>
+
+## Performance
+
+Measured in the VICE emulator (C64 PAL, 1541 with Multi-Speeder, real time). Real hardware may differ.
+
+| Operation | Time |
+|---|---|
+| Load 30 KB program, parallel (DolphinDOS) | 3.7 s |
+| Load 30 KB program, serial (CBM kernal) | 66 s |
+| Load 30 KB program from the RAM disk | 1.2 s |
+| Save 30 KB program, disk / RAM disk | 7.3 s / 1.9 s |
+| Read disk (35 tracks) into RAM, `CDR1` | 22.9 s |
+| Write RAM to disk with verify, `CDW1` | 26.3 s |
+
+Program with 16,000 bytes, by protocol (also measured in VICE):
+
+| Operation | DolphinDos26 parallel | JiffyDOS (1541) | Standard DOS |
+|---|---|---|---|
+| LOAD | 2.1 s | 6.7 s | 41.2 s |
+| SAVE | 4.6 s | 19.1 s | 48.4 s |
+
+## Installation in short
+
+**Multi-Speeder V3:** Put `1541DolphinDos26.bin` (64 KB) into bank 8 of your 512 KB EPROM image (the last 64 KB, offset `$70000`), program a 27C040 or 29F040 and fit it. Switch with `@I:8@RNROM`. The drive then reports `73, DOLPHINDOS26 1541`. Fit `C64DolphinDos26.bin` as the C64 kernal.
+
+**C64 Ultimate:** Copy both files to a USB stick or SD card. In the menu set for drive A: on, type 1541, device 8, 1541 ROM `C1541_DOLPHINDOS26UL.bin`, 8 KB RAM at $6000 to $7FFF, parallel cable on. Select `C64DolphinDos26.bin` as the kernal, save and cold start. `@` then shows `73,DOLPHINDOS26 C64U,00,00`.
+
+Full steps and troubleshooting are in the manuals.
+
+## Known limits
+
+- Developed and tested in VICE only. Real-hardware tests are outstanding, and the case of a write-protected target disk with `CDW` is untested.
+- The content of the 512 KB RAM survives a drive reset, but not power-off.
+- `MS-MEMTEST512` overwrites the RAM content.
+- Programs with their own fast loader or copy protection sometimes only run with the original kernal and original DOS.
+- DolphinDos26 uses illegal NMOS 6502 instructions like DolphinDOS, so it does not run on a WDC 65C02.
+
+## What is in this repository?
+
+```
+rom/             Drive ROMs and C64 kernal
+manuals/en, de   Manuals as PDF
+ms-tools/        ms-tools.d64 and the single programs
+docs/en, de      Technical notes (firmware, kernal, MS-Tools)
+assets/          Images for this page
+tools/           Maintenance script for this repository
+CHECKSUMS.*      MD5 and SHA-256 of all published files
+```
+
+The source code is **not** part of this repository. The manuals and technical notes mention folders such as `Builds`, `dd25`, `C64DD26` and `MS-Tools`; these are the development folders. See [docs/README.md](docs/README.md).
+
+The complete 512 KB EPROM image named in the manuals is **not** included, because it also holds other firmware, including JiffyDOS drive firmware. Build your own image from your own banks.
+
+Verify your download with `sha256sum -c CHECKSUMS.sha256` or `md5sum -c CHECKSUMS.md5`.
+
+## JiffyDOS licence: please check
+
+The kernal contains JiffyDOS transfer routines that are instruction-identical to a JiffyDOS kernal. The JiffyDOS drive firmware is not included. Jim Brain of RETRO Innovations, which holds the JiffyDOS licence rights, confirmed that publishing this kernal on GitHub is fine. As he describes it, code that implements the same transfer behaviour without being an exact copy needs no licence. If the transfer code is the same, as it is here, he believes the end user would need one.
+
+**Please check for yourself whether your use calls for an official JiffyDOS licence:** <https://www.jiffydos.com>
+
+Details: [docs/en/c64-kernal.md](docs/en/c64-kernal.md).
+
+## Credits
+
+**Special thanks to Jim Brain of RETRO Innovations** for his support with the JiffyDOS implementation of the C64/C128 kernal.
+
+| Who | What |
+|---|---|
+| Günther Jilg, Jan Bubela (Dolphin Software) | DolphinDOS, the base of this project |
+| Mark Fellows / Creative Micro Designs | JiffyDOS |
+| Commodore | CBM DOS 1541, C64 kernal and BASIC |
+| Magnus Lind | Exomizer, the packer of the MS-Tools |
+| The VICE team | VICE, the emulator used for all development and tests |
+
+## Licence, disclaimer, contact
+
+Terms of use: [LICENSE.md](LICENSE.md). In short: private, non-commercial use, no sale without asking the developer. This is a private hobby project, provided without any warranty and used at your own risk. Formatting and writing change disks irreversibly, so make backups first. Observe copyright when copying disks.
+
+- Developer: Frank Eggen, <frankeggen@emden.net>
+- Projects: <https://github.com/fraegg>
+- Multi-Speeder hardware: <https://github.com/FraEgg/commodore-1541-switchless-floppydrive-8x-multi-floppy-speeder>
+- Voluntary donation: [PayPal](https://www.paypal.com/donate/?cmd=_s-xclick&hosted_button_id=Q8HXKYARXKT4L&ssrt=1714757590172)
+
+---
+
+# Deutsch
+
+## Worum geht es?
+
+DolphinDos26 (DD26) ist eine Weiterentwicklung von **DolphinDOS 3.0** von Günther Jilg und Jan Bubela. Die Zahl steht für das Jahr 2026. In der Bedienung bleibt es kompatibel zu DolphinDOS 3.0: Parallelübertragung, Track-Cache, die `@`- und `X`-Befehle, das 40-Spur-Format und die Funktionstasten funktionieren wie gewohnt.
+
+Das Projekt besteht aus vier Teilen:
+
+| Teil | Aufgabe | Läuft auf |
+|---|---|---|
+| **DolphinDos26** | Laufwerks-Firmware, die die 512 KB RAM des Multi-Speeders nutzt | 1541 mit Switchless Multi-Speeder V3 |
+| **DolphinDos26UL** | Reduzierte Firmware mit Parallelkabel am VIA1 | C64 Ultimate; echte 1541 mit DolphinDOS-2-Hardware |
+| **C64DolphinDos26** | C64-Kernal, der DolphinDOS parallel, JiffyDOS und seriell vereint | C64 und C128 im C64-Modus |
+| **MS-Tools** | C64-Programme zum Prüfen und Kopieren | C64-Modus, mit der Firmware oben |
+
+## Welche Dateien brauche ich?
+
+| Deine Hardware | Laufwerks-ROM | C64-Kernal | Handbuch |
+|---|---|---|---|
+| **1541 mit Switchless Multi-Speeder V3** (512 KB, 6821-PIA) | [`1541DolphinDos26.bin`](rom/1541DolphinDos26.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Handbuch](manuals/de/DolphinDos26_Handbuch.pdf) |
+| **Commodore 64 Ultimate** (emuliertes Laufwerk) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL-Handbuch](manuals/de/DolphinDos26UL_Handbuch.pdf) |
+| **Echte 1541 mit DolphinDOS-2-Hardware** (VIA1-Kabel, 8 KB RAM) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL-Handbuch](manuals/de/DolphinDos26UL_Handbuch.pdf) |
+
+> **Die Laufwerks-ROMs sind nicht austauschbar.** DolphinDos26 überträgt über den PIA des Multi-Speeders, DolphinDos26UL über den VIA1. Mit dem falschen ROM hängt die Parallelübertragung.
+
+## Funktionen
+
+### DolphinDos26 (Multi-Speeder V3)
+
+- Ganze Disketten (35 oder 40 Spuren) in das Laufwerks-RAM lesen und auf beliebig viele Zieldisketten schreiben, ohne Datenübertragung zum C64 (`CDR`/`CDW`).
+- Eine RAM-Disk: Laufwerk 8 arbeitet direkt aus dem Speicher (`CDM1`/`CDM2`).
+- Schnellere Lese- und Schreibroutinen, schnelleres Zurückschreiben des Directory-Tracks, echte Fehlermeldungen statt pauschaler Fehler.
+- Eine feste Programmierschnittstelle für C64-Programme (MS-Addon-API).
+
+### Kernal C64DolphinDos26
+
+- Drei Protokolle in einem Kernal: DolphinDOS parallel, JiffyDOS und seriell. Bei jedem Zugriff wählt er das schnellste Verfahren, das das angesprochene Gerät beherrscht, ohne Umschalten.
+- Zeigt beim Laden die Übertragungsart an: `LOADING DD:` für DolphinDOS parallel, `LOADING JF:` für JiffyDOS.
+- Funktionstasten für SD2IEC zum Wechseln von Verzeichnissen und Disk-Images und zum Laden direkt aus dem Directory.
+- Speichert und lädt Spielstände von Programmen mit eigenem Interrupt vollständig (z. B. Eye of the Beholder), die der Original-Kernal von DolphinDOS 2/3 abbricht.
+
+### DolphinDos26UL
+
+- Parallelübertragung am C64 Ultimate, der nur das SpeedDOS-artige Kabel am VIA1 nachbildet, mit den Parallelroutinen von DolphinDOS 2.0.
+- Sauberer Kaltstart, auch wenn das Laufwerks-RAM beim Einschalten zufällige Werte enthält.
+- Korrigierte Kopfphase beim Formatieren.
+- Am C64 Ultimate ohne Löten und ohne EPROM-Brenner: Laufwerks-ROM, Kernal, Laufwerks-RAM und Kabel werden im Menü eingestellt.
+
+## MS-Tools
+
+Das Disketten-Abbild [`ms-tools.d64`](ms-tools/ms-tools.d64) enthält alle Tools. Die einzelnen Programme liegen zusätzlich in [`ms-tools/prg`](ms-tools/prg). Jedes lädt wie ein BASIC-Programm:
+
+```
+LOAD"MS-STATUS",8
+RUN
+```
+
+| Tool | Build | Zweck |
+|---|---|---|
+| `MS-STATUS` | 23 | Zeigt den Fehlerkanal des Laufwerks |
+| `MS-MEMTEST512` | 26 | Prüft die 512 KB SRAM (64 Bänke) mit 4 Mustern, 1 bis 99 Läufe, Ergebnis je Bank |
+| `MS-FASTCOPY512` | 22 | Diskettenkopie über das 512-KB-RAM, 35/40/AUTO Spuren, Verify an/aus, mehrere Kopien |
+| `MS-RS232` | 3 | RS-232-Treiber im RAM bei $9800 bis $9FFF, weil der Kernal keine RS-232-Routinen hat |
+
+`MS-MEMTEST512` und `MS-FASTCOPY512` brauchen den Multi-Speeder. Der reine Treiber [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) liegt ebenfalls bei.
+
+> **MS-NIBCOPY512 wird vorerst nicht veröffentlicht.** Handbücher und technische Notizen beschreiben es, es ist aber weder auf dieser Diskette noch in diesem Repository. Deshalb weicht die in den Handbüchern genannte MD5 von `ms-tools.d64` von der hier veröffentlichten Diskette ab; maßgeblich ist [CHECKSUMS.md5](CHECKSUMS.md5).
+
+## Leistung
+
+Gemessen im Emulator VICE (C64 PAL, 1541 mit Multi-Speeder, Echtzeit). Auf echter Hardware kann es abweichen.
+
+| Vorgang | Zeit |
+|---|---|
+| Programm 30 KB laden, parallel (DolphinDOS) | 3,7 s |
+| Programm 30 KB laden, seriell (CBM-Kernal) | 66 s |
+| Programm 30 KB aus der RAM-Disk laden | 1,2 s |
+| Programm 30 KB speichern, Diskette / RAM-Disk | 7,3 s / 1,9 s |
+| Diskette (35 Spuren) ins RAM lesen, `CDR1` | 22,9 s |
+| RAM auf Diskette schreiben mit Verify, `CDW1` | 26,3 s |
+
+Programm mit 16 000 Bytes, nach Protokoll (ebenfalls in VICE gemessen):
+
+| Vorgang | DolphinDos26 parallel | JiffyDOS (1541) | Standard-DOS |
+|---|---|---|---|
+| LOAD | 2,1 s | 6,7 s | 41,2 s |
+| SAVE | 4,6 s | 19,1 s | 48,4 s |
+
+## Installation in Kürze
+
+**Multi-Speeder V3:** `1541DolphinDos26.bin` (64 KB) in Bank 8 deines 512-KB-EPROM-Abbilds legen (die letzten 64 KB, Offset `$70000`), ein 27C040 oder 29F040 brennen und einsetzen. Umschalten mit `@I:8@RNROM`. Das Laufwerk meldet dann `73, DOLPHINDOS26 1541`. `C64DolphinDos26.bin` als C64-Kernal einsetzen.
+
+**C64 Ultimate:** Beide Dateien auf einen USB-Stick oder eine SD-Karte kopieren. Im Menü für Laufwerk A einstellen: ein, Typ 1541, Gerät 8, 1541-ROM `C1541_DOLPHINDOS26UL.bin`, 8 KB RAM bei $6000 bis $7FFF, Parallelkabel ein. `C64DolphinDos26.bin` als Kernal wählen, speichern und kalt starten. `@` zeigt dann `73,DOLPHINDOS26 C64U,00,00`.
+
+Alle Schritte und die Fehlersuche stehen in den Handbüchern.
+
+## Bekannte Einschränkungen
+
+- Nur in VICE entwickelt und getestet. Tests auf echter Hardware stehen aus, der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet.
+- Der Inhalt des 512-KB-RAMs übersteht einen Reset des Laufwerks, aber nicht das Ausschalten.
+- `MS-MEMTEST512` überschreibt den RAM-Inhalt.
+- Programme mit eigenem Schnelllader oder Kopierschutz laufen mitunter nur mit Original-Kernal und Original-DOS.
+- DolphinDos26 verwendet wie DolphinDOS illegale NMOS-6502-Befehle und läuft daher nicht auf einer WDC 65C02.
+
+## Was liegt in diesem Repository?
+
+```
+rom/             Laufwerks-ROMs und C64-Kernal
+manuals/en, de   Handbücher als PDF
+ms-tools/        ms-tools.d64 und die einzelnen Programme
+docs/en, de      Technische Notizen (Firmware, Kernal, MS-Tools)
+assets/          Bilder für diese Seite
+tools/           Pflegeskript für dieses Repository
+CHECKSUMS.*      MD5 und SHA-256 aller veröffentlichten Dateien
+```
+
+Der Quelltext ist **nicht** Teil dieses Repositorys. Handbücher und technische Notizen nennen Ordner wie `Builds`, `dd25`, `C64DD26` und `MS-Tools`; das sind die Entwicklungsordner. Siehe [docs/README.md](docs/README.md).
+
+Das in den Handbüchern genannte komplette 512-KB-EPROM-Abbild ist **nicht** enthalten, weil es auch andere Firmware enthält, darunter JiffyDOS-Laufwerksfirmware. Stelle dein Abbild aus deinen eigenen Bänken zusammen.
+
+Download prüfen mit `sha256sum -c CHECKSUMS.sha256` oder `md5sum -c CHECKSUMS.md5`.
+
+## JiffyDOS-Lizenz: bitte prüfen
+
+Der Kernal enthält JiffyDOS-Übertragungsroutinen, die befehlsgleich aus einem JiffyDOS-Kernal stammen. Die JiffyDOS-Firmware für das Laufwerk ist nicht enthalten. Jim Brain von RETRO Innovations, das die JiffyDOS-Lizenzrechte hält, hat die Veröffentlichung dieses Kernals auf GitHub erlaubt. Nach seiner Beschreibung ist für Code, der dasselbe Übertragungsverhalten umsetzt, aber keine genaue Kopie ist, keine Lizenz nötig. Ist der Übertragungscode gleich, wie hier, wäre nach seiner Einschätzung beim Endnutzer eine Lizenz erforderlich.
+
+**Bitte prüfe selbst, ob du wegen der Nutzung eine offizielle JiffyDOS-Lizenz erwerben solltest:** <https://www.jiffydos.com>
+
+Einzelheiten: [docs/de/c64-kernal.md](docs/de/c64-kernal.md).
+
+## Dank
+
+**Besonderer Dank gilt Jim Brain von RETRO Innovations** für die Unterstützung bei der JiffyDOS-Implementierung des C64/C128-Kernals.
+
+| Wer | Was |
+|---|---|
+| Günther Jilg, Jan Bubela (Dolphin Software) | DolphinDOS, die Grundlage dieses Projekts |
+| Mark Fellows / Creative Micro Designs | JiffyDOS |
+| Commodore | CBM-DOS 1541, C64-Kernal und BASIC |
+| Magnus Lind | Exomizer, der Packer der MS-Tools |
+| Das VICE-Team | VICE, der Emulator für Entwicklung und Tests |
+
+## Lizenz, Haftung, Kontakt
+
+Nutzungsbedingungen: [LICENSE.md](LICENSE.md). Kurz: privater, nicht kommerzieller Gebrauch, kein Verkauf ohne Rücksprache mit dem Entwickler. Dies ist ein privates Hobbyprojekt, ohne jede Gewährleistung und auf eigene Gefahr. Formatieren und Schreiben verändern Disketten unwiderruflich, daher vorher Sicherungskopien anlegen. Beim Kopieren von Disketten sind die Urheberrechte zu beachten.
+
+- Entwickler: Frank Eggen, <frankeggen@emden.net>
+- Projekte: <https://github.com/fraegg>
+- Multi-Speeder-Hardware: <https://github.com/FraEgg/commodore-1541-switchless-floppydrive-8x-multi-floppy-speeder>
+- Freiwillige Spende: [PayPal](https://www.paypal.com/donate/?cmd=_s-xclick&hosted_button_id=Q8HXKYARXKT4L&ssrt=1714757590172)

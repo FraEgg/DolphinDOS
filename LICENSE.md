@@ -1,0 +1,39 @@
+# Terms of use / Nutzungsbedingungen
+
+## English
+
+| Part | Rights holder |
+|---|---|
+| Extensions of DolphinDos26/DolphinDos26UL, C64 kernal DolphinDos26, MS-Tools, the manuals | © 2025–2026 Frank Eggen |
+| DolphinDOS 3.0 | © Günther Jilg and Jan Bubela, Dolphin Software; "Dolphin" is a trademark of Jan Bubela and Günther Jilg |
+| JiffyDOS | © Mark Fellows / Creative Micro Designs |
+| CBM DOS 1541, C64 kernal and BASIC | © Commodore |
+
+The software and the manuals may be used and passed on for **private, non-commercial purposes**, provided they remain unchanged and this notice is retained.
+
+**No sale and no commercial use without consulting the developer.** This includes in particular selling the ROM files, programming and selling EPROMs, and distribution with hardware or as part of a commercial product. Enquiries to frankeggen@emden.net.
+
+The rights of the original authors of DolphinDOS, JiffyDOS and the Commodore ROMs remain unaffected.
+
+**JiffyDOS:** The kernal contains transfer routines that are instruction-identical to a JiffyDOS kernal. Please check for yourself whether your use calls for an official JiffyDOS licence: <https://www.jiffydos.com>
+
+**Disclaimer:** This is a private hobby project, provided as is, without any warranty of function, freedom from errors or fitness for a particular purpose. Use it at your own risk. No liability is accepted for damage to hardware, disks or data or for any other consequences. Formatting and writing change disks irreversibly, so make backups first. Observe copyright when copying disks.
+
+## Deutsch
+
+| Teil | Rechteinhaber |
+|---|---|
+| Erweiterungen von DolphinDos26/DolphinDos26UL, C64-Kernal DolphinDos26, MS-Tools, die Handbücher | © 2025–2026 Frank Eggen |
+| DolphinDOS 3.0 | © Günther Jilg und Jan Bubela, Dolphin Software; „Dolphin“ ist ein Warenzeichen von Jan Bubela und Günther Jilg |
+| JiffyDOS | © Mark Fellows / Creative Micro Designs |
+| CBM-DOS 1541, C64-Kernal und BASIC | © Commodore |
+
+Die Software und die Handbücher dürfen für den **privaten, nicht kommerziellen Gebrauch** genutzt und weitergegeben werden, sofern sie unverändert bleiben und dieser Hinweis erhalten bleibt.
+
+**Kein Verkauf und keine kommerzielle Nutzung ohne Rücksprache mit dem Entwickler.** Dazu gehören insbesondere der Verkauf der ROM-Dateien, das Brennen und Verkaufen von EPROMs, der Vertrieb mit Hardware oder als Teil eines kommerziellen Produkts. Anfragen bitte an frankeggen@emden.net.
+
+Die Rechte der ursprünglichen Urheber von DolphinDOS, JiffyDOS und der Commodore-ROMs bleiben unberührt.
+
+**JiffyDOS:** Der Kernal enthält Übertragungsroutinen, die befehlsgleich aus einem JiffyDOS-Kernal stammen. Bitte prüfe selbst, ob du wegen der Nutzung eine offizielle JiffyDOS-Lizenz erwerben solltest: <https://www.jiffydos.com>
+
+**Haftungsausschluss:** Dies ist ein privates Hobbyprojekt. Es wird ohne jede Gewährleistung bereitgestellt, so wie es ist, ohne Garantie für Funktion, Fehlerfreiheit oder Eignung für einen bestimmten Zweck. Die Benutzung erfolgt auf eigene Gefahr. Für Schäden an Hardware, Disketten, Daten oder sonstige Folgen wird keine Haftung übernommen. Formatieren und Schreiben verändern Disketten unwiderruflich, daher vorher Sicherungskopien anlegen. Beim Kopieren von Disketten sind die Urheberrechte zu beachten.
