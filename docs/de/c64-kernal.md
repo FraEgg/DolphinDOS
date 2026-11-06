@@ -256,7 +256,7 @@ den Build **nicht** gebraucht, maßgeblich sind die Quellen in `src/`.
 - Getestet im Emulator VICE (GUI): mit DolphinDos26 (Multi-Speeder, parallel),
   DolphinDos26UL (C64U-Aufbau), JiffyDOS-1541 und Standard-1541 – LOAD, SAVE,
   VERIFY (auch `,8,1`, `,8,2`, `$`), Status (ST), IRQ/Tastatur, Einschaltbild
-  PAL/NTSC. Tests auf echter Hardware stehen noch aus.
+  PAL/NTSC. Der Kernal läuft auch auf echter Hardware (bestätigt vom Entwickler).
 - Einige Original-Reste (Kassettenroutinen) sind nicht mehr erreichbar und als
   solche kommentiert.
 - `stack_code` ($FB03) ist die Pause-Funktion CTRL-RETURN: „Programm anhalten,
