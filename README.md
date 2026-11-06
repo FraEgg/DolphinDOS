@@ -12,7 +12,7 @@
 | C64 Ultimate / DolphinDOS 2 hardware manual | [PDF](manuals/en/DolphinDos26UL_Manual.pdf) | [PDF](manuals/de/DolphinDos26UL_Handbuch.pdf) |
 | Technical notes | [docs/en](docs/en) | [docs/de](docs/de) |
 
-> **Status:** Everything has been developed and tested in the VICE emulator. Tests on real hardware (1541, Multi-Speeder V3, C64 Ultimate) are still outstanding. Reports from real hardware are very welcome.
+> **Status:** Developed and tested in the VICE emulator. The C64 kernal, the DolphinDos26 firmware for the 1541 Multi-Speeder and MS-FASTCOPY512 run on real hardware. Confirmation for DolphinDos26UL (C64 Ultimate, 1541) is still outstanding. Reports from real hardware are very welcome.
 
 ---
 
@@ -121,7 +121,7 @@ Full steps and troubleshooting are in the manuals.
 
 ## Known limits
 
-- Developed and tested in VICE only. Real-hardware tests are outstanding, and the case of a write-protected target disk with `CDW` is untested.
+- Developed and tested in VICE. The C64 kernal, the DolphinDos26 firmware and MS-FASTCOPY512 run on real hardware; other parts are not yet confirmed there. The case of a write-protected target disk with `CDW` is untested.
 - The content of the 512 KB RAM survives a drive reset, but not power-off.
 - `MS-MEMTEST512` overwrites the RAM content.
 - Programs with their own fast loader or copy protection sometimes only run with the original kernal and original DOS.
@@ -274,7 +274,7 @@ Alle Schritte und die Fehlersuche stehen in den Handbüchern.
 
 ## Bekannte Einschränkungen
 
-- Nur in VICE entwickelt und getestet. Tests auf echter Hardware stehen aus, der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet.
+- In VICE entwickelt und getestet. Der C64-Kernal, die Firmware DolphinDos26 und MS-FASTCOPY512 laufen auf echter Hardware; andere Teile sind dort noch nicht bestätigt. Der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet.
 - Der Inhalt des 512-KB-RAMs übersteht einen Reset des Laufwerks, aber nicht das Ausschalten.
 - `MS-MEMTEST512` überschreibt den RAM-Inhalt.
 - Programme mit eigenem Schnelllader oder Kopierschutz laufen mitunter nur mit Original-Kernal und Original-DOS.
