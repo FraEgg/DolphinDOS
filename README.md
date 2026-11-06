@@ -171,7 +171,6 @@ Terms of use: [LICENSE.md](LICENSE.md). In short: private, non-commercial use, n
 
 - Developer: Frank Eggen, <frankeggen@emden.net>
 - Projects: <https://github.com/fraegg>
-- Multi-Speeder hardware: <https://github.com/FraEgg/commodore-1541-switchless-floppydrive-8x-multi-floppy-speeder>
 - Voluntary donation: [PayPal](https://www.paypal.com/donate/?cmd=_s-xclick&hosted_button_id=Q8HXKYARXKT4L&ssrt=1714757590172)
 
 ---
@@ -324,5 +323,4 @@ Nutzungsbedingungen: [LICENSE.md](LICENSE.md). Kurz: privater, nicht kommerziell
 
 - Entwickler: Frank Eggen, <frankeggen@emden.net>
 - Projekte: <https://github.com/fraegg>
-- Multi-Speeder-Hardware: <https://github.com/FraEgg/commodore-1541-switchless-floppydrive-8x-multi-floppy-speeder>
 - Freiwillige Spende: [PayPal](https://www.paypal.com/donate/?cmd=_s-xclick&hosted_button_id=Q8HXKYARXKT4L&ssrt=1714757590172)
