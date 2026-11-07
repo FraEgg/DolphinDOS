@@ -198,6 +198,13 @@ payload checks DATA while waiting only about once per second, because every read
 cycle and alignment (`src/nibana.s`), write buffer (`src/nibwr.s`),
 weak bits (`src/nibweak.s`), REU (`src/reu.s`).
 
+Why slower than nibtools on a PC with an XUM1541: a full track takes about 1.5 s when
+reading (VICE, `tests/profile_nibcopy.py`): 220 ms reading, 363 ms transfer, about 850 ms
+evaluation on the 6510. nibtools computes the same steps on the PC and has verify off by
+default when writing (`track_match = 0`); here VERIFY is on by default. The drive itself
+makes no big difference: on a 1541, nibtools also fetches the raw data over a parallel
+cable, 8 KB per track.
+
 - Two-column main menu: on the left SETTINGS – PRESET (STANDARD / EXTENDED /
   CUSTOM 1-3), END TRACK, HALFTRACKS, EDIT PRESET (tracks, half tracks,
   ALIGNMENT, DENSITY, RETRIES, VERIFY, SAVE PRESETS as `MS-NIBCOPY.CFG`),
