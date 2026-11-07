@@ -142,7 +142,8 @@ Einstellung bzw. springt von rechts nach links.
     der REU (1 Slot ab 256 KB, 2 ab 512 KB); Lesen und Schreiben benutzen immer
     den gewählten Speicher. Die REU geht auch ohne Multi-Speeder und ohne API,
     aber nur mit Parallelverbindung: Das Tool prüft sie beim Start und bei jedem
-    Laufwerkswechsel und zeigt `PARALLEL: PIA` bzw. `PARALLEL: VIA1`; ohne sie
+    Laufwerkswechsel und zeigt `PARALLEL: PIA` bzw. `PARALLEL: VIA1` (auch an DolphinDos26DD2, dessen
+    PIA nur die RAM-Bänke schaltet); ohne sie
     `NO PARALLEL`, und REU wird nicht angeboten. Die Sektoren laufen dabei über
     `U1`/`U2` (langsamer als `MS-RAM`, das nur im Laufwerk arbeitet). MS-NIBCOPY512
     benutzt die REU von unten: Bei einer kleinen REU können sich die Daten beider
