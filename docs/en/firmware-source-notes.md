@@ -24,9 +24,30 @@ replaces bank 7 (`$70000`) with the build. Result:
 `build/AM27C040-…+7DolphinDos26_v3.3.bin`.
 
 `make builds` places the finished ROMs in the project directory `../Builds`:
-`1541DolphinDos26.bin` (64 KB, bank 7), the 512 KB EPROM image and
-`C1541_DOLPHINDOS26UL.bin` (see below). Existing files there are
+`1541DolphinDos26.bin` (64 KB, bank 7), the 512 KB EPROM image,
+`C1541_DOLPHINDOS26UL.bin` and `C1541_DOLPHINDOS26DD2.bin` (see below). Existing files there are
 overwritten (`make builds BUILDS=…` for a different target).
+
+## DolphinDos26DD2 (Multi-Speeder V3 with SpeedDOS parallel cable)
+
+`make dd2` builds `build/dd26dd2.bin`, `make builds` places it as
+`C1541_DOLPHINDOS26DD2.bin` (64 KB) next to `C1541_DOLPHINDOS26UL.bin`. It
+replaces `1541DolphinDos26.bin` as bank 8 of the Multi-Speeder EPROM (`$70000`).
+
+- Parallel cable like DolphinDos26UL (SpeedDOS style, data `$1801`, handshake
+  CB1/CA2; `-D DD26VIA`), so compatible with programs for this cable.
+- All functions of `1541DolphinDos26.bin`: MS-Addon, `CDR`/`CDW`/`CDM`,
+  MS-Addon API; XQ/XZ from the RAM disk also run over the cable.
+- The PIA now only switches the RAM banks (port B). Every reset (including `UJ`)
+  sets port A (`DDRA=0`) and CA2 (`CRA=4`) to input, so the lines may run
+  1:1 parallel to the cable.
+- Power-on message `73, DOLPHINDOS26  DD2` (same length as `1541`).
+- Cold start like UL, but with the signature `$A5 $5A` in `$60ED` (`$60F0` is
+  `ms_trks` here). `UJ` keeps settings and RAM disk.
+- MS-NIBCOPY512 needs at least build 48. Older builds find the PIA and
+  send there; on the DD2 ROM they report `NO ANSWER FROM DRIVE CODE`.
+
+Test: `tests/test_dd2.py`.
 
 ## DolphinDos26UL (C64 Ultimate / simple DolphinDOS 3)
 
@@ -41,10 +62,10 @@ MS-Addon at `$3000–$3FFF`. The C64U does not emulate a DolphinDOS 3 cable (PIA
 exactly 16 or 32 KB to `$8000–$FFFF`; this ROM is 32 KB.
 
 - DOS and DolphinDOS come from the same sources as `1541DolphinDos26.bin`,
-  assembled with `-D DD26UL`: power-on message `73, DOLPHINDOS26 C64U` and
+  assembled with `-D DD26UL -D DD26VIA`: power-on message `73, DOLPHINDOS26 C64U` and
   parallel routines for the VIA1 cable (cable detection, single bytes, XQ/XZ
   block transfer, port reset in reset and idle loop; taken from
-  `../DolphinDos2`). Without `DD26UL`, the PIA code is produced unchanged; the
+  `../DolphinDos2`). Without `DD26VIA`, the PIA code is produced unchanged; the
   C64 side (kernal) is the same for both cables. Instead of the
   MS-Addon, `addon/ul.s` is linked from `$8000` (`dd26ul.cfg`): the
   original sequences for `setjob`, `format`, `job_write`, XQ/XZ as well as the

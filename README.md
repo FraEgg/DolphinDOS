@@ -12,7 +12,7 @@
 | C64 Ultimate / DolphinDOS 2 hardware manual | [PDF](manuals/en/DolphinDos26UL_Manual.pdf) | [PDF](manuals/de/DolphinDos26UL_Handbuch.pdf) |
 | Technical notes | [docs/en](docs/en) | [docs/de](docs/de) |
 
-> **Status:** Developed and tested in the VICE emulator. The C64 kernal, the DolphinDos26 firmware for the 1541 Multi-Speeder and MS-FASTCOPY512 run on real hardware. Confirmation for DolphinDos26UL (C64 Ultimate, 1541) is still outstanding. Reports from real hardware are very welcome.
+> **Status:** Developed and tested in the VICE emulator. The C64 kernal, the DolphinDos26 firmware for the 1541 Multi-Speeder and MS-FASTCOPY512 run on real hardware. Confirmation for DolphinDos26UL (C64 Ultimate, 1541), DolphinDos26DD2 and the C64 II ROM is still outstanding. Reports from real hardware are very welcome.
 
 ---
 
@@ -22,13 +22,14 @@
 
 DolphinDos26 (DD26) is a further development of **DolphinDOS 3.0** by Günther Jilg and Jan Bubela. The number stands for the year 2026. It stays compatible in daily use with DolphinDOS 3.0: parallel transfer, track cache, the `@` and `X` commands, the 40-track format and the function keys work as before.
 
-The project consists of four parts:
+The project consists of five parts:
 
 | Part | What it does | Runs on |
 |---|---|---|
 | **DolphinDos26** | Drive firmware that uses the 512 KB RAM of the Multi-Speeder | 1541 with Switchless Multi-Speeder V3 |
 | **DolphinDos26UL** | Reduced firmware with the parallel cable on VIA1 | C64 Ultimate; real 1541 with DolphinDOS 2 hardware |
-| **C64DolphinDos26** | C64 kernal that combines DolphinDOS parallel, JiffyDOS and standard serial | C64, and C128 in C64 mode |
+| **DolphinDos26DD2** | All functions of DolphinDos26, but with the parallel cable on VIA1 like DolphinDos26UL | 1541 with Switchless Multi-Speeder V3 |
+| **C64DolphinDos26** | C64 kernal that combines DolphinDOS parallel, JiffyDOS and standard serial | C64, C64 II, and C128 in C64 mode |
 | **MS-Tools** | C64 programs for testing and copying | C64 mode, with the firmware above |
 
 <p align="center"><img src="assets/01_startbild.png" alt="Boot screen of the DolphinDos26 kernal" width="480"></p>
@@ -40,8 +41,11 @@ The project consists of four parts:
 | **1541 with Switchless Multi-Speeder V3** (512 KB, 6821 PIA) | [`1541DolphinDos26.bin`](rom/1541DolphinDos26.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Manual](manuals/en/DolphinDos26_Manual.pdf) |
 | **Commodore 64 Ultimate** (emulated drive) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL manual](manuals/en/DolphinDos26UL_Manual.pdf) |
 | **Real 1541 with DolphinDOS 2 hardware** (VIA1 cable, 8 KB RAM) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL manual](manuals/en/DolphinDos26UL_Manual.pdf) |
+| **1541 with Switchless Multi-Speeder V3 and SpeedDOS-style cable** (512 KB, VIA1 cable) | [`C1541_DOLPHINDOS26DD2.bin`](rom/C1541_DOLPHINDOS26DD2.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Manual](manuals/en/DolphinDos26_Manual.pdf); differences in the [firmware notes](docs/en/firmware-source-notes.md#dolphindos26dd2-multi-speeder-v3-with-speeddos-parallel-cable) |
 
-> **The drive ROMs are not interchangeable.** DolphinDos26 transfers over the PIA of the Multi-Speeder, DolphinDos26UL over VIA1. With the wrong ROM the parallel transfer hangs.
+**C64 II (short board):** BASIC and kernal share one ROM chip. Use [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (16 KB) there instead of `C64DolphinDos26.bin`. It holds the unchanged BASIC 901226-01 at offset `$0000` and the kernal at offset `$2000`.
+
+> **The drive ROMs are not interchangeable.** DolphinDos26 transfers over the PIA of the Multi-Speeder, DolphinDos26UL and DolphinDos26DD2 over VIA1. With the wrong ROM the parallel transfer hangs.
 
 ## Features
 
@@ -115,13 +119,17 @@ Program with 16,000 bytes, by protocol (also measured in VICE):
 
 **Multi-Speeder V3:** Put `1541DolphinDos26.bin` (64 KB) into bank 8 of your 512 KB EPROM image (the last 64 KB, offset `$70000`), program a 27C040 or 29F040 and fit it. Switch with `@I:8@RNROM`. The drive then reports `73, DOLPHINDOS26 1541`. Fit `C64DolphinDos26.bin` as the C64 kernal.
 
+**Multi-Speeder V3 with SpeedDOS-style cable:** As above, but with `C1541_DOLPHINDOS26DD2.bin` as bank 8. The drive then reports `73, DOLPHINDOS26  DD2`. At every drive reset the PIA data port and CA2 are inputs, so its lines may run 1:1 parallel to the cable.
+
+**C64 II:** Program `C64IIDolphinDos26.bin` (16 KB) and fit it in place of the combined BASIC/kernal ROM.
+
 **C64 Ultimate:** Copy both files to a USB stick or SD card. In the menu set for drive A: on, type 1541, device 8, 1541 ROM `C1541_DOLPHINDOS26UL.bin`, 8 KB RAM at $6000 to $7FFF, parallel cable on. Select `C64DolphinDos26.bin` as the kernal, save and cold start. `@` then shows `73,DOLPHINDOS26 C64U,00,00`.
 
 Full steps and troubleshooting are in the manuals.
 
 ## Known limits
 
-- Developed and tested in VICE. The C64 kernal, the DolphinDos26 firmware and MS-FASTCOPY512 run on real hardware; other parts are not yet confirmed there, including the REU storage and the D64 import and export of MS-FASTCOPY512 (whether a real SD2IEC accepts `.D64` as a plain file has not been checked). The case of a write-protected target disk with `CDW` is untested.
+- Developed and tested in VICE. The C64 kernal, the DolphinDos26 firmware and MS-FASTCOPY512 run on real hardware; other parts are not yet confirmed there, including DolphinDos26DD2, the C64 II ROM, the REU storage and the D64 import and export of MS-FASTCOPY512 (whether a real SD2IEC accepts `.D64` as a plain file has not been checked). The case of a write-protected target disk with `CDW` is untested. On DolphinDos26DD2, MS-FASTCOPY512 shows `PARALLEL: PIA` although the data runs over VIA1; copying is not affected.
 - The content of the 512 KB RAM survives a drive reset, but not power-off.
 - Colors: the kernal uses the colors of the original C64 ROM. Border, background and text are single ROM bytes ($ECD9, $ECDA, $E535), see [Personalization](docs/en/c64-kernal.md#personalization).
 - `MS-MEMTEST512` overwrites the RAM content.
@@ -182,13 +190,14 @@ Terms of use: [LICENSE.md](LICENSE.md). In short: private, non-commercial use, n
 
 DolphinDos26 (DD26) ist eine Weiterentwicklung von **DolphinDOS 3.0** von Günther Jilg und Jan Bubela. Die Zahl steht für das Jahr 2026. In der Bedienung bleibt es kompatibel zu DolphinDOS 3.0: Parallelübertragung, Track-Cache, die `@`- und `X`-Befehle, das 40-Spur-Format und die Funktionstasten funktionieren wie gewohnt.
 
-Das Projekt besteht aus vier Teilen:
+Das Projekt besteht aus fünf Teilen:
 
 | Teil | Aufgabe | Läuft auf |
 |---|---|---|
 | **DolphinDos26** | Laufwerks-Firmware, die die 512 KB RAM des Multi-Speeders nutzt | 1541 mit Switchless Multi-Speeder V3 |
 | **DolphinDos26UL** | Reduzierte Firmware mit Parallelkabel am VIA1 | C64 Ultimate; echte 1541 mit DolphinDOS-2-Hardware |
-| **C64DolphinDos26** | C64-Kernal, der DolphinDOS parallel, JiffyDOS und seriell vereint | C64 und C128 im C64-Modus |
+| **DolphinDos26DD2** | Alle Funktionen von DolphinDos26, aber mit dem Parallelkabel am VIA1 wie DolphinDos26UL | 1541 mit Switchless Multi-Speeder V3 |
+| **C64DolphinDos26** | C64-Kernal, der DolphinDOS parallel, JiffyDOS und seriell vereint | C64, C64 II und C128 im C64-Modus |
 | **MS-Tools** | C64-Programme zum Prüfen und Kopieren | C64-Modus, mit der Firmware oben |
 
 ## Welche Dateien brauche ich?
@@ -198,8 +207,11 @@ Das Projekt besteht aus vier Teilen:
 | **1541 mit Switchless Multi-Speeder V3** (512 KB, 6821-PIA) | [`1541DolphinDos26.bin`](rom/1541DolphinDos26.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Handbuch](manuals/de/DolphinDos26_Handbuch.pdf) |
 | **Commodore 64 Ultimate** (emuliertes Laufwerk) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL-Handbuch](manuals/de/DolphinDos26UL_Handbuch.pdf) |
 | **Echte 1541 mit DolphinDOS-2-Hardware** (VIA1-Kabel, 8 KB RAM) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL-Handbuch](manuals/de/DolphinDos26UL_Handbuch.pdf) |
+| **1541 mit Switchless Multi-Speeder V3 und SpeedDOS-Kabel** (512 KB, VIA1-Kabel) | [`C1541_DOLPHINDOS26DD2.bin`](rom/C1541_DOLPHINDOS26DD2.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Handbuch](manuals/de/DolphinDos26_Handbuch.pdf); Unterschiede in den [Firmware-Notizen](docs/de/firmware-source-notes.md#dolphindos26dd2-multi-speeder-v3-mit-speeddos-parallelkabel) |
 
-> **Die Laufwerks-ROMs sind nicht austauschbar.** DolphinDos26 überträgt über den PIA des Multi-Speeders, DolphinDos26UL über den VIA1. Mit dem falschen ROM hängt die Parallelübertragung.
+**C64 II (Kurzplatine):** BASIC und Kernal liegen in einem einzigen ROM-Baustein. Dort [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (16 KB) statt `C64DolphinDos26.bin` verwenden. Die Datei enthält das unveränderte BASIC 901226-01 bei Offset `$0000` und den Kernal bei Offset `$2000`.
+
+> **Die Laufwerks-ROMs sind nicht austauschbar.** DolphinDos26 überträgt über den PIA des Multi-Speeders, DolphinDos26UL und DolphinDos26DD2 über den VIA1. Mit dem falschen ROM hängt die Parallelübertragung.
 
 ## Funktionen
 
@@ -268,13 +280,17 @@ Programm mit 16 000 Bytes, nach Protokoll (ebenfalls in VICE gemessen):
 
 **Multi-Speeder V3:** `1541DolphinDos26.bin` (64 KB) in Bank 8 deines 512-KB-EPROM-Abbilds legen (die letzten 64 KB, Offset `$70000`), ein 27C040 oder 29F040 brennen und einsetzen. Umschalten mit `@I:8@RNROM`. Das Laufwerk meldet dann `73, DOLPHINDOS26 1541`. `C64DolphinDos26.bin` als C64-Kernal einsetzen.
 
+**Multi-Speeder V3 mit SpeedDOS-Kabel:** Wie oben, aber mit `C1541_DOLPHINDOS26DD2.bin` als Bank 8. Das Laufwerk meldet dann `73, DOLPHINDOS26  DD2`. Bei jedem Laufwerks-Reset sind der Datenport des PIA und CA2 Eingänge, seine Leitungen dürfen also 1:1 parallel zum Kabel liegen.
+
+**C64 II:** `C64IIDolphinDos26.bin` (16 KB) brennen und anstelle des kombinierten BASIC-/Kernal-ROMs einsetzen.
+
 **C64 Ultimate:** Beide Dateien auf einen USB-Stick oder eine SD-Karte kopieren. Im Menü für Laufwerk A einstellen: ein, Typ 1541, Gerät 8, 1541-ROM `C1541_DOLPHINDOS26UL.bin`, 8 KB RAM bei $6000 bis $7FFF, Parallelkabel ein. `C64DolphinDos26.bin` als Kernal wählen, speichern und kalt starten. `@` zeigt dann `73,DOLPHINDOS26 C64U,00,00`.
 
 Alle Schritte und die Fehlersuche stehen in den Handbüchern.
 
 ## Bekannte Einschränkungen
 
-- In VICE entwickelt und getestet. Der C64-Kernal, die Firmware DolphinDos26 und MS-FASTCOPY512 laufen auf echter Hardware; andere Teile sind dort noch nicht bestätigt, darunter die REU als Speicher und der D64-Import und -Export von MS-FASTCOPY512 (ob ein echtes SD2IEC `.D64` als einfache Datei annimmt, ist nicht geprüft). Der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet.
+- In VICE entwickelt und getestet. Der C64-Kernal, die Firmware DolphinDos26 und MS-FASTCOPY512 laufen auf echter Hardware; andere Teile sind dort noch nicht bestätigt, darunter DolphinDos26DD2, das C64-II-ROM, die REU als Speicher und der D64-Import und -Export von MS-FASTCOPY512 (ob ein echtes SD2IEC `.D64` als einfache Datei annimmt, ist nicht geprüft). Der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet. An DolphinDos26DD2 zeigt MS-FASTCOPY512 `PARALLEL: PIA`, obwohl die Daten über den VIA1 laufen; das Kopieren ist davon nicht betroffen.
 - Der Inhalt des 512-KB-RAMs übersteht einen Reset des Laufwerks, aber nicht das Ausschalten.
 - Farben: Der Kernal hat die Farben des Original-C64-ROMs. Rahmen, Hintergrund und Text sind einzelne ROM-Bytes ($ECD9, $ECDA, $E535), siehe [Personalisierung](docs/de/c64-kernal.md#personalisierung).
 - `MS-MEMTEST512` überschreibt den RAM-Inhalt.

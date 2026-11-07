@@ -4,7 +4,7 @@
 
 | Part | Rights holder |
 |---|---|
-| Extensions of DolphinDos26/DolphinDos26UL, C64 kernal DolphinDos26, MS-Tools, the manuals | © 2025–2026 Frank Eggen |
+| Extensions of DolphinDos26/DolphinDos26UL/DolphinDos26DD2, C64 kernal DolphinDos26, MS-Tools, the manuals | © 2025–2026 Frank Eggen |
 | DolphinDOS 3.0 | © Günther Jilg and Jan Bubela, Dolphin Software; "Dolphin" is a trademark of Jan Bubela and Günther Jilg |
 | JiffyDOS | © Mark Fellows / Creative Micro Designs |
 | CBM DOS 1541, C64 kernal and BASIC | © Commodore |
@@ -23,7 +23,7 @@ The rights of the original authors of DolphinDOS, JiffyDOS and the Commodore ROM
 
 | Teil | Rechteinhaber |
 |---|---|
-| Erweiterungen von DolphinDos26/DolphinDos26UL, C64-Kernal DolphinDos26, MS-Tools, die Handbücher | © 2025–2026 Frank Eggen |
+| Erweiterungen von DolphinDos26/DolphinDos26UL/DolphinDos26DD2, C64-Kernal DolphinDos26, MS-Tools, die Handbücher | © 2025–2026 Frank Eggen |
 | DolphinDOS 3.0 | © Günther Jilg und Jan Bubela, Dolphin Software; „Dolphin“ ist ein Warenzeichen von Jan Bubela und Günther Jilg |
 | JiffyDOS | © Mark Fellows / Creative Micro Designs |
 | CBM-DOS 1541, C64-Kernal und BASIC | © Commodore |

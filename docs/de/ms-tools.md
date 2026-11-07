@@ -183,14 +183,16 @@ Einstellung bzw. springt von rechts nach links.
 
 Nibble-Kopierer nach dem Vorbild der nibtools
 (github.com/rittwage/nibtools), auf den C64 portiert. Ein Payload
-(`src/drv-nib.s`, 1278 Bytes, `$0300–$07FD`; Variablen im Befehlspuffer
+(`src/drv-nib.s`, 1280 Bytes, `$0300–$07FF`, damit voll; Variablen im Befehlspuffer
 `$0200`) wird per M-W nach `$0300` geladen und per M-E gestartet; er
 spricht über das Parallelkabel mit dem C64 (`src/nibdrv.s`). Welches Kabel
 im Laufwerk steckt, erkennt der Payload beim Start selbst: Sitzt bei `$5000`
 ein 6821-PIA (Multi-Speeder bzw. DolphinDOS-3-Kabel; Prüfung über das
 DDRA/ORA-Umschalten mit CRA Bit 2), arbeitet er über den PIA, sonst über
 das SpeedDOS-Kabel am VIA1 (`$1801`, CB1/CA2) wie DolphinDos26UL am C64
-Ultimate. Die C64-Seite ist für beide Kabel gleich. Im VIA-Betrieb prüft der
+Ultimate. Auch die Firmware DolphinDos26DD2 (letztes Zeichen der
+Einschaltmeldung `$E5C7` = `$B2`) nutzt das VIA1-Kabel; ihr PIA schaltet nur
+die RAM-Bänke, MS-RAM bleibt als Ablage verfügbar. Die C64-Seite ist für beide Kabel gleich. Im VIA-Betrieb prüft der
 Payload DATA beim Warten nur etwa einmal pro Sekunde, weil jedes Lesen von
 `$1800` das CB1-Flag löscht. Die Auswertung läuft auf dem C64: Dichte (`scan_track`),
 Zyklus und Ausrichtung (`src/nibana.s`), Schreibpuffer (`src/nibwr.s`),

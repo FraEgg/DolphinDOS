@@ -12,7 +12,7 @@ JiffyDOS-Kernal, siehe
 ```
 make            # build/c64dd26.bin + byteweiser Vergleich mit ref/
 make B=tmp/x    # anderes Build-Verzeichnis
-make builds     # zusaetzlich nach ../Builds/C64DolphinDos26.bin kopieren (mit MD5)
+make builds     # zusaetzlich nach ../Builds kopieren: C64DolphinDos26.bin und C64IIDolphinDos26.bin (mit MD5)
 ```
 
 Benötigt `ca65`/`ld65` (cc65). `make` vergleicht das Ergebnis mit
@@ -216,6 +216,14 @@ Geändertes Verhalten:
 Nebenprodukte: `build/kernal.lst` (Listing), `build/c64dd26.lbl` (Labels für den
 VICE-Monitor), `build/c64dd26.map`.
 
+## C64 II
+
+Der C64 II (Kurzplatine) hat BASIC und Kernal in einem einzigen ROM-Baustein
+(Original 251913). Dafür erzeugt `make builds` die Datei `C64IIDolphinDos26.bin`
+(16 KB): bei Offset $0000 das unveränderte BASIC 901226-01, bei Offset $2000 der
+Kernal. Für C64 mit getrennten BASIC- und Kernal-Bausteinen bleibt
+`C64DolphinDos26.bin` die richtige Datei.
+
 ## Personalisierung
 
 Die Farben stehen als einzelne Bytes im ROM und lassen sich ohne Assembler
@@ -275,6 +283,8 @@ Hinweise:
 - Die Adressen gelten für diesen Stand des Kernals; bei späteren Fassungen vor
   dem Ändern das bisherige Byte vergleichen.
 - Eine geänderte Datei hat eine andere Prüfsumme als die veröffentlichte.
+- In `C64IIDolphinDos26.bin` steht der Kernal bei Offset $2000: Dort zu jedem
+  Datei-Offset aus den Tabellen $2000 addieren (z. B. Rahmen $2CD9).
 
 ## Aufbau
 
