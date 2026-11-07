@@ -32,7 +32,8 @@ NOTES = {
     'c64-kernal.md': ('C64DD26', 'README.md'),
     'ms-tools.md': ('MS-Tools', 'README.md'),
 }
-ROMS = ['1541DolphinDos26.bin', 'C1541_DOLPHINDOS26UL.bin', 'C64DolphinDos26.bin']
+ROMS = ['1541DolphinDos26.bin', 'C1541_DOLPHINDOS26UL.bin', 'C1541_DOLPHINDOS26DD2.bin',
+        'C64DolphinDos26.bin', 'C64IIDolphinDos26.bin']
 MANUALS = {'DolphinDos26_Handbuch.pdf': 'DolphinDos26_Manual.pdf',
            'DolphinDos26UL_Handbuch.pdf': 'DolphinDos26UL_Manual.pdf'}
 # MS-NIBCOPY512 is deliberately not published. The disk is rebuilt from scratch,

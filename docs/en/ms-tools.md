@@ -182,14 +182,16 @@ jumps from right to left.
 
 Nibble copier modeled on nibtools
 (github.com/rittwage/nibtools), ported to the C64. A payload
-(`src/drv-nib.s`, 1278 bytes, `$0300–$07FD`; variables in the command buffer
+(`src/drv-nib.s`, 1280 bytes, `$0300–$07FF`, and thus full; variables in the command buffer
 `$0200`) is loaded via M-W to `$0300` and started via M-E; it
 talks to the C64 over the parallel cable (`src/nibdrv.s`). The payload detects
 by itself at startup which cable is in the drive: if there is a 6821 PIA at `$5000`
 (Multi-Speeder or DolphinDOS 3 cable; checked via the
 DDRA/ORA switching with CRA bit 2), it works via the PIA, otherwise via
 the SpeedDOS cable on VIA1 (`$1801`, CB1/CA2) like DolphinDos26UL on the C64
-Ultimate. The C64 side is the same for both cables. In VIA operation, the
+Ultimate. The firmware DolphinDos26DD2 (last character of the power-on message
+`$E5C7` = `$B2`) also uses the VIA1 cable; its PIA only switches the RAM banks,
+and MS-RAM stays available as storage. The C64 side is the same for both cables. In VIA operation, the
 payload checks DATA while waiting only about once per second, because every read of
 `$1800` clears the CB1 flag. The evaluation runs on the C64: density (`scan_track`),
 cycle and alignment (`src/nibana.s`), write buffer (`src/nibwr.s`),
