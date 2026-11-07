@@ -79,10 +79,10 @@ RUN
 |---|---|---|
 | `MS-STATUS` | 23 | Shows the drive error channel |
 | `MS-MEMTEST512` | 26 | Tests the 512 KB SRAM (64 banks) with 4 patterns, 1 to 99 runs, result per bank |
-| `MS-FASTCOPY512` | 24 | Disk copy through the 512 KB RAM, 35/40/auto tracks, verify on/off, several copies, directory view |
+| `MS-FASTCOPY512` | 27 | Disk copy through the 512 KB RAM or a REU, 35/40/auto tracks, verify on/off, several copies, directory view, D64 file import and export |
 | `MS-RS232` | 3 | RS-232 driver in RAM at $9800 to $9FFF, because the kernal has no RS-232 routines |
 
-`MS-MEMTEST512` and `MS-FASTCOPY512` need the Multi-Speeder. The raw driver [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) is included as well.
+`MS-MEMTEST512` needs the Multi-Speeder. `MS-FASTCOPY512` works without it if there is a REU of at least 256 KB and a parallel connection (PIA or VIA1), for example with DolphinDos26UL. The raw driver [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) is included as well.
 
 > **MS-NIBCOPY512 is not published for now.** The manuals and technical notes describe it, but it is not on this disk and not in this repository. That is why the MD5 of `ms-tools.d64` stated in the manuals differs from the disk published here; use [CHECKSUMS.md5](CHECKSUMS.md5).
 
@@ -121,7 +121,7 @@ Full steps and troubleshooting are in the manuals.
 
 ## Known limits
 
-- Developed and tested in VICE. The C64 kernal, the DolphinDos26 firmware and MS-FASTCOPY512 run on real hardware; other parts are not yet confirmed there. The case of a write-protected target disk with `CDW` is untested.
+- Developed and tested in VICE. The C64 kernal, the DolphinDos26 firmware and MS-FASTCOPY512 run on real hardware; other parts are not yet confirmed there, including the REU storage and the D64 import and export of MS-FASTCOPY512 (whether a real SD2IEC accepts `.D64` as a plain file has not been checked). The case of a write-protected target disk with `CDW` is untested.
 - The content of the 512 KB RAM survives a drive reset, but not power-off.
 - Colors: the kernal uses the colors of the original C64 ROM. Border, background and text are single ROM bytes ($ECD9, $ECDA, $E535), see [Personalization](docs/en/c64-kernal.md#personalization).
 - `MS-MEMTEST512` overwrites the RAM content.
@@ -237,10 +237,10 @@ RUN
 |---|---|---|
 | `MS-STATUS` | 23 | Zeigt den Fehlerkanal des Laufwerks |
 | `MS-MEMTEST512` | 26 | Prüft die 512 KB SRAM (64 Bänke) mit 4 Mustern, 1 bis 99 Läufe, Ergebnis je Bank |
-| `MS-FASTCOPY512` | 24 | Diskettenkopie über das 512-KB-RAM, 35/40/AUTO Spuren, Verify an/aus, mehrere Kopien, Directory-Anzeige |
+| `MS-FASTCOPY512` | 27 | Diskettenkopie über das 512-KB-RAM oder eine REU, 35/40/AUTO Spuren, Verify an/aus, mehrere Kopien, Directory-Anzeige, D64-Import und -Export |
 | `MS-RS232` | 3 | RS-232-Treiber im RAM bei $9800 bis $9FFF, weil der Kernal keine RS-232-Routinen hat |
 
-`MS-MEMTEST512` und `MS-FASTCOPY512` brauchen den Multi-Speeder. Der reine Treiber [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) liegt ebenfalls bei.
+`MS-MEMTEST512` braucht den Multi-Speeder. `MS-FASTCOPY512` geht auch ohne ihn, wenn eine REU ab 256 KB und eine Parallelverbindung (PIA oder VIA1) vorhanden sind, zum Beispiel mit DolphinDos26UL. Der reine Treiber [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) liegt ebenfalls bei.
 
 > **MS-NIBCOPY512 wird vorerst nicht veröffentlicht.** Handbücher und technische Notizen beschreiben es, es ist aber weder auf dieser Diskette noch in diesem Repository. Deshalb weicht die in den Handbüchern genannte MD5 von `ms-tools.d64` von der hier veröffentlichten Diskette ab; maßgeblich ist [CHECKSUMS.md5](CHECKSUMS.md5).
 
@@ -274,7 +274,7 @@ Alle Schritte und die Fehlersuche stehen in den Handbüchern.
 
 ## Bekannte Einschränkungen
 
-- In VICE entwickelt und getestet. Der C64-Kernal, die Firmware DolphinDos26 und MS-FASTCOPY512 laufen auf echter Hardware; andere Teile sind dort noch nicht bestätigt. Der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet.
+- In VICE entwickelt und getestet. Der C64-Kernal, die Firmware DolphinDos26 und MS-FASTCOPY512 laufen auf echter Hardware; andere Teile sind dort noch nicht bestätigt, darunter die REU als Speicher und der D64-Import und -Export von MS-FASTCOPY512 (ob ein echtes SD2IEC `.D64` als einfache Datei annimmt, ist nicht geprüft). Der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet.
 - Der Inhalt des 512-KB-RAMs übersteht einen Reset des Laufwerks, aber nicht das Ausschalten.
 - Farben: Der Kernal hat die Farben des Original-C64-ROMs. Rahmen, Hintergrund und Text sind einzelne ROM-Bytes ($ECD9, $ECDA, $E535), siehe [Personalisierung](docs/de/c64-kernal.md#personalisierung).
 - `MS-MEMTEST512` überschreibt den RAM-Inhalt.
