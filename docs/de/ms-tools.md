@@ -199,6 +199,13 @@ Payload DATA beim Warten nur etwa einmal pro Sekunde, weil jedes Lesen von
 Zyklus und Ausrichtung (`src/nibana.s`), Schreibpuffer (`src/nibwr.s`),
 Weak Bits (`src/nibweak.s`), REU (`src/reu.s`).
 
+Warum langsamer als nibtools am PC mit XUM1541: Eine volle Spur braucht beim Lesen rund
+1,5 s (VICE, `tests/profile_nibcopy.py`): 220 ms lesen, 363 ms übertragen, rund 850 ms
+Auswertung auf dem 6510. nibtools rechnet dieselben Schritte auf dem PC und hat das Verify
+beim Schreiben in der Vorgabe aus (`track_match = 0`), hier ist VERIFY in der Vorgabe an.
+Das Laufwerk selbst ist kein großer Unterschied: nibtools holt an einer 1541 die Rohdaten
+ebenfalls über ein Parallelkabel, 8 KB je Spur.
+
 - Hauptmenü zweispaltig: links SETTINGS – PRESET (STANDARD / EXTENDED /
   CUSTOM 1-3), END TRACK, HALFTRACKS, EDIT PRESET (Spuren, Halbspuren,
   ALIGNMENT, DENSITY, RETRIES, VERIFY, SAVE PRESETS als `MS-NIBCOPY.CFG`),
