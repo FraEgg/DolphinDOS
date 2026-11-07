@@ -61,9 +61,12 @@ Routines: `ui_init`, `ui_exit`, `ui_puts` (text at `ui_row`/`ui_col` in
 | `tests/test_tools.py` | LOAD, LIST, RUN, interface, colors and exit of each tool in the patched VICE (GUI); different colors are set before each start, after exit border, background and text color must be the same again |
 | `tests/test_memtest.py` | MS-MEMTEST512: select drive 9 (missing), run without errors, run with a byte corrupted via the monitor, DolphinDOS afterwards |
 | `tests/test_fastcopy.py [on/off] [40] [side2]` | MS-FASTCOPY512: read and two copies, target D64 byte-identical to the source |
+| `tests/test_fastcopy_led.py` | MS-FASTCOPY512: red LED while reading/writing, DIRECTORY with paging, missing drive |
 | `tests/test_nibcopy.py` | MS-NIBCOPY512: read/write via MS-RAM and REU, target bit-identical to source, TRACK INFO, presets (20 checks) |
 | `tests/test_rs232.py` | MS-RS232: LIST header, install, send/receive via VICE's RS-232 emulation (TCP test server), floppy access with an open RS-232 file, unhook, rehook (8 checks) |
 | `tests/test_import.py [name\|test] [reu]` | MS-NIBCOPY512: IMPORT G64 FILE from drive 9, WRITE DISK, target = G64 file, for games start of the copy |
+| `tests/test_nibcopy_dir.py` | MS-NIBCOPY512: DIRECTORY, END TRACK after import, tracks in MS-RAM survive the directory |
+| `tests/test_nibcopy_names.py [fill byte ...]` | MS-NIBCOPY512: suggestion and input of drive and file name with pre-filled RAM |
 | `tests/test_led.py` | MS-NIBCOPY512: red LED on during reading, off afterwards |
 | `tests/test_export.py [name\|test] [reu]` | MS-NIBCOPY512: EXPORT G64 FILE to drive 9 (directory), file = source, for games from `../G64` start of the exported file |
 | `tests/test_protected.py` etc. | MS-NIBCOPY512 with copy-protected G64 images (folder `../G64`), profiling (`profile_*.py`) |
@@ -138,6 +141,14 @@ Uses the MS-Addon API of DolphinDos26 (jump table from `$3FFF`, see
 - Actions: `COPY DISK` (read, then write), `READ DISK INTO RAM`,
   `WRITE RAM TO DISK`; after each write, `ANOTHER COPY?` asks – this
   produces any number of copies from one read
+- `DIRECTORY` shows the directory of the disk in the selected drive
+  (CRSR up/down: line, left/right: page, RETURN or `←`: back); also works
+  without the MS-Addon API. Up to 160 lines; the last one (`BLOCKS FREE`)
+  always stays visible
+- The red LED is lit during the whole of reading and writing: the tool
+  keeps a direct access channel (`#`) open during the session, because the
+  DOS idle loop otherwise switches the LED off after each command;
+  API OPEN/CLOSE switch it on themselves (code in the `M-E` command, no ROM change)
 - If the target disk is not readable (read errors 20-29 on opening), the
   tool asks `NOT FORMATTED - FORMAT 35 TRACKS?` (or 40) and on
   RETURN formats with `N:` – name and ID from the BAM of the source in the RAM slot (API E6),
@@ -167,11 +178,15 @@ weak bits (`src/nibweak.s`), REU (`src/reu.s`).
   CUSTOM 1-3), END TRACK, HALFTRACKS, EDIT PRESET (tracks, half tracks,
   ALIGNMENT, DENSITY, RETRIES, VERIFY, SAVE PRESETS as `MS-NIBCOPY.CFG`),
   DRIVE 8-11, STORAGE; on the right ACTIONS – COPY DISK, READ DISK, WRITE DISK
-  (then ANOTHER COPY?), IMPORT G64 FILE, EXPORT G64 FILE, TRACK INFO, QUIT.
+  (then ANOTHER COPY?), IMPORT G64 FILE, EXPORT G64 FILE, TRACK INFO, DIRECTORY, QUIT.
   CRSR up/down moves through all items, CRSR left/right changes a
   setting or jumps from the right column to the left
 - During reading and writing, the drive's red LED is lit (payload:
   with the motor; afterwards the DOS sets it again itself)
+- DIRECTORY: directory of the selected drive as in MS-FASTCOPY512
+  (CRSR up/down: line, left/right: page; RETURN or `_`: back). The tracks in
+  memory are kept; the payload is reloaded afterwards, because the DOS buffers
+  are where it sits
 - STORAGE: MS-RAM (track t -> bank t, half tracks banks 43-62) or REU
   (8 KB per slot, size is detected; in the drive, bank 63 serves as a buffer)
 - Writing: measure write protection, rotation speed and capacity per density, then
@@ -193,7 +208,9 @@ weak bits (`src/nibweak.s`), REU (`src/reu.s`).
   the track applies from its start. The bytes are written unchanged
   (only syncs of at least two `$FF` are adjusted), short syncs
   and weak bits are also preserved. The tracks in the file must be in
-  ascending order (VICE, nibtools, EXPORT G64 FILE).
+  ascending order (VICE, nibtools, EXPORT G64 FILE). Afterwards
+  END TRACK shows the last track of the file (value of the current preset,
+  so it also applies to the next read; saved only with SAVE PRESETS).
 - Memory: program $0801-$5FFF, CODE2 (import, export, menu) is loaded
   behind it and copied to $A000 at startup (BASIC ROM off,
   on again at exit); the waiting half track is under the KERNAL
