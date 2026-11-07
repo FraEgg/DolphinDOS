@@ -105,10 +105,10 @@ version (e.g. for the 1571) provides the same table.
 | `$3FFF` | API version (1) |
 | `$3FFE` | number of entry points (7) |
 | `$3FFC` | signature `"MS"` |
-| `$3FF9` | E0 `OPEN` (side 1/2, direction 0 = read / 1 = write, verify 0 = off / 1 = on / 2 = XV as configured) |
+| `$3FF9` | E0 `OPEN` (side 1/2, direction 0 = read / 1 = write, verify 0 = off / 1 = on / 2 = XV as configured). Writing a 40-track side: the target is checked as with `CDW` (`66`, `21`, `29`) |
 | `$3FF6` | E1 `TRACK` (track 1–40): read or write one track, RAM location as with `CDR1`/`CDR2` |
 | `$3FF3` | E2 `CLOSE` (track count 35/40, remembered on read for `CDW` and `INFO`; on write, the last track is written back) |
-| `$3FF0` | E3 `PROBE` (track): seek job, `00` = header found |
+| `$3FF0` | E3 `PROBE` (track): seek job, `00` = header with the disk's ID found, different ID: `29` |
 | `$3FED` | E4 `INFO`: message `00, OK,t1,t2` = track count of side 1 and 2 |
 | `$3FEA` | E5 `ABORT`: clean up after an error (discard cache, XR/XV/write-back as before `OPEN`) |
 | `$3FE7` | E6 `SECTOR` (side 1/2, track, sector): copy a sector from RAM to the DOS buffer `$0300`, then read it via `M-R` (e.g. BAM 18/0 for disk name and ID) |

@@ -61,9 +61,12 @@ Routinen: `ui_init`, `ui_exit`, `ui_puts` (Text bei `ui_row`/`ui_col` in
 | `tests/test_tools.py` | LOAD, LIST, RUN, Oberfläche, Farben und Beenden jedes Tools im gepatchten VICE (GUI); vor jedem Start andere Farben gesetzt, nach dem Beenden müssen Rahmen, Hintergrund und Textfarbe wieder so sein |
 | `tests/test_memtest.py` | MS-MEMTEST512: Laufwerk 9 (fehlt) wählen, Lauf ohne Fehler, Lauf mit per Monitor verfälschtem Byte, DolphinDOS danach |
 | `tests/test_fastcopy.py [on/off] [40] [side2]` | MS-FASTCOPY512: lesen und zwei Kopien, Ziel-D64 byte-gleich zur Quelle |
+| `tests/test_fastcopy_led.py` | MS-FASTCOPY512: rote LED beim Lesen/Schreiben, DIRECTORY mit Blättern, fehlendes Laufwerk |
 | `tests/test_nibcopy.py` | MS-NIBCOPY512: Lesen/Schreiben über MS-RAM und REU, Ziel bitweise = Quelle, TRACK INFO, Presets (20 Prüfungen) |
 | `tests/test_rs232.py` | MS-RS232: LIST-Kopf, Installieren, Senden/Empfangen über die RS-232-Emulation von VICE (TCP-Testserver), Floppyzugriff bei offener RS-232-Datei, Aushängen, Wiedereinhängen (8 Prüfungen) |
 | `tests/test_import.py [name\|test] [reu]` | MS-NIBCOPY512: IMPORT G64 FILE von Laufwerk 9, WRITE DISK, Ziel = G64-Datei, bei Spielen Start der Kopie |
+| `tests/test_nibcopy_dir.py` | MS-NIBCOPY512: DIRECTORY, END TRACK nach dem Import, Spuren im MS-RAM überstehen das Directory |
+| `tests/test_nibcopy_names.py [Füllbyte ...]` | MS-NIBCOPY512: Vorschlag und Eingabe von Laufwerk und Dateiname bei vorbelegtem RAM |
 | `tests/test_led.py` | MS-NIBCOPY512: rote LED beim Lesen an, danach aus |
 | `tests/test_export.py [name\|test] [reu]` | MS-NIBCOPY512: EXPORT G64 FILE auf Laufwerk 9 (Verzeichnis), Datei = Quelle, bei Spielen aus `../G64` Start der exportierten Datei |
 | `tests/test_protected.py` u. a. | MS-NIBCOPY512 mit G64-Images mit Kopierschutz (Ordner `../G64`), Profiling (`profile_*.py`) |
@@ -138,6 +141,14 @@ Benutzt die MS-Addon-API von DolphinDos26 (Sprungtabelle ab `$3FFF`, siehe
 - Aktionen: `COPY DISK` (lesen, dann schreiben), `READ DISK INTO RAM`,
   `WRITE RAM TO DISK`; nach jedem Schreiben fragt `ANOTHER COPY?` – so
   entstehen beliebig viele Kopien aus einer Lesung
+- `DIRECTORY` zeigt das Inhaltsverzeichnis der Diskette im gewählten Laufwerk
+  (CRSR hoch/runter: Zeile, links/rechts: Seite, RETURN oder `←`: zurück);
+  geht auch ohne MS-Addon-API. Bis 160 Zeilen; die letzte (`BLOCKS FREE`)
+  bleibt immer sichtbar
+- Die rote LED leuchtet während des gesamten Lesens und Schreibens: Das Tool
+  hält in der Sitzung einen Direktzugriffskanal (`#`) offen, denn die
+  Idle-Schleife des DOS schaltet die LED sonst nach jedem Befehl aus;
+  API-OPEN/-CLOSE schalten sie selbst ein (Code im `M-E`-Befehl, kein ROM-Eingriff)
 - Ist die Zieldiskette nicht lesbar (Lesefehler 20-29 beim Öffnen), fragt
   das Tool `NOT FORMATTED - FORMAT 35 TRACKS?` (bzw. 40) und formatiert bei
   RETURN mit `N:` – Name und ID aus der BAM der Quelle im RAM-Slot (API E6),
@@ -167,11 +178,15 @@ Weak Bits (`src/nibweak.s`), REU (`src/reu.s`).
   CUSTOM 1-3), END TRACK, HALFTRACKS, EDIT PRESET (Spuren, Halbspuren,
   ALIGNMENT, DENSITY, RETRIES, VERIFY, SAVE PRESETS als `MS-NIBCOPY.CFG`),
   DRIVE 8-11, STORAGE; rechts ACTIONS – COPY DISK, READ DISK, WRITE DISK
-  (danach ANOTHER COPY?), IMPORT G64 FILE, EXPORT G64 FILE, TRACK INFO, QUIT.
+  (danach ANOTHER COPY?), IMPORT G64 FILE, EXPORT G64 FILE, TRACK INFO, DIRECTORY, QUIT.
   CRSR auf/ab geht durch alle Punkte, CRSR links/rechts ändert eine
   Einstellung bzw. springt aus der rechten Spalte nach links
 - Während Lesen und Schreiben leuchtet die rote LED des Laufwerks (Payload:
   mit dem Motor; danach setzt das DOS sie wieder selbst)
+- DIRECTORY: Inhaltsverzeichnis des gewählten Laufwerks wie bei MS-FASTCOPY512
+  (CRSR auf/ab: Zeile, links/rechts: Seite; RETURN oder `_`: zurück). Die Spuren
+  im Speicher bleiben erhalten; der Payload wird danach neu geladen, weil die
+  DOS-Puffer dort liegen, wo er steht
 - STORAGE: MS-RAM (Spur t -> Bank t, Halbspuren Bank 43-62) oder REU
   (8 KB je Platz, Größe wird erkannt; im Laufwerk dient Bank 63 als Puffer)
 - Schreiben: Schreibschutz, Drehzahl und Kapazität je Dichte messen, dann
@@ -193,7 +208,9 @@ Weak Bits (`src/nibweak.s`), REU (`src/reu.s`).
   gilt die Spur ab ihrem Anfang. Die Bytes werden unverändert geschrieben
   (nur Syncs aus mindestens zwei `$FF` werden angepasst), auch kurze Syncs
   und Weak Bits bleiben erhalten. Die Spuren der Datei müssen in
-  aufsteigender Reihenfolge liegen (VICE, nibtools, EXPORT G64 FILE).
+  aufsteigender Reihenfolge liegen (VICE, nibtools, EXPORT G64 FILE). Danach
+  zeigt END TRACK die letzte Spur der Datei (Wert der aktuellen Voreinstellung,
+  gilt also auch für die nächste Lesung; gespeichert nur mit SAVE PRESETS).
 - Speicher: Programm $0801-$5FFF, CODE2 (Import, Export, Menü) wird
   dahinter mitgeladen und beim Start nach $A000 kopiert (BASIC-ROM aus,
   beim Beenden wieder an); die wartende Halbspur liegt unter dem KERNAL

@@ -105,10 +105,10 @@ Fassung (z. B. für die 1571) stellt dieselbe Tabelle bereit.
 | `$3FFF` | API-Version (1) |
 | `$3FFE` | Anzahl der Einsprünge (7) |
 | `$3FFC` | Kennung `"MS"` |
-| `$3FF9` | E0 `OPEN` (Seite 1/2, Richtung 0 = lesen / 1 = schreiben, Verify 0 = aus / 1 = an / 2 = XV wie eingestellt) |
+| `$3FF9` | E0 `OPEN` (Seite 1/2, Richtung 0 = lesen / 1 = schreiben, Verify 0 = aus / 1 = an / 2 = XV wie eingestellt). Schreiben einer 40-Spur-Seite: Ziel wird wie bei `CDW` geprüft (`66`, `21`, `29`) |
 | `$3FF6` | E1 `TRACK` (Spur 1–40): eine Spur lesen bzw. schreiben, RAM-Lage wie `CDR1`/`CDR2` |
 | `$3FF3` | E2 `CLOSE` (Spuranzahl 35/40, beim Lesen für `CDW` und `INFO` gemerkt; beim Schreiben wird die letzte Spur zurückgeschrieben) |
-| `$3FF0` | E3 `PROBE` (Spur): Suchjob, `00` = Header gefunden |
+| `$3FF0` | E3 `PROBE` (Spur): Suchjob, `00` = Header mit der ID der Diskette gefunden, andere ID: `29` |
 | `$3FED` | E4 `INFO`: Meldung `00, OK,t1,t2` = Spuranzahl von Seite 1 und 2 |
 | `$3FEA` | E5 `ABORT`: nach einem Fehler aufräumen (Cache verwerfen, XR/XV/Write-back wie vor `OPEN`) |
 | `$3FE7` | E6 `SECTOR` (Seite 1/2, Spur, Sektor): Sektor aus dem RAM in den DOS-Puffer `$0300` kopieren, danach per `M-R` lesen (z. B. BAM 18/0 für Diskname und ID) |

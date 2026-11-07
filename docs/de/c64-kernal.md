@@ -171,16 +171,19 @@ mit `FREI:` und dem Label `frei_xxxx` markiert und mit `$AA` gefüllt.
 | $F731–$F735 | 5 | Rest hinter dec_tab_lo |
 | $F765–$F769 | 5 | Rest hinter dd_fkey_init |
 | $F88E–$F88F | 2 | Rest des alten Ausweichwegs |
-| $F949–$F951 | 9 | Rest hinter jd_nibtab |
-| $FA64–$FA6B | 8 | Rest hinter neuem Code |
+| $FA6B–$FA6B | 1 | Rest hinter dd_ctrl_std |
 | $FB91–$FBA0 | 16 | Kassettenreste udst/rd180, Monitor (mon_out_x, out_space) |
 | $FCC1–$FCD0 | 16 | tote Kassettenroutinen tnif/tnof |
 | $FE17–$FE17 | 1 | Rest hinter txt_ntsc (RS-232-Status in READST) |
-| **gesamt** | **169** | |
+| **gesamt** | **153** | |
 
 Geändertes Verhalten:
 - `SYS 0` und BRK gehen über den BRK-Vektor $0316, Standard ist der BASIC-Warmstart.
 - CTRL + Reset/RESTORE hat keine Funktion mehr.
+- Farben wie im Original-C64-ROM: Rahmen $0E, Hintergrund $06, Text $0E (Dolphin:
+  $00, $00, $03), siehe [Personalisierung](#personalisierung). Auch die Texte des
+  Einschaltbilds erscheinen in der Textfarbe: Neuer Steuercode $06 = Standard-Textfarbe
+  (`dd_ctrl_std` $FA64, `dd_std_col` $F949) ersetzt im Bild die festen Cyan-Codes $9F.
 - LISTN gibt CLK bei UNLISTEN wieder frei wie im Original.
 - Parallel-LOAD/-SAVE (`dd_load`/`dd_save`) fragen die STOP-Taste nach jeder
   Seite mit `jsr stop` ab (abgebrochen wird nur bei `stkey` = $7F, wie beim
@@ -212,6 +215,66 @@ Geändertes Verhalten:
   „PLAY?“/„REC&PLAY?“), Auswahl im Ausweichweg `dd_mode_msg` ($EA64).
 Nebenprodukte: `build/kernal.lst` (Listing), `build/c64dd26.lbl` (Labels für den
 VICE-Monitor), `build/c64dd26.map`.
+
+## Personalisierung
+
+Die Farben stehen als einzelne Bytes im ROM und lassen sich ohne Assembler
+ändern: Datei `C64DolphinDos26.bin` (8 KB, Adresse $E000 = Datei-Offset $0000)
+kopieren, die Bytes mit einem Hex-Editor ändern und die Kopie als Kernal benutzen.
+Der C64 prüft keine Prüfsumme des Kernals. Ab Werk gelten die Werte des
+Original-C64-ROMs.
+
+| Farbe | ROM-Adresse | Datei-Offset | Wert ab Werk |
+|---|---|---|---|
+| Rahmen | $ECD9 | $0CD9 | $0E (hellblau) |
+| Hintergrund | $ECDA | $0CDA | $06 (blau) |
+| Text (auch `READY.`, Cursor, CTRL-V) | $E535 | $0535 | $0E (hellblau) |
+
+Farbwerte:
+
+| Wert | Farbe | Wert | Farbe |
+|---|---|---|---|
+| $00 | schwarz | $08 | orange |
+| $01 | weiß | $09 | braun |
+| $02 | rot | $0A | hellrot |
+| $03 | cyan | $0B | grau 1 |
+| $04 | lila | $0C | grau 2 |
+| $05 | grün | $0D | hellgrün |
+| $06 | blau | $0E | hellblau |
+| $07 | gelb | $0F | grau 3 |
+
+Alle Texte des Einschaltbilds folgen der Textfarbe ($E535). Nur die Farbbalken
+haben eigene Farben, als PETSCII-Steuercodes im Text:
+
+| Balken | ROM-Adresse | Datei-Offset | Code ab Werk |
+|---|---|---|---|
+| 1 | $F001 | $1001 | $1C (rot) |
+| 2 | $F02D | $102D | $81 (orange) |
+| 3 | $F03F | $103F | $9E (gelb) |
+| 4 | $F06B | $106B | $1E (grün) |
+| 5 | $F079 | $1079 | $9A (hellblau) |
+| 6 | $E473 | $0473 | $9C (lila) |
+
+PETSCII-Steuercodes der Farben:
+
+| Code | Farbe | Code | Farbe |
+|---|---|---|---|
+| $90 | schwarz | $81 | orange |
+| $05 | weiß | $95 | braun |
+| $1C | rot | $96 | hellrot |
+| $9F | cyan | $97 | grau 1 |
+| $9C | lila | $98 | grau 2 |
+| $1E | grün | $99 | hellgrün |
+| $1F | blau | $9A | hellblau |
+| $9E | gelb | $9B | grau 3 |
+
+Hinweise:
+- Text- und Hintergrundfarbe nicht gleich wählen, sonst ist nichts mehr lesbar.
+- Der Steuercode $06 (`PRINT CHR$(6);`) ist neu und stellt die Textfarbe aus $E535 ein.
+  Das Einschaltbild benutzt ihn nach jedem Balken.
+- Die Adressen gelten für diesen Stand des Kernals; bei späteren Fassungen vor
+  dem Ändern das bisherige Byte vergleichen.
+- Eine geänderte Datei hat eine andere Prüfsumme als die veröffentlichte.
 
 ## Aufbau
 

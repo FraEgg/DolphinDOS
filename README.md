@@ -79,7 +79,7 @@ RUN
 |---|---|---|
 | `MS-STATUS` | 23 | Shows the drive error channel |
 | `MS-MEMTEST512` | 26 | Tests the 512 KB SRAM (64 banks) with 4 patterns, 1 to 99 runs, result per bank |
-| `MS-FASTCOPY512` | 22 | Disk copy through the 512 KB RAM, 35/40/auto tracks, verify on/off, several copies |
+| `MS-FASTCOPY512` | 24 | Disk copy through the 512 KB RAM, 35/40/auto tracks, verify on/off, several copies, directory view |
 | `MS-RS232` | 3 | RS-232 driver in RAM at $9800 to $9FFF, because the kernal has no RS-232 routines |
 
 `MS-MEMTEST512` and `MS-FASTCOPY512` need the Multi-Speeder. The raw driver [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) is included as well.
@@ -123,6 +123,7 @@ Full steps and troubleshooting are in the manuals.
 
 - Developed and tested in VICE. The C64 kernal, the DolphinDos26 firmware and MS-FASTCOPY512 run on real hardware; other parts are not yet confirmed there. The case of a write-protected target disk with `CDW` is untested.
 - The content of the 512 KB RAM survives a drive reset, but not power-off.
+- Colors: the kernal uses the colors of the original C64 ROM. Border, background and text are single ROM bytes ($ECD9, $ECDA, $E535), see [Personalization](docs/en/c64-kernal.md#personalization).
 - `MS-MEMTEST512` overwrites the RAM content.
 - Programs with their own fast loader or copy protection sometimes only run with the original kernal and original DOS.
 - DolphinDos26 uses illegal NMOS 6502 instructions like DolphinDOS, so it does not run on a WDC 65C02.
@@ -236,7 +237,7 @@ RUN
 |---|---|---|
 | `MS-STATUS` | 23 | Zeigt den Fehlerkanal des Laufwerks |
 | `MS-MEMTEST512` | 26 | Prüft die 512 KB SRAM (64 Bänke) mit 4 Mustern, 1 bis 99 Läufe, Ergebnis je Bank |
-| `MS-FASTCOPY512` | 22 | Diskettenkopie über das 512-KB-RAM, 35/40/AUTO Spuren, Verify an/aus, mehrere Kopien |
+| `MS-FASTCOPY512` | 24 | Diskettenkopie über das 512-KB-RAM, 35/40/AUTO Spuren, Verify an/aus, mehrere Kopien, Directory-Anzeige |
 | `MS-RS232` | 3 | RS-232-Treiber im RAM bei $9800 bis $9FFF, weil der Kernal keine RS-232-Routinen hat |
 
 `MS-MEMTEST512` und `MS-FASTCOPY512` brauchen den Multi-Speeder. Der reine Treiber [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) liegt ebenfalls bei.
@@ -275,6 +276,7 @@ Alle Schritte und die Fehlersuche stehen in den Handbüchern.
 
 - In VICE entwickelt und getestet. Der C64-Kernal, die Firmware DolphinDos26 und MS-FASTCOPY512 laufen auf echter Hardware; andere Teile sind dort noch nicht bestätigt. Der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet.
 - Der Inhalt des 512-KB-RAMs übersteht einen Reset des Laufwerks, aber nicht das Ausschalten.
+- Farben: Der Kernal hat die Farben des Original-C64-ROMs. Rahmen, Hintergrund und Text sind einzelne ROM-Bytes ($ECD9, $ECDA, $E535), siehe [Personalisierung](docs/de/c64-kernal.md#personalisierung).
 - `MS-MEMTEST512` überschreibt den RAM-Inhalt.
 - Programme mit eigenem Schnelllader oder Kopierschutz laufen mitunter nur mit Original-Kernal und Original-DOS.
 - DolphinDos26 verwendet wie DolphinDOS illegale NMOS-6502-Befehle und läuft daher nicht auf einer WDC 65C02.
