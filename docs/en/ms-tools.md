@@ -61,6 +61,8 @@ Routines: `ui_init`, `ui_exit`, `ui_puts` (text at `ui_row`/`ui_col` in
 | `tests/test_tools.py` | LOAD, LIST, RUN, interface, colors and exit of each tool in the patched VICE (GUI); different colors are set before each start, after exit border, background and text color must be the same again |
 | `tests/test_memtest.py` | MS-MEMTEST512: select drive 9 (missing), run without errors, run with a byte corrupted via the monitor, DolphinDOS afterwards |
 | `tests/test_fastcopy.py [on/off] [40] [side2]` | MS-FASTCOPY512: read and two copies, target D64 byte-identical to the source |
+| `tests/test_fastcopy_reu.py [case]` | MS-FASTCOPY512 with REU: VIA1/PIA detection, copies byte-identical, 40 tracks, formatting, write protection, without REU/parallel |
+| `tests/test_fastcopy_d64.py [case]` | MS-FASTCOPY512: IMPORT/EXPORT D64 FILE with MS-RAM and REU, 35/40 tracks, file = disk, invalid files |
 | `tests/test_fastcopy_led.py` | MS-FASTCOPY512: red LED while reading/writing, DIRECTORY with paging, missing drive |
 | `tests/test_nibcopy.py` | MS-NIBCOPY512: read/write via MS-RAM and REU, target bit-identical to source, TRACK INFO, presets (20 checks) |
 | `tests/test_rs232.py` | MS-RS232: LIST header, install, send/receive via VICE's RS-232 emulation (TCP test server), floppy access with an open RS-232 file, unhook, rehook (8 checks) |
@@ -130,17 +132,36 @@ track by track with display (data copy like `CDR`/`CDW`).
 Uses the MS-Addon API of DolphinDos26 (jump table from `$3FFF`, see
 `dd25/README.md`).
 
+Two-column menu as in MS-NIBCOPY512: `SETTINGS` on the left, `ACTIONS` on the right.
+CRSR up/down moves through all items, CRSR left/right changes a setting or
+jumps from right to left.
+
 - Settings (CRSR left/right or RETURN):
-  - `RAM SLOT: 1/2` – one of the two RAM halves; reading and writing
-    always use the selected slot (internally side 1/2 like `CDR1`/`CDR2`)
+  - `STORAGE` – `MS-RAM 1/2`: one of the two RAM halves of the Multi-Speeder
+    (internally side 1/2 like `CDR1`/`CDR2`), `REU 1/2`: 256 KB each at the top end
+    of the REU (1 slot from 256 KB, 2 from 512 KB); reading and writing always use
+    the selected memory. The REU also works without a Multi-Speeder and without the
+    API, but only with a parallel connection: the tool checks it at startup and on
+    every drive change and shows `PARALLEL: PIA` or `PARALLEL: VIA1`; without it
+    `NO PARALLEL`, and the REU is not offered. The sectors travel via
+    `U1`/`U2` (slower than `MS-RAM`, which works only inside the drive). MS-NIBCOPY512
+    uses the REU from the bottom: with a small REU the data of the two tools can
+    overwrite each other, which the tool does not always detect
   - `TRACKS: 35/40/AUTO` – AUTO checks track 36 like `CDR`
   - `VERIFY: ON/OFF` – XV for writing only
   - `DRIVE: 8-11` – preset to the drive the program was
     loaded from; on a change, the API is checked on the new drive
     ("DRIVE 09: NO MS-ADDON API" if it is missing)
-- Actions: `COPY DISK` (read, then write), `READ DISK INTO RAM`,
-  `WRITE RAM TO DISK`; after each write, `ANOTHER COPY?` asks – this
-  produces any number of copies from one read
+- Actions: `COPY DISK` (read, then write), `READ DISK`, `WRITE DISK`; after
+  each write, `ANOTHER COPY?` asks – this produces any number of copies from
+  one read
+- `EXPORT D64 FILE` / `IMPORT D64 FILE`: write the contents of the memory as a D64
+  file to a drive or load it from there, typically an SD2IEC. Dialogs as in
+  MS-NIBCOPY512 (`EXPORT TO DRIVE: 09`, `FILE NAME:`, `.D64` is appended, an
+  existing file is replaced on export). Import: 35 or 40 tracks, also with an
+  error table (ignored), other sizes report `NOT A VALID D64 FILE`. With `MS-RAM`,
+  its drive cannot be target or source; writing into the MS-RAM needs no new API
+  (sector via `#0` to `$0300`, code in the `M-E` command copies it into the bank)
 - `DIRECTORY` shows the directory of the disk in the selected drive
   (CRSR up/down: line, left/right: page, RETURN or `←`: back); also works
   without the MS-Addon API. Up to 160 lines; the last one (`BLOCKS FREE`)

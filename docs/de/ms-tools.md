@@ -61,6 +61,8 @@ Routinen: `ui_init`, `ui_exit`, `ui_puts` (Text bei `ui_row`/`ui_col` in
 | `tests/test_tools.py` | LOAD, LIST, RUN, Oberfläche, Farben und Beenden jedes Tools im gepatchten VICE (GUI); vor jedem Start andere Farben gesetzt, nach dem Beenden müssen Rahmen, Hintergrund und Textfarbe wieder so sein |
 | `tests/test_memtest.py` | MS-MEMTEST512: Laufwerk 9 (fehlt) wählen, Lauf ohne Fehler, Lauf mit per Monitor verfälschtem Byte, DolphinDOS danach |
 | `tests/test_fastcopy.py [on/off] [40] [side2]` | MS-FASTCOPY512: lesen und zwei Kopien, Ziel-D64 byte-gleich zur Quelle |
+| `tests/test_fastcopy_reu.py [fall]` | MS-FASTCOPY512 mit REU: VIA1/PIA-Erkennung, Kopien byte-gleich, 40 Spuren, Formatieren, Schreibschutz, ohne REU/Parallel |
+| `tests/test_fastcopy_d64.py [fall]` | MS-FASTCOPY512: IMPORT/EXPORT D64 FILE mit MS-RAM und REU, 35/40 Spuren, Datei = Diskette, ungültige Dateien |
 | `tests/test_fastcopy_led.py` | MS-FASTCOPY512: rote LED beim Lesen/Schreiben, DIRECTORY mit Blättern, fehlendes Laufwerk |
 | `tests/test_nibcopy.py` | MS-NIBCOPY512: Lesen/Schreiben über MS-RAM und REU, Ziel bitweise = Quelle, TRACK INFO, Presets (20 Prüfungen) |
 | `tests/test_rs232.py` | MS-RS232: LIST-Kopf, Installieren, Senden/Empfangen über die RS-232-Emulation von VICE (TCP-Testserver), Floppyzugriff bei offener RS-232-Datei, Aushängen, Wiedereinhängen (8 Prüfungen) |
@@ -130,17 +132,37 @@ Spur für Spur mit Anzeige (Datenkopie wie `CDR`/`CDW`).
 Benutzt die MS-Addon-API von DolphinDos26 (Sprungtabelle ab `$3FFF`, siehe
 `dd25/README.md`).
 
+Menü zweispaltig wie bei MS-NIBCOPY512: links `SETTINGS`, rechts `ACTIONS`.
+CRSR hoch/runter geht durch alle Punkte, CRSR links/rechts ändert eine
+Einstellung bzw. springt von rechts nach links.
+
 - Einstellungen (CRSR links/rechts oder RETURN):
-  - `RAM SLOT: 1/2` – eine der beiden RAM-Hälften; Lesen und Schreiben
-    benutzen immer den gewählten Slot (intern Seite 1/2 wie `CDR1`/`CDR2`)
+  - `STORAGE` – `MS-RAM 1/2`: eine der beiden RAM-Hälften des Multi-Speeders
+    (intern Seite 1/2 wie `CDR1`/`CDR2`), `REU 1/2`: je 256 KB am oberen Ende
+    der REU (1 Slot ab 256 KB, 2 ab 512 KB); Lesen und Schreiben benutzen immer
+    den gewählten Speicher. Die REU geht auch ohne Multi-Speeder und ohne API,
+    aber nur mit Parallelverbindung: Das Tool prüft sie beim Start und bei jedem
+    Laufwerkswechsel und zeigt `PARALLEL: PIA` bzw. `PARALLEL: VIA1`; ohne sie
+    `NO PARALLEL`, und REU wird nicht angeboten. Die Sektoren laufen dabei über
+    `U1`/`U2` (langsamer als `MS-RAM`, das nur im Laufwerk arbeitet). MS-NIBCOPY512
+    benutzt die REU von unten: Bei einer kleinen REU können sich die Daten beider
+    Tools überschreiben, das Tool erkennt das nicht in jedem Fall
   - `TRACKS: 35/40/AUTO` – AUTO prüft Spur 36 wie `CDR`
   - `VERIFY: ON/OFF` – XV nur für das Schreiben
   - `DRIVE: 8-11` – voreingestellt ist das Laufwerk, von dem das Programm
     geladen wurde; beim Wechsel wird die API auf dem neuen Laufwerk geprüft
     ("DRIVE 09: NO MS-ADDON API", wenn sie fehlt)
-- Aktionen: `COPY DISK` (lesen, dann schreiben), `READ DISK INTO RAM`,
-  `WRITE RAM TO DISK`; nach jedem Schreiben fragt `ANOTHER COPY?` – so
-  entstehen beliebig viele Kopien aus einer Lesung
+- Aktionen: `COPY DISK` (lesen, dann schreiben), `READ DISK`, `WRITE DISK`; nach
+  jedem Schreiben fragt `ANOTHER COPY?` – so entstehen beliebig viele Kopien aus
+  einer Lesung
+- `EXPORT D64 FILE` / `IMPORT D64 FILE`: Inhalt des Speichers als D64-Datei auf
+  ein Laufwerk schreiben bzw. von dort laden, typischerweise ein SD2IEC. Dialoge
+  wie bei MS-NIBCOPY512 (`EXPORT TO DRIVE: 09`, `FILE NAME:`, `.D64` wird
+  angehängt, eine vorhandene Datei wird beim Export ersetzt). Import: 35 oder 40
+  Spuren, auch mit Fehlertabelle (wird ignoriert), andere Größen melden
+  `NOT A VALID D64 FILE`. Bei `MS-RAM` kann dessen Laufwerk nicht Ziel oder Quelle
+  sein; das Schreiben ins MS-RAM braucht keine neue API (Sektor per `#0` nach
+  `$0300`, Code im `M-E`-Befehl kopiert ihn in die Bank)
 - `DIRECTORY` zeigt das Inhaltsverzeichnis der Diskette im gewählten Laufwerk
   (CRSR hoch/runter: Zeile, links/rechts: Seite, RETURN oder `←`: zurück);
   geht auch ohne MS-Addon-API. Bis 160 Zeilen; die letzte (`BLOCKS FREE`)
