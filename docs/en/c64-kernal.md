@@ -156,16 +156,19 @@ marked with `FREI:` and the label `frei_xxxx` and filled with `$AA`.
 | $F731–$F735 | 5 | remainder after dec_tab_lo |
 | $F765–$F769 | 5 | remainder after dd_fkey_init |
 | $F88E–$F88F | 2 | remainder of the old detour |
-| $F949–$F951 | 9 | remainder after jd_nibtab |
-| $FA64–$FA6B | 8 | remainder after new code |
+| $FA6B–$FA6B | 1 | remainder after dd_ctrl_std |
 | $FB91–$FBA0 | 16 | cassette remnants udst/rd180, monitor (mon_out_x, out_space) |
 | $FCC1–$FCD0 | 16 | dead cassette routines tnif/tnof |
 | $FE17–$FE17 | 1 | remainder after txt_ntsc (RS-232 status in READST) |
-| **total** | **169** | |
+| **total** | **153** | |
 
 Changed behavior:
 - `SYS 0` and BRK go through the BRK vector $0316, the default is the BASIC warm start.
 - CTRL + Reset/RESTORE no longer has any function.
+- Colors as in the original C64 ROM: border $0E, background $06, text $0E (Dolphin:
+  $00, $00, $03), see [Personalization](#personalization). The texts of the boot
+  screen also appear in the text color: a new control code $06 = standard text color
+  (`dd_ctrl_std` $FA64, `dd_std_col` $F949) replaces the fixed cyan codes $9F there.
 - LISTN releases CLK again on UNLISTEN as in the original.
 - Parallel LOAD/SAVE (`dd_load`/`dd_save`) check the STOP key after each
   page with `jsr stop` (aborting only when `stkey` = $7F, as with
@@ -197,6 +200,65 @@ Changed behavior:
   "PLAY?"/"REC&PLAY?"), selection in the detour `dd_mode_msg` ($EA64).
 By-products: `build/kernal.lst` (listing), `build/c64dd26.lbl` (labels for the
 VICE monitor), `build/c64dd26.map`.
+
+## Personalization
+
+The colors are single bytes in the ROM and can be changed without an assembler:
+copy the file `C64DolphinDos26.bin` (8 KB, address $E000 = file offset $0000),
+change the bytes with a hex editor and use the copy as the kernal. The C64 does not
+check a kernal checksum. The factory values are those of the original C64 ROM.
+
+| Color | ROM address | File offset | Factory value |
+|---|---|---|---|
+| Border | $ECD9 | $0CD9 | $0E (light blue) |
+| Background | $ECDA | $0CDA | $06 (blue) |
+| Text (also boot screen, `READY.`, cursor, CTRL-V) | $E535 | $0535 | $0E (light blue) |
+
+Color values:
+
+| Value | Color | Value | Color |
+|---|---|---|---|
+| $00 | black | $08 | orange |
+| $01 | white | $09 | brown |
+| $02 | red | $0A | light red |
+| $03 | cyan | $0B | grey 1 |
+| $04 | purple | $0C | grey 2 |
+| $05 | green | $0D | light green |
+| $06 | blue | $0E | light blue |
+| $07 | yellow | $0F | grey 3 |
+
+All texts of the boot screen follow the text color ($E535). Only the color bars
+have their own colors, as PETSCII control codes in the text:
+
+| Bar | ROM address | File offset | Factory code |
+|---|---|---|---|
+| 1 | $F001 | $1001 | $1C (red) |
+| 2 | $F02D | $102D | $81 (orange) |
+| 3 | $F03F | $103F | $9E (yellow) |
+| 4 | $F06B | $106B | $1E (green) |
+| 5 | $F079 | $1079 | $9A (light blue) |
+| 6 | $E473 | $0473 | $9C (purple) |
+
+PETSCII control codes of the colors:
+
+| Code | Color | Code | Color |
+|---|---|---|---|
+| $90 | black | $81 | orange |
+| $05 | white | $95 | brown |
+| $1C | red | $96 | light red |
+| $9F | cyan | $97 | grey 1 |
+| $9C | purple | $98 | grey 2 |
+| $1E | green | $99 | light green |
+| $1F | blue | $9A | light blue |
+| $9E | yellow | $9B | grey 3 |
+
+Notes:
+- Do not choose the same text and background color, or nothing will be readable.
+- The control code $06 (`PRINT CHR$(6);`) is new and selects the text color from $E535.
+  The boot screen uses it after each bar.
+- The addresses apply to this version of the kernal; with later versions compare the
+  existing byte before changing it.
+- A changed file has a different checksum from the published one.
 
 ## Structure
 
