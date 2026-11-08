@@ -102,7 +102,7 @@ Testfall in `tests/test_tools.py` ergänzen.
 | `MS-STATUS` | Fehlerkanal des Laufwerks anzeigen, Menü READ STATUS / QUIT (Vorlage für weitere Tools) |
 | `MS-MEMTEST512` | RAM-Test der 512 KB SRAM (64 Bänke): 4 Muster, 1-99 Läufe, Anzeige je Bank |
 | `MS-FASTCOPY512` | Diskettenkopie über das 512-KB-RAM (Datenkopie wie CDR/CDW), 35/40/AUTO Spuren, Verify an/aus, CDR1/CDR2 und CDW1/CDW2, mehrere Kopien |
-| `MS-NIBCOPY512` | Nibble-Kopierer nach dem Vorbild der nibtools: Spuren bitgenau lesen und schreiben (Syncs, Lücken, Spur 36–42, Halbspuren, Weak Bits), Ablage im Multi-Speeder-RAM oder in der REU; läuft auch mit DolphinDos26UL (C64U), dann nur mit REU |
+| `MS-NIBCOPY512` (BETA) | Nibble-Kopierer nach dem Vorbild der nibtools: Spuren bitgenau lesen und schreiben (Syncs, Lücken, Spur 36–42, Halbspuren, Weak Bits), Ablage im Multi-Speeder-RAM oder in der REU; läuft auch mit DolphinDos26UL (C64U), dann nur mit REU |
 | `MS-RS232` | RS-232-Treiber für Gerät 2 am User-Port (der DolphinDos26-Kernal hat keine RS-232-Routinen): Routinen des Original-Kernals im RAM bei $9800-$9FFF, OPEN 2,2,… wie beim Original-C64 |
 
 ### MS-MEMTEST512
@@ -126,6 +126,12 @@ dem das Tool geladen wurde), QUIT; Werte mit Cursor links/rechts oder RETURN
 bei Übertragungsfehlern bis zu dreimal wiederholt).
 
 ### MS-FASTCOPY512
+
+Mindestanforderungen an die Hardware: C64 oder C128 im C64-Modus; für den Speicher MS-RAM
+eine 1541 mit Switchless Multi-Speeder V3 und DolphinDos26 oder DolphinDos26DD2 (MS-Addon-API);
+für den Speicher REU ein aktives Parallelkabel, ein DolphinDOS-Kernal (empfohlen
+`C64DolphinDos26.bin`) und eine REU ab 256 KB (zwei Slots ab 512 KB). Eine der beiden Ablagen
+(MS-RAM oder REU) ist zwingend nötig; ohne sie wird nicht kopiert, es bleibt nur DIRECTORY.
 
 Kopiert eine Diskette in einem Durchgang über das RAM des Multi-Speeders,
 Spur für Spur mit Anzeige (Datenkopie wie `CDR`/`CDW`).
@@ -180,7 +186,23 @@ Einstellung bzw. springt von rechts nach links.
   schwarz revers Fehler; darunter Tätigkeit, Meldung des Laufwerks und die
   Spuranzahl der beiden RAM-Slots
 
-### MS-NIBCOPY512
+### MS-NIBCOPY512 (BETA)
+
+**BETA:** MS-NIBCOPY512 befindet sich im BETA-Stadium und wird weiterentwickelt. Funktionen und
+Bedienung können sich noch ändern; auf echter Hardware ist es erst teilweise getestet. Die
+Oberfläche zeigt `MS-NIBCOPY512 BETA`.
+
+Auf echter Hardware (C64U mit einer 1541, Multi-Speeder V3 mit DolphinDos26DD2 am VIA1) liest und
+schreibt es normale Disketten mit MS-RAM und REU (35 Spuren, Verify an, Dateien danach byte-gleich).
+Disketten mit Kopierschutz sind dort noch nicht getestet.
+
+Mindestanforderungen an die Hardware: C64 oder C128 im C64-Modus; 1541 mit Switchless
+Multi-Speeder V3 und DolphinDos26 oder DolphinDos26DD2, oder DolphinDos26UL (C64U bzw.
+DolphinDOS-2-Hardware); aktives Parallelkabel (PIA oder VIA1); Speicher MS-RAM (nur Multi-Speeder)
+oder eine REU, die für die letzte Spur reicht (512 KB für 35-40 Spuren, ab 1 MB für Spur 42 mit
+Halbspuren). Eine der beiden Ablagen ist zwingend nötig; unter DolphinDos26UL nur die REU, ohne sie
+zeigt das Tool `NEED REU` und sperrt Lesen und Schreiben.
+
 
 Nibble-Kopierer nach dem Vorbild der nibtools
 (github.com/rittwage/nibtools), auf den C64 portiert. Ein Payload
