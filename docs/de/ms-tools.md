@@ -202,6 +202,7 @@ DolphinDOS-2-Hardware); aktives Parallelkabel (PIA oder VIA1); Speicher MS-RAM (
 oder eine REU, die für die letzte Spur reicht (512 KB für 35-40 Spuren, ab 1 MB für Spur 42 mit
 Halbspuren). Eine der beiden Ablagen ist zwingend nötig; unter DolphinDos26UL nur die REU, ohne sie
 zeigt das Tool `NEED REU` und sperrt Lesen und Schreiben.
+MS-NIBCOPY512 ist nicht mit DolphinDOS 2 getestet.
 
 
 Nibble-Kopierer nach dem Vorbild der nibtools
