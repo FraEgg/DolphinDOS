@@ -10,6 +10,7 @@
 |---|---|---|
 | Multi-Speeder V3 manual | [PDF](manuals/en/DolphinDos26_Manual.pdf) | [PDF](manuals/de/DolphinDos26_Handbuch.pdf) |
 | C64 Ultimate / DolphinDOS 2 hardware manual | [PDF](manuals/en/DolphinDos26UL_Manual.pdf) | [PDF](manuals/de/DolphinDos26UL_Handbuch.pdf) |
+| JiffyDOS manual (JiffyDOS 6.01, new edition) | [PDF](docs/en/JiffyDOS_Manual.pdf), [ODT](docs/en/JiffyDOS_Manual.odt) | [PDF](docs/de/JiffyDOS_Handbuch.pdf), [ODT](docs/de/JiffyDOS_Handbuch.odt) |
 | Technical notes | [docs/en](docs/en) | [docs/de](docs/de) |
 
 > **Status:** Developed and tested in the VICE emulator. The C64 kernal, also as C64 II ROM, the DolphinDos26 and DolphinDos26DD2 firmware for the 1541 Multi-Speeder and MS-FASTCOPY512 run on real hardware. Confirmation for DolphinDos26UL (C64 Ultimate, 1541) is still outstanding. Reports from real hardware are very welcome.
@@ -142,7 +143,7 @@ Full steps and troubleshooting are in the manuals.
 rom/             Drive ROMs and C64 kernal
 manuals/en, de   Manuals as PDF
 ms-tools/        ms-tools.d64 and the single programs
-docs/en, de      Technical notes (firmware, kernal, MS-Tools)
+docs/en, de      Technical notes (firmware, kernal, MS-Tools), JiffyDOS manual (PDF, ODT)
 assets/          Images for this page
 tools/           Maintenance script for this repository
 CHECKSUMS.*      MD5 and SHA-256 of all published files
@@ -303,7 +304,7 @@ Alle Schritte und die Fehlersuche stehen in den Handbüchern.
 rom/             Laufwerks-ROMs und C64-Kernal
 manuals/en, de   Handbücher als PDF
 ms-tools/        ms-tools.d64 und die einzelnen Programme
-docs/en, de      Technische Notizen (Firmware, Kernal, MS-Tools)
+docs/en, de      Technische Notizen (Firmware, Kernal, MS-Tools), JiffyDOS-Handbuch (PDF, ODT)
 assets/          Bilder für diese Seite
 tools/           Pflegeskript für dieses Repository
 CHECKSUMS.*      MD5 und SHA-256 aller veröffentlichten Dateien
