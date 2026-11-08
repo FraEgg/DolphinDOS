@@ -8,6 +8,9 @@ Einschaltmeldung: `73, DOLPHINDOS26 1541`.
 
 Die Firmware liegt in der letzten 64-KB-Bank des EPROMs (Bank 8, `8@RNROM`,
 EPROM-Offset `$70000`). Im Abbild entspricht der Offset der CPU-Adresse.
+Die Bänke sind hier wie bei `@RNROM` ab 1 gezählt (Bank 1 = CBM-DOS bei `$00000`,
+Bank 8 = DolphinDos26 bei `$70000`); `tools/rom.py` und seine Ausgabe zählen
+intern ab 0 und nennen dieselbe Bank deshalb „Bank 7“.
 
 ## Bauen
 
@@ -19,12 +22,12 @@ EPROM-Offset `$70000`). Im Abbild entspricht der Offset der CPU-Adresse.
 
 `make rom` nimmt das Referenz-EPROM
 `ref/AM27C040-…+7DolphinDos25_v3.3.bin` (MD5
-`86ca5649c56219aeeff1dc6b7768eb35`), übernimmt die Bänke 0–6 unverändert und
-ersetzt Bank 7 (`$70000`) durch den Build. Ergebnis:
+`86ca5649c56219aeeff1dc6b7768eb35`), übernimmt die Bänke 1–7 unverändert und
+ersetzt Bank 8 (`$70000`) durch den Build. Ergebnis:
 `build/AM27C040-…+7DolphinDos26_v3.3.bin`.
 
 `make builds` legt die fertigen ROMs im Projektverzeichnis `../Builds` ab:
-`1541DolphinDos26.bin` (64 KB, Bank 7), das 512-KB-EPROM-Abbild,
+`1541DolphinDos26.bin` (64 KB, Bank 8), das 512-KB-EPROM-Abbild,
 `C1541_DOLPHINDOS26UL.bin` und `C1541_DOLPHINDOS26DD2.bin` (siehe unten). Vorhandene Dateien dort werden
 überschrieben (`make builds BUILDS=…` für ein anderes Ziel).
 
