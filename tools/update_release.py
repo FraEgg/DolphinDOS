@@ -3,7 +3,8 @@
 
 Run from anywhere:  python3 tools/update_release.py [--manuals-en DIR] [--check]
 
-Copies the ROMs, the German manuals and the German notes into this repository,
+Copies the ROMs, the German manuals (including the JiffyDOS manual in docs/) and the
+German notes into this repository,
 extracts the PRGs from the MS-Tools disk, builds the public disk from them, writes CHECKSUMS.md5 and
 CHECKSUMS.sha256, and reports what is out of date:
 
@@ -36,6 +37,9 @@ ROMS = ['1541DolphinDos26.bin', 'C1541_DOLPHINDOS26UL.bin', 'C1541_DOLPHINDOS26D
         'C64DolphinDos26.bin', 'C64IIDolphinDos26.bin']
 MANUALS = {'DolphinDos26_Handbuch.pdf': 'DolphinDos26_Manual.pdf',
            'DolphinDos26UL_Handbuch.pdf': 'DolphinDos26UL_Manual.pdf'}
+# Manuals published in docs/de and docs/en as ODT and PDF (German from Builds,
+# English from --manuals-en)
+DOC_MANUALS = {'JiffyDOS_Handbuch': 'JiffyDOS_Manual'}
 # MS-NIBCOPY512 is deliberately not published. The disk is rebuilt from scratch,
 # because deleting from a D64 leaves the data in its sectors.
 PRGS = ['ms-status', 'ms-memtest512', 'ms-fastcopy512', 'ms-rs232']
@@ -84,6 +88,15 @@ def main():
         copy(src, REPO / 'manuals' / 'en' / en, a.check, bad)
         if src.exists() and (BUILDS / de).exists() and src.stat().st_mtime < (BUILDS / de).stat().st_mtime:
             bad.append('English manual older than German one: %s' % en)
+
+    for de, en in DOC_MANUALS.items():
+        for ext in ('.odt', '.pdf'):
+            copy(BUILDS / (de + ext), REPO / 'docs' / 'de' / (de + ext), a.check, bad)
+            src = pathlib.Path(a.manuals_en or BUILDS) / (en + ext)
+            copy(src, REPO / 'docs' / 'en' / (en + ext), a.check, bad)
+            if src.exists() and (BUILDS / (de + ext)).exists() and \
+                    src.stat().st_mtime < (BUILDS / (de + ext)).stat().st_mtime:
+                bad.append('English manual older than German one: %s' % (en + ext))
 
     d64 = ROOT / 'MS-Tools' / 'ms-tools.d64'
     copy(BUILDS / 'RS232DRV-9800.prg', REPO / 'ms-tools' / 'prg' / 'RS232DRV-9800.prg', a.check, bad)
@@ -135,6 +148,7 @@ def main():
 
     if not a.check:
         files = sorted(p for d in ('rom', 'ms-tools', 'manuals') for p in (REPO / d).rglob('*') if p.is_file())
+        files += sorted(p for p in (REPO / 'docs').rglob('*') if p.suffix in ('.odt', '.pdf'))
         for algo, out in (('md5', 'CHECKSUMS.md5'), ('sha256', 'CHECKSUMS.sha256')):
             lines = ['%s  %s' % (hashlib.new(algo, f.read_bytes()).hexdigest(), f.relative_to(REPO).as_posix())
                      for f in files]
