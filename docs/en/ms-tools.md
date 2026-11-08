@@ -149,7 +149,7 @@ jumps from right to left.
     the selected memory. The REU also works without a Multi-Speeder and without the
     API, but only with a parallel connection: the tool checks it at startup and on
     every drive change and shows `PARALLEL: PIA` or `PARALLEL: VIA1` (also on DolphinDos26DD2, whose
-    PIA only switches the RAM banks); without it
+    PIA only switches the RAM banks, and on the original DolphinDOS 2.0 from bank 2, from Build 29); without it
     `NO PARALLEL`, and the REU is not offered. The sectors travel via
     `U1`/`U2` (slower than `MS-RAM`, which works only inside the drive). MS-NIBCOPY512
     uses the REU from the bottom: with a small REU the data of the two tools can
