@@ -176,7 +176,7 @@ Details: [docs/en/c64-kernal.md](docs/en/c64-kernal.md).
 
 ## Licence, disclaimer, contact
 
-Terms of use: [LICENSE.md](LICENSE.md). In short: private, non-commercial use, no sale without asking the developer. This is a private hobby project, provided without any warranty and used at your own risk. Formatting and writing change disks irreversibly, so make backups first. Observe copyright when copying disks.
+Terms of use: [LICENSE.md](LICENSE.md). JiffyDOS is licensed today via Jim Brain, RETRO Innovations. In short: private, non-commercial use, no sale without asking the developer. This is a private hobby project, provided without any warranty and used at your own risk. Formatting and writing change disks irreversibly, so make backups first. Observe copyright when copying disks.
 
 - Developer: Frank Eggen, <frankeggen@emden.net>
 - Projects: <https://github.com/fraegg>
@@ -337,7 +337,7 @@ Einzelheiten: [docs/de/c64-kernal.md](docs/de/c64-kernal.md).
 
 ## Lizenz, Haftung, Kontakt
 
-Nutzungsbedingungen: [LICENSE.md](LICENSE.md). Kurz: privater, nicht kommerzieller Gebrauch, kein Verkauf ohne Rücksprache mit dem Entwickler. Dies ist ein privates Hobbyprojekt, ohne jede Gewährleistung und auf eigene Gefahr. Formatieren und Schreiben verändern Disketten unwiderruflich, daher vorher Sicherungskopien anlegen. Beim Kopieren von Disketten sind die Urheberrechte zu beachten.
+Nutzungsbedingungen: [LICENSE.md](LICENSE.md). JiffyDOS wird heute über Jim Brain, RETRO Innovations, lizenziert. Kurz: privater, nicht kommerzieller Gebrauch, kein Verkauf ohne Rücksprache mit dem Entwickler. Dies ist ein privates Hobbyprojekt, ohne jede Gewährleistung und auf eigene Gefahr. Formatieren und Schreiben verändern Disketten unwiderruflich, daher vorher Sicherungskopien anlegen. Beim Kopieren von Disketten sind die Urheberrechte zu beachten.
 
 - Entwickler: Frank Eggen, <frankeggen@emden.net>
 - Projekte: <https://github.com/fraegg>
