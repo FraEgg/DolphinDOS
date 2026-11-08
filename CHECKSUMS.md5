@@ -1,7 +1,9 @@
 f60237e2ab43318097f81b61ad98df13  manuals/de/DolphinDos26UL_Handbuch.pdf
 d141e194114c599939083d04761ab9cb  manuals/de/DolphinDos26_Handbuch.pdf
+6e38ae2baef39325758ec2b24be0810a  manuals/de/JiffyDOS_Handbuch.pdf
 eb0a0aad5703740bde79c6cf04e09bc1  manuals/en/DolphinDos26UL_Manual.pdf
 8ae7f5a6b85c2d93216890459c180d20  manuals/en/DolphinDos26_Manual.pdf
+1c18aef501971d9cc7df34cc4610572a  manuals/en/JiffyDOS_Manual.pdf
 0bff49ce67e58973d349d593ea320453  ms-tools/ms-tools.d64
 516890552be137bb2f8105c0a1dec10c  ms-tools/prg/MS-FASTCOPY512.prg
 b8dae33385ac865f08808e5694d52ee5  ms-tools/prg/MS-MEMTEST512.prg
@@ -13,7 +15,3 @@ b8dae33385ac865f08808e5694d52ee5  ms-tools/prg/MS-MEMTEST512.prg
 e442f8040e0089f10d08edcc6fce353b  rom/C1541_DOLPHINDOS26UL.bin
 5443192b0a3af26062ab1ae78209c0db  rom/C64DolphinDos26.bin
 32278fdfed4928d395941d4f6d0a93be  rom/C64IIDolphinDos26.bin
-0912ac7e1085a53891d653657a362047  docs/de/JiffyDOS_Handbuch.odt
-6e38ae2baef39325758ec2b24be0810a  docs/de/JiffyDOS_Handbuch.pdf
-abe0fe5be5982e41ef1c968782636e71  docs/en/JiffyDOS_Manual.odt
-1c18aef501971d9cc7df34cc4610572a  docs/en/JiffyDOS_Manual.pdf
