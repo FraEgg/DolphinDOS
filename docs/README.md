@@ -4,7 +4,7 @@
 |---|---|---|
 | Multi-Speeder V3 manual / Handbuch | [PDF](../manuals/en/DolphinDos26_Manual.pdf) | [PDF](../manuals/de/DolphinDos26_Handbuch.pdf) |
 | C64 Ultimate / DolphinDOS 2 manual / Handbuch | [PDF](../manuals/en/DolphinDos26UL_Manual.pdf) | [PDF](../manuals/de/DolphinDos26UL_Handbuch.pdf) |
-| JiffyDOS manual / Handbuch (JiffyDOS 6.01, new edition / Neufassung) | [PDF](en/JiffyDOS_Manual.pdf), [ODT](en/JiffyDOS_Manual.odt) | [PDF](de/JiffyDOS_Handbuch.pdf), [ODT](de/JiffyDOS_Handbuch.odt) |
+| JiffyDOS manual / Handbuch (JiffyDOS 6.01, new edition / Neufassung) | [PDF](../manuals/en/JiffyDOS_Manual.pdf) | [PDF](../manuals/de/JiffyDOS_Handbuch.pdf) |
 | Firmware notes, MS-Addon-API / Firmware-Notizen | [en](en/firmware-source-notes.md) | [de](de/firmware-source-notes.md) |
 | C64 kernal, JiffyDOS provenance / C64-Kernal, JiffyDOS-Herkunft | [en](en/c64-kernal.md) | [de](de/c64-kernal.md) |
 | MS-Tools | [en](en/ms-tools.md) | [de](de/ms-tools.md) |
