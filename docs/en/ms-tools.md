@@ -102,7 +102,7 @@ add a test case in `tests/test_tools.py`.
 | `MS-STATUS` | show the drive's error channel, menu READ STATUS / QUIT (template for further tools) |
 | `MS-MEMTEST512` | RAM test of the 512 KB SRAM (64 banks): 4 patterns, 1-99 runs, display per bank |
 | `MS-FASTCOPY512` | disk copy via the 512 KB RAM (data copy like CDR/CDW), 35/40/AUTO tracks, verify on/off, CDR1/CDR2 and CDW1/CDW2, multiple copies |
-| `MS-NIBCOPY512` | nibble copier modeled on nibtools: read and write tracks with bit accuracy (syncs, gaps, tracks 36–42, half tracks, weak bits), storage in Multi-Speeder RAM or in the REU; also runs with DolphinDos26UL (C64U), then only with REU |
+| `MS-NIBCOPY512` (BETA) | nibble copier modeled on nibtools: read and write tracks with bit accuracy (syncs, gaps, tracks 36–42, half tracks, weak bits), storage in Multi-Speeder RAM or in the REU; also runs with DolphinDos26UL (C64U), then only with REU |
 | `MS-RS232` | RS-232 driver for device 2 on the user port (the DolphinDos26 kernal has no RS-232 routines): routines of the original kernal in RAM at $9800-$9FFF, OPEN 2,2,… as on the original C64 |
 
 ### MS-MEMTEST512
@@ -126,6 +126,12 @@ The drive routines come from `src/drive.s` (`M-E`/`M-R` are
 retried up to three times on transfer errors).
 
 ### MS-FASTCOPY512
+
+Minimum hardware requirements: C64 or C128 in C64 mode; for MS-RAM storage a 1541 with
+Switchless Multi-Speeder V3 and DolphinDos26 or DolphinDos26DD2 (MS-Addon API); for REU storage
+an active parallel cable, a DolphinDOS kernal (`C64DolphinDos26.bin` recommended) and an REU of
+at least 256 KB (two slots from 512 KB). One of the two storage options (MS-RAM or REU) is
+required; without it nothing is copied and only DIRECTORY remains.
 
 Copies a disk in one pass via the Multi-Speeder's RAM,
 track by track with display (data copy like `CDR`/`CDW`).
@@ -179,7 +185,22 @@ jumps from right to left.
   black reverse error; below it, the activity, the drive's message and the
   track count of the two RAM slots
 
-### MS-NIBCOPY512
+### MS-NIBCOPY512 (BETA)
+
+**BETA:** MS-NIBCOPY512 is in BETA and still under development. Functions and operation may
+still change; it has only been partly tested on real hardware. The user interface shows
+`MS-NIBCOPY512 BETA`.
+
+On real hardware (C64U with a 1541, Multi-Speeder V3 with DolphinDos26DD2 on VIA1) it reads and
+writes normal disks with MS-RAM and REU (35 tracks, verify on, files byte-identical afterwards).
+Copy-protected disks have not yet been tested there.
+
+Minimum hardware requirements: C64 or C128 in C64 mode; 1541 with Switchless Multi-Speeder V3
+and DolphinDos26 or DolphinDos26DD2, or DolphinDos26UL (C64U or DolphinDOS 2 hardware); active
+parallel cable (PIA or VIA1); MS-RAM storage (Multi-Speeder only) or an REU large enough for the
+end track (512 KB for 35-40 tracks, 1 MB or more for track 42 with half tracks). One of the two
+storage options is required; with DolphinDos26UL only the REU, without it the tool shows
+`NEED REU` and blocks reading and writing.
 
 Nibble copier modeled on nibtools
 (github.com/rittwage/nibtools), ported to the C64. A payload

@@ -129,7 +129,7 @@ Full steps and troubleshooting are in the manuals.
 
 ## Known limits
 
-- Developed and tested in VICE. The C64 kernal, also as C64 II ROM, the DolphinDos26 and DolphinDos26DD2 firmware and MS-FASTCOPY512 run on real hardware; other parts are not yet confirmed there, including the REU storage and the D64 import and export of MS-FASTCOPY512 (whether a real SD2IEC accepts `.D64` as a plain file has not been checked). The case of a write-protected target disk with `CDW` is untested.
+- Developed and tested in VICE. The C64 kernal, also as C64 II ROM, the DolphinDos26 and DolphinDos26DD2 firmware and MS-FASTCOPY512 (also with REU storage and with the original DolphinDOS 2.0) run on real hardware; other parts are not yet confirmed there, including the D64 import and export of MS-FASTCOPY512 (whether a real SD2IEC accepts `.D64` as a plain file has not been checked). The case of a write-protected target disk with `CDW` is untested.
 - The content of the 512 KB RAM survives a drive reset, but not power-off.
 - Colors: the kernal uses the colors of the original C64 ROM. Border, background and text are single ROM bytes ($ECD9, $ECDA, $E535), see [Personalization](docs/en/c64-kernal.md#personalization).
 - `MS-MEMTEST512` overwrites the RAM content.
@@ -290,7 +290,7 @@ Alle Schritte und die Fehlersuche stehen in den Handbüchern.
 
 ## Bekannte Einschränkungen
 
-- In VICE entwickelt und getestet. Der C64-Kernal, auch als C64-II-ROM, die Firmware DolphinDos26 und DolphinDos26DD2 und MS-FASTCOPY512 laufen auf echter Hardware; andere Teile sind dort noch nicht bestätigt, darunter die REU als Speicher und der D64-Import und -Export von MS-FASTCOPY512 (ob ein echtes SD2IEC `.D64` als einfache Datei annimmt, ist nicht geprüft). Der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet.
+- In VICE entwickelt und getestet. Der C64-Kernal, auch als C64-II-ROM, die Firmware DolphinDos26 und DolphinDos26DD2 und MS-FASTCOPY512 (auch mit der REU als Speicher und mit dem Original-DolphinDOS 2.0) laufen auf echter Hardware; andere Teile sind dort noch nicht bestätigt, darunter der D64-Import und -Export von MS-FASTCOPY512 (ob ein echtes SD2IEC `.D64` als einfache Datei annimmt, ist nicht geprüft). Der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet.
 - Der Inhalt des 512-KB-RAMs übersteht einen Reset des Laufwerks, aber nicht das Ausschalten.
 - Farben: Der Kernal hat die Farben des Original-C64-ROMs. Rahmen, Hintergrund und Text sind einzelne ROM-Bytes ($ECD9, $ECDA, $E535), siehe [Personalisierung](docs/de/c64-kernal.md#personalisierung).
 - `MS-MEMTEST512` überschreibt den RAM-Inhalt.
