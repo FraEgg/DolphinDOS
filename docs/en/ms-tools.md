@@ -201,6 +201,7 @@ parallel cable (PIA or VIA1); MS-RAM storage (Multi-Speeder only) or an REU larg
 end track (512 KB for 35-40 tracks, 1 MB or more for track 42 with half tracks). One of the two
 storage options is required; with DolphinDos26UL only the REU, without it the tool shows
 `NEED REU` and blocks reading and writing.
+MS-NIBCOPY512 has not been tested with DolphinDOS 2.
 
 Nibble copier modeled on nibtools
 (github.com/rittwage/nibtools), ported to the C64. A payload
