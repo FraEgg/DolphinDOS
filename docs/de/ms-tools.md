@@ -160,7 +160,8 @@ Einstellung bzw. springt von rechts nach links.
     benutzt die REU von unten: Bei einer kleinen REU können sich die Daten beider
     Tools überschreiben, das Tool erkennt das nicht in jedem Fall
   - `TRACKS: 35/40/AUTO` – AUTO prüft Spur 36 wie `CDR`
-  - `TRANSFER: FAST/DOS` – nur für `STORAGE: REU`: `FAST` (Voreinstellung) ist ein eigener
+  - `TRANSFER: FAST/DOS` – gilt für `STORAGE: REU` und für `COPY DISK` mit `STORAGE: MS-RAM`
+    (Roh-Weg, siehe unten). Bei der REU ist `FAST` (Voreinstellung) ein eigener
     Laufwerkscode (`src/drv-fast.s`, je eine Fassung für VIA1 und PIA): rohes GCR im Takt der
     Diskette über das Kabel, gemeldet durch Flanken der CLK-Leitung; die Spur wird am C64
     gewandelt und geprüft, beim Schreiben komplett neu erzeugt (Spur vorab gelöscht).
