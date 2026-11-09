@@ -160,7 +160,8 @@ jumps from right to left.
     uses the REU from the bottom: with a small REU the data of the two tools can
     overwrite each other, which the tool does not always detect
   - `TRACKS: 35/40/AUTO` – AUTO checks track 36 like `CDR`
-  - `TRANSFER: FAST/DOS` – for `STORAGE: REU` only: `FAST` (the default) is a separate drive
+  - `TRANSFER: FAST/DOS` – applies to `STORAGE: REU` and to `COPY DISK` with `STORAGE: MS-RAM`
+    (raw path, see below). With the REU, `FAST` (the default) is a separate drive
     code (`src/drv-fast.s`, one variant each for VIA1 and PIA): raw GCR at the pace of the
     disk over the cable, signalled by edges of the CLK line; the track is converted and
     checked on the C64, and generated completely anew when writing (track erased first).
