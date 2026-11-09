@@ -5,7 +5,7 @@ Run from anywhere:  python3 tools/update_release.py [--manuals-en DIR] [--check]
 
 Copies the ROMs, the German manuals (all as PDF in manuals/) and the German notes
 into this repository,
-extracts the PRGs from the MS-Tools disk, builds the public disk from them, writes CHECKSUMS.md5 and
+extracts the PRGs from the MS-Tools disk, copies that disk, writes CHECKSUMS.md5 and
 CHECKSUMS.sha256, and reports what is out of date:
 
 - a German note changed after its English translation was made (docs/en stale);
@@ -43,9 +43,9 @@ MANUALS = {'DolphinDos26_Handbuch.pdf': 'DolphinDos26_Manual.pdf',
 # Manuals that state the MD5 checksums of the published ROMs
 ROM_MANUALS = ('DolphinDos26_Handbuch.pdf', 'DolphinDos26_Manual.pdf',
                'DolphinDos26UL_Handbuch.pdf', 'DolphinDos26UL_Manual.pdf')
-# MS-NIBCOPY512 is deliberately not published. The disk is rebuilt from scratch,
-# because deleting from a D64 leaves the data in its sectors.
-PRGS = ['ms-status', 'ms-memtest512', 'ms-fastcopy512', 'ms-rs232']
+# Every tool on ms-tools.d64 is published; the disk is copied unchanged, so the MD5
+# stated in the manuals applies to the published disk as well.
+PRGS = ['ms-status', 'ms-memtest512', 'ms-fastcopy512', 'ms-nibcopy512', 'ms-rs232', 'ms-15seccopy']
 STAMP = REPO / 'tools' / 'translated-from.json'
 
 
@@ -100,19 +100,11 @@ def main():
             subprocess.run(['c1541', str(d64), '-read', name, str(out)],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
             copy(out, REPO / 'ms-tools' / 'prg' / (name.upper() + '.prg'), a.check, bad)
-        public = pathlib.Path(t) / 'ms-tools.d64'
-        cmd = ['c1541', '-format', 'ms-tools,26', 'd64', str(public)]
-        for name in PRGS:
-            cmd += ['-write', str(pathlib.Path(t) / (name + '.prg')), name]
-        subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-        if b'NIBCOPY' in public.read_bytes().upper():
-            bad.append('public disk still contains MS-NIBCOPY512')
-        copy(public, REPO / 'ms-tools' / 'ms-tools.d64', a.check, bad)
+    copy(d64, REPO / 'ms-tools' / 'ms-tools.d64', a.check, bad)
 
-    # MS-15SECCOPY has its own disk and its own development folder
+    # MS-15SECCOPY is also published on its own disk from its own development folder
     b15 = ROOT / '15SecCopy' / 'neu' / 'build'
     copy(b15 / 'ms-15seccopy.d64', REPO / 'ms-tools' / 'ms-15seccopy.d64', a.check, bad)
-    copy(b15 / 'ms-15seccopy.exo.prg', REPO / 'ms-tools' / 'prg' / 'MS-15SECCOPY.prg', a.check, bad)
 
     stamps = json.loads(STAMP.read_text()) if STAMP.exists() else {}
     for name, (repo, path) in NOTES.items():

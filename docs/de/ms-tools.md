@@ -213,8 +213,8 @@ Verify im Laufwerk. In VICE etwa 18 s Lesen, 30 s Schreiben mit Verify für 35 S
 
 Eine neue Fassung von **15 Seconds Copy**, das **Mike Pall** 1986 geschrieben hat.
 Danke an Mike Pall für seine Pionierarbeit! Kopiert normal formatierte Disketten als rohes GCR über
-das Parallelkabel, mit Spur- und Sektorraster und Oberfläche nach MS-FASTCOPY512. Eigene Diskette
-`ms-15seccopy.d64`, Quelltext in `15SecCopy/neu/`.
+das Parallelkabel, mit Spur- und Sektorraster und Oberfläche nach MS-FASTCOPY512. Liegt auf
+`ms-tools.d64` und zusätzlich auf der eigenen Diskette `ms-15seccopy.d64`, Quelltext in `15SecCopy/neu/`.
 
 Mindestanforderungen:
 
