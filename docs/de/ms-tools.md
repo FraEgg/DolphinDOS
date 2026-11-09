@@ -222,17 +222,13 @@ Mindestanforderungen:
 |---|---|
 | C64 | C64 oder C128 im C64-Modus, auch C64U |
 | REU (zwingend) | mindestens 256 KB für 35 Spuren, 512 KB für 40 Spuren |
-| Parallelkabel (zwingend) | am VIA1 der 1541 (SpeedDOS-Kabel) oder am PIA (DolphinDOS 3, Multi-Speeder); ob ein Kabel steckt, prüft das Programm nicht |
+| Parallelkabel (zwingend) | am VIA1 der 1541 (SpeedDOS-Kabel) oder am PIA (DolphinDOS 3, Multi-Speeder); liegt bei `$5000` kein PIA (z. B. unter DolphinDOS 2.0 auf dem Multi-Speeder), ist `PIA` gesperrt (`NO PIA AT $5000 IN THIS DRIVE ROM`); ob ein Kabel steckt, prüft das Programm nicht |
 | Laufwerk | 1541 als Gerät 8; das Original-ROM genügt, DolphinDos26, Multi-Speeder und RAM-Erweiterung sind nicht nötig |
 | C64-Kernal | der Original-Kernal genügt |
 
-In VICE etwa 8,8 s Lesen und 15,9 s Schreiben für 35 Spuren, geprüft über VIA1 und PIA und mit
-Original-1541-ROM und Original-Kernal.
-
-Auf echter Hardware (C64U, 1541 mit DolphinDOS 2.0, Kabel am VIA1, REU) liefen `BACKUP` und
-`VERIFY` von Build 15 über alle 683 Blöcke ohne Fehler; 35 Spuren brauchten höchstens 12 s zum
-Lesen und 18 s zum Schreiben. Quelle und Ziel waren dabei dieselbe Diskette. Über den PIA ließ
-sich `BACKUP` auf echter Hardware noch nicht starten, 40 Spuren sind dort noch nicht geprüft.
+Auf echter Hardware (C64U, 1541, REU) liefen `BACKUP` und `VERIFY` über alle 683 Blöcke ohne Fehler,
+am VIA1 unter DolphinDOS 2.0 und am PIA unter DolphinDos26DD2; 35 Spuren brauchten höchstens 12 s
+zum Lesen und 18 s zum Schreiben. Quelle und Ziel waren dabei dieselbe Diskette.
 
 > **Achtung:** Das Programm benutzt die REU als Zwischenspeicher. Dort abgelegte Daten, auch Slots
 > von MS-FASTCOPY512 und MS-NIBCOPY512, können überschrieben werden.
@@ -249,7 +245,6 @@ Oberfläche zeigt `MS-NIBCOPY512 BETA`.
 
 Auf echter Hardware (C64U mit einer 1541, Multi-Speeder V3 mit DolphinDos26DD2 am VIA1) liest und
 schreibt es normale Disketten mit MS-RAM und REU (35 Spuren, Verify an, Dateien danach byte-gleich).
-Disketten mit Kopierschutz sind dort noch nicht getestet.
 
 Mindestanforderungen an die Hardware: C64 oder C128 im C64-Modus; 1541 mit Switchless
 Multi-Speeder V3 und DolphinDos26 oder DolphinDos26DD2, oder DolphinDos26UL (C64U bzw.

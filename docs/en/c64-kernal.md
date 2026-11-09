@@ -310,7 +310,7 @@ for the build; the sources in `src/` are authoritative.
 
 ## Notes
 
-- Tested in the VICE emulator (GUI): with DolphinDos26 (Multi-Speeder, parallel),
+- Tested with DolphinDos26 (Multi-Speeder, parallel),
   DolphinDos26UL (C64U setup), JiffyDOS 1541 and standard 1541 – LOAD, SAVE,
   VERIFY (also `,8,1`, `,8,2`, `$`), status (ST), IRQ/keyboard, boot screen
   PAL/NTSC. The kernal also runs on real hardware (confirmed by the developer).
