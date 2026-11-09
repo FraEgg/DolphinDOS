@@ -213,8 +213,8 @@ tracks.
 
 A new version of **15 Seconds Copy**, written by **Mike Pall** in 1986.
 Thanks to Mike Pall for his pioneering work! Copies normally formatted disks as raw GCR over
-the parallel cable, with track and sector grid and an interface after MS-FASTCOPY512. Own disk
-`ms-15seccopy.d64`, source in `15SecCopy/neu/`.
+the parallel cable, with track and sector grid and an interface after MS-FASTCOPY512. On
+`ms-tools.d64` and also on its own disk `ms-15seccopy.d64`, source in `15SecCopy/neu/`.
 
 Minimum requirements:
 

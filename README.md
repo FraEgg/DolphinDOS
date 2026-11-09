@@ -73,7 +73,7 @@ The project consists of five parts:
 
 ## MS-Tools
 
-The disk image [`ms-tools.d64`](ms-tools/ms-tools.d64) holds all tools except `MS-15SECCOPY`, which has its own disk [`ms-15seccopy.d64`](ms-tools/ms-15seccopy.d64). The single programs are also in [`ms-tools/prg`](ms-tools/prg). Each one loads like a BASIC program:
+The disk image [`ms-tools.d64`](ms-tools/ms-tools.d64) holds all tools; `MS-15SECCOPY` is also available on its own disk [`ms-15seccopy.d64`](ms-tools/ms-15seccopy.d64). The single programs are also in [`ms-tools/prg`](ms-tools/prg). Each one loads like a BASIC program:
 
 ```
 LOAD"MS-STATUS",8
@@ -85,17 +85,20 @@ RUN
 | `MS-STATUS` | 23 | Shows the drive error channel |
 | `MS-MEMTEST512` | 26 | Tests the 512 KB SRAM (64 banks) with 4 patterns, 1 to 99 runs, result per bank |
 | `MS-FASTCOPY512` | 38 | Disk copy through the 512 KB RAM or a REU (`TRANSFER: FAST` with its own fast drive code), 35/40/auto tracks, verify on/off, several copies, directory view, D64 file import and export |
+| `MS-NIBCOPY512` | 49 (BETA) | Nibble copier after the model of nibtools: reads and writes tracks bit by bit (syncs, gaps, tracks 36 to 42, half tracks, weak bits), storage in the Multi-Speeder RAM or a REU, G64 import and export |
 | `MS-RS232` | 3 | RS-232 driver in RAM at $9800 to $9FFF, because the kernal has no RS-232 routines |
+| `MS-15SECCOPY` | 16 | New version of 15 Seconds Copy by Mike Pall: copies normally formatted disks as raw GCR over the parallel cable |
 
 `MS-MEMTEST512` needs the Multi-Speeder. `MS-FASTCOPY512` works without it if there is a REU of at least 256 KB and a parallel connection (PIA or VIA1), for example with DolphinDos26UL. The raw driver [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) is included as well.
 
 `MS-15SECCOPY` (Build 16) is a new version of **15 Seconds Copy**, written by **Mike Pall** in 1986. It copies normally formatted disks as raw GCR over the parallel cable and shows every track and sector in a grid. Minimum requirements: a REU of at least 256 KB (512 KB for 40 tracks) and a parallel cable on VIA1 or on the PIA, with a 1541 as device 8. The original 1541 ROM and the original kernal are enough; DolphinDos26 and the Multi-Speeder are not needed. On real hardware (C64U, 1541, REU), BACKUP and VERIFY ran over all 683 blocks without errors, on VIA1 under DolphinDOS 2.0 and on the PIA under DolphinDos26DD2, with source and target being the same disk; 35 tracks took at most 12 s reading and 18 s writing. The REU is used as a buffer, so data stored there may be overwritten.
 
-> **MS-NIBCOPY512 is not published for now.** The manuals and technical notes describe it, but it is not on this disk and not in this repository. That is why the MD5 of `ms-tools.d64` stated in the manuals differs from the disk published here; use [CHECKSUMS.md5](CHECKSUMS.md5).
+> **MS-NIBCOPY512 is a BETA version** and is being developed further; functions and operation can still change. It needs the MS-RAM of the Multi-Speeder or a REU and an active parallel connection, and it has not been tested with DolphinDOS 2.
 
 <p align="center">
 <img src="assets/ms_03_memtest.png" alt="MS-MEMTEST512" width="380">
 <img src="assets/ms_05_fastcopy.png" alt="MS-FASTCOPY512" width="380">
+<img src="assets/ms_07_nibcopy.png" alt="MS-NIBCOPY512" width="380">
 <img src="assets/ms_11_15seccopy.png" alt="MS-15SECCOPY" width="380">
 </p>
 
@@ -178,6 +181,7 @@ Details: [docs/en/c64-kernal.md](docs/en/c64-kernal.md).
 | Mark Fellows / Creative Micro Designs | JiffyDOS |
 | Commodore | CBM DOS 1541, C64 kernal and BASIC |
 | Mike Pall | 15 Seconds Copy (1986), the basis of MS-15SECCOPY |
+| Pete Rittwage, Markus Brenner | nibtools and MNIB, the model for MS-NIBCOPY512 |
 | Magnus Lind | Exomizer, the packer of the MS-Tools |
 | The VICE team | VICE, the emulator for development and tests |
 
@@ -245,7 +249,7 @@ Das Projekt besteht aus fünf Teilen:
 
 ## MS-Tools
 
-Das Disketten-Abbild [`ms-tools.d64`](ms-tools/ms-tools.d64) enthält alle Tools außer `MS-15SECCOPY`, das eine eigene Diskette hat: [`ms-15seccopy.d64`](ms-tools/ms-15seccopy.d64). Die einzelnen Programme liegen zusätzlich in [`ms-tools/prg`](ms-tools/prg). Jedes lädt wie ein BASIC-Programm:
+Das Disketten-Abbild [`ms-tools.d64`](ms-tools/ms-tools.d64) enthält alle Tools; `MS-15SECCOPY` gibt es zusätzlich auf einer eigenen Diskette: [`ms-15seccopy.d64`](ms-tools/ms-15seccopy.d64). Die einzelnen Programme liegen zusätzlich in [`ms-tools/prg`](ms-tools/prg). Jedes lädt wie ein BASIC-Programm:
 
 ```
 LOAD"MS-STATUS",8
@@ -257,13 +261,15 @@ RUN
 | `MS-STATUS` | 23 | Zeigt den Fehlerkanal des Laufwerks |
 | `MS-MEMTEST512` | 26 | Prüft die 512 KB SRAM (64 Bänke) mit 4 Mustern, 1 bis 99 Läufe, Ergebnis je Bank |
 | `MS-FASTCOPY512` | 38 | Diskettenkopie über das 512-KB-RAM oder eine REU (`TRANSFER: FAST` mit eigenem schnellen Laufwerkscode), 35/40/AUTO Spuren, Verify an/aus, mehrere Kopien, Directory-Anzeige, D64-Import und -Export |
+| `MS-NIBCOPY512` | 49 (BETA) | Nibble-Kopierer nach dem Vorbild der nibtools: Spuren bitgenau lesen und schreiben (Syncs, Lücken, Spur 36 bis 42, Halbspuren, Weak Bits), Ablage im Multi-Speeder-RAM oder in einer REU, G64-Import und -Export |
 | `MS-RS232` | 3 | RS-232-Treiber im RAM bei $9800 bis $9FFF, weil der Kernal keine RS-232-Routinen hat |
+| `MS-15SECCOPY` | 16 | Neue Fassung von 15 Seconds Copy von Mike Pall: kopiert normal formatierte Disketten als rohes GCR über das Parallelkabel |
 
 `MS-MEMTEST512` braucht den Multi-Speeder. `MS-FASTCOPY512` geht auch ohne ihn, wenn eine REU ab 256 KB und eine Parallelverbindung (PIA oder VIA1) vorhanden sind, zum Beispiel mit DolphinDos26UL. Der reine Treiber [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) liegt ebenfalls bei.
 
 `MS-15SECCOPY` (Build 16) ist eine neue Fassung von **15 Seconds Copy**, das **Mike Pall** 1986 geschrieben hat. Es kopiert normal formatierte Disketten als rohes GCR über das Parallelkabel und zeigt jede Spur und jeden Sektor in einem Raster. Mindestanforderungen: eine REU ab 256 KB (512 KB für 40 Spuren) und ein Parallelkabel am VIA1 oder am PIA, dazu eine 1541 als Gerät 8. Original-1541-ROM und Original-Kernal genügen; DolphinDos26 und Multi-Speeder sind nicht nötig. Auf echter Hardware (C64U, 1541, REU) liefen BACKUP und VERIFY über alle 683 Blöcke ohne Fehler, am VIA1 unter DolphinDOS 2.0 und am PIA unter DolphinDos26DD2, Quelle und Ziel waren dabei dieselbe Diskette; 35 Spuren brauchten höchstens 12 s zum Lesen und 18 s zum Schreiben. Die REU dient als Zwischenspeicher, dort abgelegte Daten können überschrieben werden.
 
-> **MS-NIBCOPY512 wird vorerst nicht veröffentlicht.** Handbücher und technische Notizen beschreiben es, es ist aber weder auf dieser Diskette noch in diesem Repository. Deshalb weicht die in den Handbüchern genannte MD5 von `ms-tools.d64` von der hier veröffentlichten Diskette ab; maßgeblich ist [CHECKSUMS.md5](CHECKSUMS.md5).
+> **MS-NIBCOPY512 ist eine BETA-Version** und wird weiterentwickelt; Funktionen und Bedienung können sich noch ändern. Es braucht das MS-RAM des Multi-Speeders oder eine REU und eine aktive Parallelverbindung und ist nicht mit DolphinDOS 2 getestet.
 
 ## Leistung
 
@@ -344,6 +350,7 @@ Einzelheiten: [docs/de/c64-kernal.md](docs/de/c64-kernal.md).
 | Mark Fellows / Creative Micro Designs | JiffyDOS |
 | Commodore | CBM-DOS 1541, C64-Kernal und BASIC |
 | Mike Pall | 15 Seconds Copy (1986), die Grundlage von MS-15SECCOPY |
+| Pete Rittwage, Markus Brenner | nibtools und MNIB, das Vorbild für MS-NIBCOPY512 |
 | Magnus Lind | Exomizer, der Packer der MS-Tools |
 | Das VICE-Team | VICE, der Emulator für Entwicklung und Tests |
 
