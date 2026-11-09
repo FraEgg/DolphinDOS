@@ -13,7 +13,7 @@
 | JiffyDOS manual (JiffyDOS 6.01, new edition) | [PDF](manuals/en/JiffyDOS_Manual.pdf) | [PDF](manuals/de/JiffyDOS_Handbuch.pdf) |
 | Technical notes | [docs/en](docs/en) | [docs/de](docs/de) |
 
-> **Status:** Developed and tested in the VICE emulator. The C64 kernal, also as C64 II ROM, the DolphinDos26 and DolphinDos26DD2 firmware for the 1541 Multi-Speeder and MS-FASTCOPY512 run on real hardware. Confirmation for DolphinDos26UL (C64 Ultimate, 1541) is still outstanding. Reports from real hardware are very welcome.
+> **Status:** The C64 kernal, also as C64 II ROM, the DolphinDos26 and DolphinDos26DD2 firmware for the 1541 Multi-Speeder and MS-FASTCOPY512 run on real hardware. Reports from real hardware are very welcome.
 
 ---
 
@@ -89,7 +89,7 @@ RUN
 
 `MS-MEMTEST512` needs the Multi-Speeder. `MS-FASTCOPY512` works without it if there is a REU of at least 256 KB and a parallel connection (PIA or VIA1), for example with DolphinDos26UL. The raw driver [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) is included as well.
 
-`MS-15SECCOPY` (Build 15) is a new version of **15 Seconds Copy**, written by **Mike Pall** in 1986. It copies normally formatted disks as raw GCR over the parallel cable and shows every track and sector in a grid. Minimum requirements: a REU of at least 256 KB (512 KB for 40 tracks) and a parallel cable on VIA1 or on the PIA, with a 1541 as device 8. The original 1541 ROM and the original kernal are enough; DolphinDos26 and the Multi-Speeder are not needed. This has been checked in VICE. On real hardware (C64U, 1541 with DolphinDOS 2.0, cable on VIA1, REU), BACKUP and VERIFY ran over all 683 blocks without errors, with source and target being the same disk; 35 tracks took at most 12 s reading and 18 s writing. Over the PIA, BACKUP could not yet be started on real hardware, and 40 tracks have not yet been checked there. The REU is used as a buffer, so data stored there may be overwritten.
+`MS-15SECCOPY` (Build 15) is a new version of **15 Seconds Copy**, written by **Mike Pall** in 1986. It copies normally formatted disks as raw GCR over the parallel cable and shows every track and sector in a grid. Minimum requirements: a REU of at least 256 KB (512 KB for 40 tracks) and a parallel cable on VIA1 or on the PIA, with a 1541 as device 8. The original 1541 ROM and the original kernal are enough; DolphinDos26 and the Multi-Speeder are not needed. On real hardware (C64U, 1541, REU), BACKUP and VERIFY ran over all 683 blocks without errors, on VIA1 under DolphinDOS 2.0 and on the PIA under DolphinDos26DD2, with source and target being the same disk; 35 tracks took at most 12 s reading and 18 s writing. The REU is used as a buffer, so data stored there may be overwritten.
 
 > **MS-NIBCOPY512 is not published for now.** The manuals and technical notes describe it, but it is not on this disk and not in this repository. That is why the MD5 of `ms-tools.d64` stated in the manuals differs from the disk published here; use [CHECKSUMS.md5](CHECKSUMS.md5).
 
@@ -133,7 +133,7 @@ Full steps and troubleshooting are in the manuals.
 
 ## Known limits
 
-- Developed and tested in VICE. The C64 kernal, also as C64 II ROM, the DolphinDos26 and DolphinDos26DD2 firmware and MS-FASTCOPY512 (also with REU storage and with the original DolphinDOS 2.0) run on real hardware; other parts are not yet confirmed there, including the D64 import and export of MS-FASTCOPY512 (whether a real SD2IEC accepts `.D64` as a plain file has not been checked). The case of a write-protected target disk with `CDW` is untested.
+- The C64 kernal, also as C64 II ROM, the DolphinDos26 and DolphinDos26DD2 firmware and MS-FASTCOPY512 (also with REU storage and with the original DolphinDOS 2.0) run on real hardware. Whether a real SD2IEC accepts `.D64` as a plain file has not been checked. The case of a write-protected target disk with `CDW` is untested.
 - The content of the 512 KB RAM survives a drive reset, but not power-off.
 - Colors: the kernal uses the colors of the original C64 ROM. Border, background and text are single ROM bytes ($ECD9, $ECDA, $E535), see [Personalization](docs/en/c64-kernal.md#personalization).
 - `MS-MEMTEST512` overwrites the RAM content.
@@ -179,7 +179,7 @@ Details: [docs/en/c64-kernal.md](docs/en/c64-kernal.md).
 | Commodore | CBM DOS 1541, C64 kernal and BASIC |
 | Mike Pall | 15 Seconds Copy (1986), the basis of MS-15SECCOPY |
 | Magnus Lind | Exomizer, the packer of the MS-Tools |
-| The VICE team | VICE, the emulator used for all development and tests |
+| The VICE team | VICE, the emulator for development and tests |
 
 ## Licence, disclaimer, contact
 
@@ -261,7 +261,7 @@ RUN
 
 `MS-MEMTEST512` braucht den Multi-Speeder. `MS-FASTCOPY512` geht auch ohne ihn, wenn eine REU ab 256 KB und eine Parallelverbindung (PIA oder VIA1) vorhanden sind, zum Beispiel mit DolphinDos26UL. Der reine Treiber [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) liegt ebenfalls bei.
 
-`MS-15SECCOPY` (Build 15) ist eine neue Fassung von **15 Seconds Copy**, das **Mike Pall** 1986 geschrieben hat. Es kopiert normal formatierte Disketten als rohes GCR über das Parallelkabel und zeigt jede Spur und jeden Sektor in einem Raster. Mindestanforderungen: eine REU ab 256 KB (512 KB für 40 Spuren) und ein Parallelkabel am VIA1 oder am PIA, dazu eine 1541 als Gerät 8. Original-1541-ROM und Original-Kernal genügen; DolphinDos26 und Multi-Speeder sind nicht nötig. Geprüft ist das in VICE. Auf echter Hardware (C64U, 1541 mit DolphinDOS 2.0, Kabel am VIA1, REU) liefen BACKUP und VERIFY über alle 683 Blöcke ohne Fehler, Quelle und Ziel waren dabei dieselbe Diskette; 35 Spuren brauchten höchstens 12 s zum Lesen und 18 s zum Schreiben. Über den PIA ließ sich BACKUP auf echter Hardware noch nicht starten, 40 Spuren sind dort noch nicht geprüft. Die REU dient als Zwischenspeicher, dort abgelegte Daten können überschrieben werden.
+`MS-15SECCOPY` (Build 15) ist eine neue Fassung von **15 Seconds Copy**, das **Mike Pall** 1986 geschrieben hat. Es kopiert normal formatierte Disketten als rohes GCR über das Parallelkabel und zeigt jede Spur und jeden Sektor in einem Raster. Mindestanforderungen: eine REU ab 256 KB (512 KB für 40 Spuren) und ein Parallelkabel am VIA1 oder am PIA, dazu eine 1541 als Gerät 8. Original-1541-ROM und Original-Kernal genügen; DolphinDos26 und Multi-Speeder sind nicht nötig. Auf echter Hardware (C64U, 1541, REU) liefen BACKUP und VERIFY über alle 683 Blöcke ohne Fehler, am VIA1 unter DolphinDOS 2.0 und am PIA unter DolphinDos26DD2, Quelle und Ziel waren dabei dieselbe Diskette; 35 Spuren brauchten höchstens 12 s zum Lesen und 18 s zum Schreiben. Die REU dient als Zwischenspeicher, dort abgelegte Daten können überschrieben werden.
 
 > **MS-NIBCOPY512 wird vorerst nicht veröffentlicht.** Handbücher und technische Notizen beschreiben es, es ist aber weder auf dieser Diskette noch in diesem Repository. Deshalb weicht die in den Handbüchern genannte MD5 von `ms-tools.d64` von der hier veröffentlichten Diskette ab; maßgeblich ist [CHECKSUMS.md5](CHECKSUMS.md5).
 
@@ -299,7 +299,7 @@ Alle Schritte und die Fehlersuche stehen in den Handbüchern.
 
 ## Bekannte Einschränkungen
 
-- In VICE entwickelt und getestet. Der C64-Kernal, auch als C64-II-ROM, die Firmware DolphinDos26 und DolphinDos26DD2 und MS-FASTCOPY512 (auch mit der REU als Speicher und mit dem Original-DolphinDOS 2.0) laufen auf echter Hardware; andere Teile sind dort noch nicht bestätigt, darunter der D64-Import und -Export von MS-FASTCOPY512 (ob ein echtes SD2IEC `.D64` als einfache Datei annimmt, ist nicht geprüft). Der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet.
+- Der C64-Kernal, auch als C64-II-ROM, die Firmware DolphinDos26 und DolphinDos26DD2 und MS-FASTCOPY512 (auch mit der REU als Speicher und mit dem Original-DolphinDOS 2.0) laufen auf echter Hardware. Ob ein echtes SD2IEC `.D64` als einfache Datei annimmt, ist nicht geprüft. Der Fall einer schreibgeschützten Zieldiskette bei `CDW` ist ungetestet.
 - Der Inhalt des 512-KB-RAMs übersteht einen Reset des Laufwerks, aber nicht das Ausschalten.
 - Farben: Der Kernal hat die Farben des Original-C64-ROMs. Rahmen, Hintergrund und Text sind einzelne ROM-Bytes ($ECD9, $ECDA, $E535), siehe [Personalisierung](docs/de/c64-kernal.md#personalisierung).
 - `MS-MEMTEST512` überschreibt den RAM-Inhalt.
