@@ -109,6 +109,11 @@ def main():
             bad.append('public disk still contains MS-NIBCOPY512')
         copy(public, REPO / 'ms-tools' / 'ms-tools.d64', a.check, bad)
 
+    # MS-15SECCOPY has its own disk and its own development folder
+    b15 = ROOT / '15SecCopy' / 'neu' / 'build'
+    copy(b15 / 'ms-15seccopy.d64', REPO / 'ms-tools' / 'ms-15seccopy.d64', a.check, bad)
+    copy(b15 / 'ms-15seccopy.exo.prg', REPO / 'ms-tools' / 'prg' / 'MS-15SECCOPY.prg', a.check, bad)
+
     stamps = json.loads(STAMP.read_text()) if STAMP.exists() else {}
     for name, (repo, path) in NOTES.items():
         copy(ROOT / repo / path, REPO / 'docs' / 'de' / name, a.check, bad)

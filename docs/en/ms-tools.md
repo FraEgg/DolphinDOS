@@ -208,6 +208,30 @@ tracks.
 > the tool a raw slot is detected: `WRITE DISK` writes it correctly, `EXPORT D64 FILE` refuses it
 > (`RAW COPY IN SLOT`), `READ DISK` and `IMPORT D64 FILE` make the slot normal again.
 
+### MS-15SECCOPY
+
+A new version of **15 Seconds Copy**, written by **Mike Pall** in 1986.
+Thanks to Mike Pall for his pioneering work! Copies normally formatted disks as raw GCR over
+the parallel cable, with track and sector grid and an interface after MS-FASTCOPY512. Own disk
+`ms-15seccopy.d64`, source in `15SecCopy/neu/`.
+
+Minimum requirements:
+
+| Component | Minimum requirement |
+|---|---|
+| C64 | C64 or C128 in C64 mode, also C64U |
+| REU (required) | at least 256 KB for 35 tracks, 512 KB for 40 tracks |
+| Parallel cable (required) | on VIA1 of the 1541 (SpeedDOS cable) or on the PIA (DolphinDOS 3, Multi-Speeder); the program does not check whether a cable is connected |
+| Drive | 1541 as device 8; the original ROM is enough, DolphinDos26, Multi-Speeder and RAM expansion are not needed |
+| C64 kernal | the original kernal is enough |
+
+In VICE about 8.8 s reading and 15.9 s writing for 35 tracks, checked over VIA1 and PIA and with
+the original 1541 ROM and original kernal. The current version (Build 15) has not yet been checked
+on real hardware.
+
+> **Warning:** The program uses the REU as a buffer. Data stored there, including slots
+> of MS-FASTCOPY512 and MS-NIBCOPY512, may be overwritten.
+
 ### MS-NIBCOPY512 (BETA)
 
 > **Warning:** With `MS-RAM` storage, the tool overwrites almost the entire RAM of the
