@@ -73,7 +73,7 @@ The project consists of five parts:
 
 ## MS-Tools
 
-The disk image [`ms-tools.d64`](ms-tools/ms-tools.d64) holds all tools. The single programs are also in [`ms-tools/prg`](ms-tools/prg). Each one loads like a BASIC program:
+The disk image [`ms-tools.d64`](ms-tools/ms-tools.d64) holds all tools except `MS-15SECCOPY`, which has its own disk [`ms-15seccopy.d64`](ms-tools/ms-15seccopy.d64). The single programs are also in [`ms-tools/prg`](ms-tools/prg). Each one loads like a BASIC program:
 
 ```
 LOAD"MS-STATUS",8
@@ -89,11 +89,14 @@ RUN
 
 `MS-MEMTEST512` needs the Multi-Speeder. `MS-FASTCOPY512` works without it if there is a REU of at least 256 KB and a parallel connection (PIA or VIA1), for example with DolphinDos26UL. The raw driver [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) is included as well.
 
+`MS-15SECCOPY` (Build 15) is a new version of **15 Seconds Copy**, written by **Mike Pall** in 1986. It copies normally formatted disks as raw GCR over the parallel cable and shows every track and sector in a grid. Minimum requirements: a REU of at least 256 KB (512 KB for 40 tracks) and a parallel cable on VIA1 or on the PIA, with a 1541 as device 8. The original 1541 ROM and the original kernal are enough; DolphinDos26 and the Multi-Speeder are not needed. This has been checked in VICE; the current version has not yet been checked on real hardware. The REU is used as a buffer, so data stored there may be overwritten.
+
 > **MS-NIBCOPY512 is not published for now.** The manuals and technical notes describe it, but it is not on this disk and not in this repository. That is why the MD5 of `ms-tools.d64` stated in the manuals differs from the disk published here; use [CHECKSUMS.md5](CHECKSUMS.md5).
 
 <p align="center">
 <img src="assets/ms_03_memtest.png" alt="MS-MEMTEST512" width="380">
 <img src="assets/ms_05_fastcopy.png" alt="MS-FASTCOPY512" width="380">
+<img src="assets/ms_11_15seccopy.png" alt="MS-15SECCOPY" width="380">
 </p>
 
 ## Performance
@@ -142,7 +145,7 @@ Full steps and troubleshooting are in the manuals.
 ```
 rom/             Drive ROMs and C64 kernal
 manuals/en, de   Manuals as PDF
-ms-tools/        ms-tools.d64 and the single programs
+ms-tools/        ms-tools.d64, ms-15seccopy.d64 and the single programs
 docs/en, de      Technical notes (firmware, kernal, MS-Tools)
 assets/          Images for this page
 tools/           Maintenance script for this repository
@@ -167,11 +170,14 @@ Details: [docs/en/c64-kernal.md](docs/en/c64-kernal.md).
 
 **Special thanks to Jim Brain of RETRO Innovations** for his support with the JiffyDOS implementation of the C64/C128 kernal.
 
+**My thanks also go to Mike Pall** for his pioneering work with the original 15 Seconds Copy in 1986.
+
 | Who | What |
 |---|---|
 | Günther Jilg, Jan Bubela (Dolphin Software) | DolphinDOS, the base of this project |
 | Mark Fellows / Creative Micro Designs | JiffyDOS |
 | Commodore | CBM DOS 1541, C64 kernal and BASIC |
+| Mike Pall | 15 Seconds Copy (1986), the basis of MS-15SECCOPY |
 | Magnus Lind | Exomizer, the packer of the MS-Tools |
 | The VICE team | VICE, the emulator used for all development and tests |
 
@@ -239,7 +245,7 @@ Das Projekt besteht aus fünf Teilen:
 
 ## MS-Tools
 
-Das Disketten-Abbild [`ms-tools.d64`](ms-tools/ms-tools.d64) enthält alle Tools. Die einzelnen Programme liegen zusätzlich in [`ms-tools/prg`](ms-tools/prg). Jedes lädt wie ein BASIC-Programm:
+Das Disketten-Abbild [`ms-tools.d64`](ms-tools/ms-tools.d64) enthält alle Tools außer `MS-15SECCOPY`, das eine eigene Diskette hat: [`ms-15seccopy.d64`](ms-tools/ms-15seccopy.d64). Die einzelnen Programme liegen zusätzlich in [`ms-tools/prg`](ms-tools/prg). Jedes lädt wie ein BASIC-Programm:
 
 ```
 LOAD"MS-STATUS",8
@@ -254,6 +260,8 @@ RUN
 | `MS-RS232` | 3 | RS-232-Treiber im RAM bei $9800 bis $9FFF, weil der Kernal keine RS-232-Routinen hat |
 
 `MS-MEMTEST512` braucht den Multi-Speeder. `MS-FASTCOPY512` geht auch ohne ihn, wenn eine REU ab 256 KB und eine Parallelverbindung (PIA oder VIA1) vorhanden sind, zum Beispiel mit DolphinDos26UL. Der reine Treiber [`RS232DRV-9800.prg`](ms-tools/prg/RS232DRV-9800.prg) liegt ebenfalls bei.
+
+`MS-15SECCOPY` (Build 15) ist eine neue Fassung von **15 Seconds Copy**, das **Mike Pall** 1986 geschrieben hat. Es kopiert normal formatierte Disketten als rohes GCR über das Parallelkabel und zeigt jede Spur und jeden Sektor in einem Raster. Mindestanforderungen: eine REU ab 256 KB (512 KB für 40 Spuren) und ein Parallelkabel am VIA1 oder am PIA, dazu eine 1541 als Gerät 8. Original-1541-ROM und Original-Kernal genügen; DolphinDos26 und Multi-Speeder sind nicht nötig. Geprüft ist das in VICE, auf echter Hardware ist die aktuelle Fassung noch nicht geprüft. Die REU dient als Zwischenspeicher, dort abgelegte Daten können überschrieben werden.
 
 > **MS-NIBCOPY512 wird vorerst nicht veröffentlicht.** Handbücher und technische Notizen beschreiben es, es ist aber weder auf dieser Diskette noch in diesem Repository. Deshalb weicht die in den Handbüchern genannte MD5 von `ms-tools.d64` von der hier veröffentlichten Diskette ab; maßgeblich ist [CHECKSUMS.md5](CHECKSUMS.md5).
 
@@ -303,7 +311,7 @@ Alle Schritte und die Fehlersuche stehen in den Handbüchern.
 ```
 rom/             Laufwerks-ROMs und C64-Kernal
 manuals/en, de   Handbücher als PDF
-ms-tools/        ms-tools.d64 und die einzelnen Programme
+ms-tools/        ms-tools.d64, ms-15seccopy.d64 und die einzelnen Programme
 docs/en, de      Technische Notizen (Firmware, Kernal, MS-Tools)
 assets/          Bilder für diese Seite
 tools/           Pflegeskript für dieses Repository
@@ -328,11 +336,14 @@ Einzelheiten: [docs/de/c64-kernal.md](docs/de/c64-kernal.md).
 
 **Besonderer Dank gilt Jim Brain von RETRO Innovations** für die Unterstützung bei der JiffyDOS-Implementierung des C64/C128-Kernals.
 
+**Mein Dank gilt auch Mike Pall** für seine Pionierarbeit mit dem originalen 15 Seconds Copy im Jahr 1986.
+
 | Wer | Was |
 |---|---|
 | Günther Jilg, Jan Bubela (Dolphin Software) | DolphinDOS, die Grundlage dieses Projekts |
 | Mark Fellows / Creative Micro Designs | JiffyDOS |
 | Commodore | CBM-DOS 1541, C64-Kernal und BASIC |
+| Mike Pall | 15 Seconds Copy (1986), die Grundlage von MS-15SECCOPY |
 | Magnus Lind | Exomizer, der Packer der MS-Tools |
 | Das VICE-Team | VICE, der Emulator für Entwicklung und Tests |
 

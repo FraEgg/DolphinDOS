@@ -208,6 +208,30 @@ Verify im Laufwerk. In VICE etwa 18 s Lesen, 30 s Schreiben mit Verify für 35 S
 > ein Roh-Slot erkannt: `WRITE DISK` schreibt ihn richtig, `EXPORT D64 FILE` lehnt ihn ab
 > (`RAW COPY IN SLOT`), `READ DISK` und `IMPORT D64 FILE` machen den Slot wieder normal.
 
+### MS-15SECCOPY
+
+Eine neue Fassung von **15 Seconds Copy**, das **Mike Pall** 1986 geschrieben hat.
+Danke an Mike Pall für seine Pionierarbeit! Kopiert normal formatierte Disketten als rohes GCR über
+das Parallelkabel, mit Spur- und Sektorraster und Oberfläche nach MS-FASTCOPY512. Eigene Diskette
+`ms-15seccopy.d64`, Quelltext in `15SecCopy/neu/`.
+
+Mindestanforderungen:
+
+| Komponente | Mindestanforderung |
+|---|---|
+| C64 | C64 oder C128 im C64-Modus, auch C64U |
+| REU (zwingend) | mindestens 256 KB für 35 Spuren, 512 KB für 40 Spuren |
+| Parallelkabel (zwingend) | am VIA1 der 1541 (SpeedDOS-Kabel) oder am PIA (DolphinDOS 3, Multi-Speeder); ob ein Kabel steckt, prüft das Programm nicht |
+| Laufwerk | 1541 als Gerät 8; das Original-ROM genügt, DolphinDos26, Multi-Speeder und RAM-Erweiterung sind nicht nötig |
+| C64-Kernal | der Original-Kernal genügt |
+
+In VICE etwa 8,8 s Lesen und 15,9 s Schreiben für 35 Spuren, geprüft über VIA1 und PIA und mit
+Original-1541-ROM und Original-Kernal. Auf echter Hardware ist die aktuelle Fassung (Build 15) noch
+nicht geprüft.
+
+> **Achtung:** Das Programm benutzt die REU als Zwischenspeicher. Dort abgelegte Daten, auch Slots
+> von MS-FASTCOPY512 und MS-NIBCOPY512, können überschrieben werden.
+
 ### MS-NIBCOPY512 (BETA)
 
 > **Achtung:** Mit Ablage `MS-RAM` überschreibt das Tool beim Lesen und beim G64-Import
