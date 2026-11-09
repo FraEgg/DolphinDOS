@@ -1,9 +1,9 @@
-4c795931668f9802037c5523aee42de7  manuals/de/DolphinDos26UL_Handbuch.pdf
-f07dd26218bbd6ee69483edc55882dc8  manuals/de/DolphinDos26_Handbuch.pdf
-b427ad814da21c338f252da3cc9c47d8  manuals/de/JiffyDOS_Handbuch.pdf
-3b702f2ffd82eabd02e4044376381390  manuals/en/DolphinDos26UL_Manual.pdf
-1473336441283d6323a0717bffe174ea  manuals/en/DolphinDos26_Manual.pdf
-1eff7a668d609a9a5680e3fb2d44033d  manuals/en/JiffyDOS_Manual.pdf
+1318c2cc88b8fce2d274501619ddd3a2  manuals/de/DolphinDos26UL_Handbuch.pdf
+62c162f39af711ecf20219c61c680678  manuals/de/DolphinDos26_Handbuch.pdf
+5245c320319650caf7351133511bfa14  manuals/de/JiffyDOS_Handbuch.pdf
+4d61034aef65fa9240eb43c26c6c0e9a  manuals/en/DolphinDos26UL_Manual.pdf
+33ae9d07cee1f217679420989b1e02fa  manuals/en/DolphinDos26_Manual.pdf
+4083498eea7795eae4b483ec77475893  manuals/en/JiffyDOS_Manual.pdf
 0d898582c08f3253e85603ed4c2d013a  ms-tools/ms-15seccopy.d64
 225ebffbb6740fcdba5e60415f94df87  ms-tools/ms-tools.d64
 9857445892c2683c7159296f3f2fa238  ms-tools/prg/MS-15SECCOPY.prg
@@ -15,5 +15,5 @@ b8dae33385ac865f08808e5694d52ee5  ms-tools/prg/MS-MEMTEST512.prg
 7d2992aa2935c807a023e9474fd6df6f  rom/1541DolphinDos26.bin
 337b632504ad7ad5131f2e745e3073a8  rom/C1541_DOLPHINDOS26DD2.bin
 e442f8040e0089f10d08edcc6fce353b  rom/C1541_DOLPHINDOS26UL.bin
-5443192b0a3af26062ab1ae78209c0db  rom/C64DolphinDos26.bin
-32278fdfed4928d395941d4f6d0a93be  rom/C64IIDolphinDos26.bin
+a9bf3125240ec59846492a4dd65eaea6  rom/C64DolphinDos26.bin
+54fa1120daf6baafe39c31495a22f448  rom/C64IIDolphinDos26.bin
