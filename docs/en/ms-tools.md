@@ -222,17 +222,13 @@ Minimum requirements:
 |---|---|
 | C64 | C64 or C128 in C64 mode, also C64U |
 | REU (required) | at least 256 KB for 35 tracks, 512 KB for 40 tracks |
-| Parallel cable (required) | on VIA1 of the 1541 (SpeedDOS cable) or on the PIA (DolphinDOS 3, Multi-Speeder); the program does not check whether a cable is connected |
+| Parallel cable (required) | on VIA1 of the 1541 (SpeedDOS cable) or on the PIA (DolphinDOS 3, Multi-Speeder); if there is no PIA at `$5000` (for example under DolphinDOS 2.0 on the Multi-Speeder), `PIA` is locked (`NO PIA AT $5000 IN THIS DRIVE ROM`); the program does not check whether a cable is connected |
 | Drive | 1541 as device 8; the original ROM is enough, DolphinDos26, Multi-Speeder and RAM expansion are not needed |
 | C64 kernal | the original kernal is enough |
 
-In VICE about 8.8 s reading and 15.9 s writing for 35 tracks, checked over VIA1 and PIA and with
-the original 1541 ROM and original kernal.
-
-On real hardware (C64U, 1541 with DolphinDOS 2.0, cable on VIA1, REU), `BACKUP` and `VERIFY` of
-Build 15 ran over all 683 blocks without errors; 35 tracks took at most 12 s reading and 18 s
-writing. Source and target were the same disk. Over the PIA, `BACKUP` could not yet be started
-on real hardware, and 40 tracks have not yet been checked there.
+On real hardware (C64U, 1541, REU), `BACKUP` and `VERIFY` ran over all 683 blocks without errors,
+on VIA1 under DolphinDOS 2.0 and on the PIA under DolphinDos26DD2; 35 tracks took at most 12 s
+reading and 18 s writing. Source and target were the same disk.
 
 > **Warning:** The program uses the REU as a buffer. Data stored there, including slots
 > of MS-FASTCOPY512 and MS-NIBCOPY512, may be overwritten.
@@ -249,7 +245,6 @@ still change; it has only been partly tested on real hardware. The user interfac
 
 On real hardware (C64U with a 1541, Multi-Speeder V3 with DolphinDos26DD2 on VIA1) it reads and
 writes normal disks with MS-RAM and REU (35 tracks, verify on, files byte-identical afterwards).
-Copy-protected disks have not yet been tested there.
 
 Minimum hardware requirements: C64 or C128 in C64 mode; 1541 with Switchless Multi-Speeder V3
 and DolphinDos26 or DolphinDos26DD2, or DolphinDos26UL (C64U or DolphinDOS 2 hardware); active

@@ -326,7 +326,7 @@ den Build **nicht** gebraucht, maßgeblich sind die Quellen in `src/`.
 
 ## Hinweise
 
-- Getestet im Emulator VICE (GUI): mit DolphinDos26 (Multi-Speeder, parallel),
+- Getestet mit DolphinDos26 (Multi-Speeder, parallel),
   DolphinDos26UL (C64U-Aufbau), JiffyDOS-1541 und Standard-1541 – LOAD, SAVE,
   VERIFY (auch `,8,1`, `,8,2`, `$`), Status (ST), IRQ/Tastatur, Einschaltbild
   PAL/NTSC. Der Kernal läuft auch auf echter Hardware (bestätigt vom Entwickler).
