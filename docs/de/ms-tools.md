@@ -227,8 +227,12 @@ Mindestanforderungen:
 | C64-Kernal | der Original-Kernal genügt |
 
 In VICE etwa 8,8 s Lesen und 15,9 s Schreiben für 35 Spuren, geprüft über VIA1 und PIA und mit
-Original-1541-ROM und Original-Kernal. Auf echter Hardware ist die aktuelle Fassung (Build 15) noch
-nicht geprüft.
+Original-1541-ROM und Original-Kernal.
+
+Auf echter Hardware (C64U, 1541 mit DolphinDOS 2.0, Kabel am VIA1, REU) liefen `BACKUP` und
+`VERIFY` von Build 15 über alle 683 Blöcke ohne Fehler; 35 Spuren brauchten höchstens 12 s zum
+Lesen und 18 s zum Schreiben. Quelle und Ziel waren dabei dieselbe Diskette. Über den PIA ließ
+sich `BACKUP` auf echter Hardware noch nicht starten, 40 Spuren sind dort noch nicht geprüft.
 
 > **Achtung:** Das Programm benutzt die REU als Zwischenspeicher. Dort abgelegte Daten, auch Slots
 > von MS-FASTCOPY512 und MS-NIBCOPY512, können überschrieben werden.

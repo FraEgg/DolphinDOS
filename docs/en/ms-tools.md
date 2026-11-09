@@ -227,8 +227,12 @@ Minimum requirements:
 | C64 kernal | the original kernal is enough |
 
 In VICE about 8.8 s reading and 15.9 s writing for 35 tracks, checked over VIA1 and PIA and with
-the original 1541 ROM and original kernal. The current version (Build 15) has not yet been checked
-on real hardware.
+the original 1541 ROM and original kernal.
+
+On real hardware (C64U, 1541 with DolphinDOS 2.0, cable on VIA1, REU), `BACKUP` and `VERIFY` of
+Build 15 ran over all 683 blocks without errors; 35 tracks took at most 12 s reading and 18 s
+writing. Source and target were the same disk. Over the PIA, `BACKUP` could not yet be started
+on real hardware, and 40 tracks have not yet been checked there.
 
 > **Warning:** The program uses the REU as a buffer. Data stored there, including slots
 > of MS-FASTCOPY512 and MS-NIBCOPY512, may be overwritten.
