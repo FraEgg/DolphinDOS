@@ -7,6 +7,7 @@
 | JiffyDOS manual / Handbuch (JiffyDOS 6.01, new edition / Neufassung) | [PDF](../manuals/en/JiffyDOS_Manual.pdf) | [PDF](../manuals/de/JiffyDOS_Handbuch.pdf) |
 | Firmware notes, MS-Addon-API / Firmware-Notizen | [en](en/firmware-source-notes.md) | [de](de/firmware-source-notes.md) |
 | C64 kernal, JiffyDOS provenance / C64-Kernal, JiffyDOS-Herkunft | [en](en/c64-kernal.md) | [de](de/c64-kernal.md) |
+| C128 kernal, JiffyDOS provenance / C128-Kernal, JiffyDOS-Herkunft | [en](en/c128-kernal.md) | [de](de/c128-kernal.md) |
 | MS-Tools | [en](en/ms-tools.md) | [de](de/ms-tools.md) |
 
 **English:** The technical notes are the developer notes of the development folders. Paths in them, such as `../Builds`, `src/` or `Makefile`, refer to those folders, which are not part of this repository.

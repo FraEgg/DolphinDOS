@@ -32,9 +32,10 @@ NOTES = {
     'firmware-source-notes.md': ('dd25', 'README.md'),
     'c64-kernal.md': ('C64DD26', 'README.md'),
     'ms-tools.md': ('MS-Tools', 'README.md'),
+    'c128-kernal.md': ('C128DD26', 'README.md'),
 }
 ROMS = ['1541DolphinDos26.bin', 'C1541_DOLPHINDOS26UL.bin', 'C1541_DOLPHINDOS26DD2.bin',
-        'C64DolphinDos26.bin', 'C64IIDolphinDos26.bin']
+        'C64DolphinDos26.bin', 'C64IIDolphinDos26.bin', 'C128DolphinDos26.bin']
 # Every manual goes to manuals/de and manuals/en as PDF (German from Builds,
 # English from --manuals-en); new manuals are added here, never to docs/.
 MANUALS = {'DolphinDos26_Handbuch.pdf': 'DolphinDos26_Manual.pdf',
@@ -77,7 +78,7 @@ def main():
     ap.add_argument('--check', action='store_true', help='report only, change nothing')
     ap.add_argument('--stamp-translations', action='store_true',
                     help='record the current German notes as translated (after updating docs/en)')
-    ap.add_argument('--root', default=str(ROOT), help='project folder with Builds, dd25, C64DD26, MS-Tools')
+    ap.add_argument('--root', default=str(ROOT), help='project folder with Builds, dd25, C64DD26, C128DD26, MS-Tools')
     a = ap.parse_args()
     ROOT = pathlib.Path(a.root).resolve()
     BUILDS = ROOT / 'Builds'

@@ -2,7 +2,7 @@
 
 # DolphinDos26
 
-**Drive firmware, C64 kernal and tools for the Commodore 1541, the 1541 Switchless 8x Multi-Floppy-Speeder V3 and the Commodore 64 Ultimate.**
+**Drive firmware, C64 and C128 kernal and tools for the Commodore 1541, the 1541 Switchless 8x Multi-Floppy-Speeder V3 and the Commodore 64 Ultimate.**
 
 **Language:** [English](#english) · [Deutsch](#deutsch)
 
@@ -23,7 +23,7 @@
 
 DolphinDos26 (DD26) is a further development of **DolphinDOS 3.0** by Günther Jilg and Jan Bubela. The number stands for the year 2026. It stays compatible in daily use with DolphinDOS 3.0: parallel transfer, track cache, the `@` and `X` commands, the 40-track format and the function keys work as before.
 
-The project consists of five parts:
+The project consists of six parts:
 
 | Part | What it does | Runs on |
 |---|---|---|
@@ -31,6 +31,7 @@ The project consists of five parts:
 | **DolphinDos26UL** | Reduced firmware with the parallel cable on VIA1 | C64 Ultimate; real 1541 with DolphinDOS 2 hardware |
 | **DolphinDos26DD2** | All functions of DolphinDos26, but with the parallel cable on VIA1 like DolphinDos26UL | 1541 with Switchless Multi-Speeder V3 |
 | **C64DolphinDos26** | C64 kernal that combines DolphinDOS parallel, JiffyDOS and standard serial | C64, C64 II, and C128 in C64 mode |
+| **C128DolphinDos26** | C128 kernal with the same protocols, an `@` wedge and the function keys of the C64 kernal | C128 in C128 mode |
 | **MS-Tools** | C64 programs for testing and copying | C64 mode, with the firmware above |
 
 <p align="center"><img src="assets/01_startbild.png" alt="Boot screen of the DolphinDos26 kernal" width="480"></p>
@@ -45,6 +46,8 @@ The project consists of five parts:
 | **1541 with Switchless Multi-Speeder V3 and SpeedDOS-style cable** (512 KB, VIA1 cable) | [`C1541_DOLPHINDOS26DD2.bin`](rom/C1541_DOLPHINDOS26DD2.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Manual](manuals/en/DolphinDos26_Manual.pdf), chapter 8; differences in the [firmware notes](docs/en/firmware-source-notes.md#dolphindos26dd2-multi-speeder-v3-with-speeddos-parallel-cable) |
 
 **C64 II (short board):** BASIC and kernal share one ROM chip. Use [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (16 KB) there instead of `C64DolphinDos26.bin`. It holds the unchanged BASIC 901226-01 at offset `$0000` and the kernal at offset `$2000`.
+
+**C128:** For C128 mode use [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (16 KB) in place of the kernal ROM 318020 (screen editor, Z80 part and kernal). For C64 mode the C128 has the same combined BASIC/kernal ROM 251913 as the C64 II, so `C64IIDolphinDos26.bin` fits there. Both work with all drive ROMs in the table above. The C128DCR combines its ROMs differently; these files are not prepared for it.
 
 > **The drive ROMs are not interchangeable.** DolphinDos26 transfers over the PIA of the Multi-Speeder, DolphinDos26UL and DolphinDos26DD2 over VIA1. With the wrong ROM the parallel transfer hangs.
 
@@ -63,6 +66,15 @@ The project consists of five parts:
 - Shows the transfer type while loading: `LOADING DD:` for DolphinDOS parallel, `LOADING JF:` for JiffyDOS.
 - Function keys for SD2IEC to change directories and disk images and to load directly from the directory.
 - Saves and loads game states of programs with their own interrupt handler completely (for example Eye of the Beholder), which the original DolphinDOS 2/3 kernal aborts.
+
+### C128DolphinDos26 kernal
+
+- The protocols of the C64 kernal in C128 mode: DolphinDOS parallel, JiffyDOS (also block-wise fast loading into any memory bank) and standard serial. Burst drives such as the 1571 keep the Commodore fast mode.
+- `LOADING DD:` / `LOADING JF:`, and below the BASIC boot message the DolphinDos26 lines with `PAL SYSTEM` or `NTSC SYSTEM`.
+- `@` wedge: `@` (status), `@command`, `@$` (directory without losing the program), `@8` to `@11` (default device, also for `LOAD`/`SAVE` without a device number).
+- Function keys as with the C64 kernal, including the SD2IEC keys on the C= level, so nothing has to be relearned when switching modes. F1 to F8 can still be changed with `KEY`.
+- Contains the Commodore fixes of 318020-05 that the original Dolphin C128 kernal lacks, for example `BOOT"file"`, CAPS LOCK Q and DMA into all memory banks.
+- Technical details: [docs/en/c128-kernal.md](docs/en/c128-kernal.md).
 
 ### DolphinDos26UL
 
@@ -130,6 +142,8 @@ Program with 16,000 bytes, by protocol (also measured in VICE):
 
 **C64 II:** Program `C64IIDolphinDos26.bin` (16 KB) and fit it in place of the combined BASIC/kernal ROM.
 
+**C128:** Program `C128DolphinDos26.bin` (16 KB) and fit it in place of the kernal ROM 318020. For C64 mode, `C64IIDolphinDos26.bin` replaces the ROM 251913.
+
 **C64 Ultimate:** Copy both files to a USB stick or SD card. In the menu set for drive A: on, type 1541, device 8, 1541 ROM `C1541_DOLPHINDOS26UL.bin`, 8 KB RAM at $6000 to $7FFF, parallel cable on. Select `C64DolphinDos26.bin` as the kernal, save and cold start. `@` then shows `73,DOLPHINDOS26 C64U,00,00`.
 
 Full steps and troubleshooting are in the manuals.
@@ -142,20 +156,21 @@ Full steps and troubleshooting are in the manuals.
 - `MS-MEMTEST512` overwrites the RAM content.
 - Programs with their own fast loader or copy protection sometimes only run with the original kernal and original DOS.
 - DolphinDos26 uses illegal NMOS 6502 instructions like DolphinDOS, so it does not run on a WDC 65C02.
+- The C128 kernal has no tape and no kernal RS-232 routines: OPEN to device 1 or 2 reports ILLEGAL DEVICE. Programs with their own RS-232 driver are not affected. `LOAD"name"` without a device number loads from the default device to the start of BASIC, as usual on the C128.
 
 ## What is in this repository?
 
 ```
-rom/             Drive ROMs and C64 kernal
+rom/             Drive ROMs, C64 and C128 kernal
 manuals/en, de   Manuals as PDF
 ms-tools/        ms-tools.d64, ms-15seccopy.d64 and the single programs
-docs/en, de      Technical notes (firmware, kernal, MS-Tools)
+docs/en, de      Technical notes (firmware, kernals, MS-Tools)
 assets/          Images for this page
 tools/           Maintenance script for this repository
 CHECKSUMS.*      MD5 and SHA-256 of all published files
 ```
 
-The source code is **not** part of this repository. The manuals and technical notes mention folders such as `Builds`, `dd25`, `C64DD26` and `MS-Tools`; these are the development folders. See [docs/README.md](docs/README.md).
+The source code is **not** part of this repository. The manuals and technical notes mention folders such as `Builds`, `dd25`, `C64DD26`, `C128DD26` and `MS-Tools`; these are the development folders. See [docs/README.md](docs/README.md).
 
 The complete 512 KB EPROM image named in the manuals is **not** included, because it also holds other firmware, including JiffyDOS drive firmware. Build your own image from your own banks.
 
@@ -163,11 +178,11 @@ Verify your download with `sha256sum -c CHECKSUMS.sha256` or `md5sum -c CHECKSUM
 
 ## JiffyDOS licence: please check
 
-The kernal contains JiffyDOS transfer routines that are instruction-identical to a JiffyDOS kernal. The JiffyDOS drive firmware is not included. Jim Brain of RETRO Innovations, which holds the JiffyDOS licence rights, confirmed that publishing this kernal on GitHub is fine. As he describes it, code that implements the same transfer behaviour without being an exact copy needs no licence. If the transfer code is the same, as it is here, he believes the end user would need one.
+The C64 and the C128 kernal contain JiffyDOS transfer routines that are instruction-identical to a JiffyDOS kernal (C64: JiffyDOS sd2iec kernal, C128: JiffyDOS C128 kernal). The JiffyDOS drive firmware is not included. Jim Brain of RETRO Innovations, which holds the JiffyDOS licence rights, confirmed that publishing the DolphinDos26 kernal on GitHub is fine. As he describes it, code that implements the same transfer behaviour without being an exact copy needs no licence. If the transfer code is the same, as it is here, he believes the end user would need one.
 
 **Please check for yourself whether your use calls for an official JiffyDOS licence:** <https://www.jiffydos.com>
 
-Details: [docs/en/c64-kernal.md](docs/en/c64-kernal.md).
+Details: [docs/en/c64-kernal.md](docs/en/c64-kernal.md), [docs/en/c128-kernal.md](docs/en/c128-kernal.md).
 
 ## Credits
 
@@ -179,7 +194,7 @@ Details: [docs/en/c64-kernal.md](docs/en/c64-kernal.md).
 |---|---|
 | Günther Jilg, Jan Bubela (Dolphin Software) | DolphinDOS, the base of this project |
 | Mark Fellows / Creative Micro Designs | JiffyDOS |
-| Commodore | CBM DOS 1541, C64 kernal and BASIC |
+| Commodore | CBM DOS 1541, C64 kernal and BASIC, C128 kernal and screen editor |
 | Mike Pall | 15 Seconds Copy (1986), the basis of MS-15SECCOPY |
 | Pete Rittwage, Markus Brenner | nibtools and MNIB, the model for MS-NIBCOPY512 |
 | Magnus Lind | Exomizer, the packer of the MS-Tools |
@@ -201,7 +216,7 @@ Terms of use: [LICENSE.md](LICENSE.md). JiffyDOS is licensed today via Jim Brain
 
 DolphinDos26 (DD26) ist eine Weiterentwicklung von **DolphinDOS 3.0** von Günther Jilg und Jan Bubela. Die Zahl steht für das Jahr 2026. In der Bedienung bleibt es kompatibel zu DolphinDOS 3.0: Parallelübertragung, Track-Cache, die `@`- und `X`-Befehle, das 40-Spur-Format und die Funktionstasten funktionieren wie gewohnt.
 
-Das Projekt besteht aus fünf Teilen:
+Das Projekt besteht aus sechs Teilen:
 
 | Teil | Aufgabe | Läuft auf |
 |---|---|---|
@@ -209,6 +224,7 @@ Das Projekt besteht aus fünf Teilen:
 | **DolphinDos26UL** | Reduzierte Firmware mit Parallelkabel am VIA1 | C64 Ultimate; echte 1541 mit DolphinDOS-2-Hardware |
 | **DolphinDos26DD2** | Alle Funktionen von DolphinDos26, aber mit dem Parallelkabel am VIA1 wie DolphinDos26UL | 1541 mit Switchless Multi-Speeder V3 |
 | **C64DolphinDos26** | C64-Kernal, der DolphinDOS parallel, JiffyDOS und seriell vereint | C64, C64 II und C128 im C64-Modus |
+| **C128DolphinDos26** | C128-Kernal mit denselben Protokollen, `@`-Wedge und den Funktionstasten des C64-Kernals | C128 im C128-Modus |
 | **MS-Tools** | C64-Programme zum Prüfen und Kopieren | C64-Modus, mit der Firmware oben |
 
 ## Welche Dateien brauche ich?
@@ -221,6 +237,8 @@ Das Projekt besteht aus fünf Teilen:
 | **1541 mit Switchless Multi-Speeder V3 und SpeedDOS-Kabel** (512 KB, VIA1-Kabel) | [`C1541_DOLPHINDOS26DD2.bin`](rom/C1541_DOLPHINDOS26DD2.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Handbuch](manuals/de/DolphinDos26_Handbuch.pdf), Kapitel 8; Unterschiede in den [Firmware-Notizen](docs/de/firmware-source-notes.md#dolphindos26dd2-multi-speeder-v3-mit-speeddos-parallelkabel) |
 
 **C64 II (Kurzplatine):** BASIC und Kernal liegen in einem einzigen ROM-Baustein. Dort [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (16 KB) statt `C64DolphinDos26.bin` verwenden. Die Datei enthält das unveränderte BASIC 901226-01 bei Offset `$0000` und den Kernal bei Offset `$2000`.
+
+**C128:** Für den C128-Modus [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (16 KB) anstelle des Kernal-ROMs 318020 verwenden (Bildschirmeditor, Z80-Teil und Kernal). Für den C64-Modus hat der C128 dasselbe kombinierte BASIC-/Kernal-ROM 251913 wie der C64 II, dort passt also `C64IIDolphinDos26.bin`. Beide arbeiten mit allen Laufwerks-ROMs der Tabelle oben. Der C128DCR fasst seine ROMs anders zusammen; dafür sind diese Dateien nicht vorbereitet.
 
 > **Die Laufwerks-ROMs sind nicht austauschbar.** DolphinDos26 überträgt über den PIA des Multi-Speeders, DolphinDos26UL und DolphinDos26DD2 über den VIA1. Mit dem falschen ROM hängt die Parallelübertragung.
 
@@ -239,6 +257,15 @@ Das Projekt besteht aus fünf Teilen:
 - Zeigt beim Laden die Übertragungsart an: `LOADING DD:` für DolphinDOS parallel, `LOADING JF:` für JiffyDOS.
 - Funktionstasten für SD2IEC zum Wechseln von Verzeichnissen und Disk-Images und zum Laden direkt aus dem Directory.
 - Speichert und lädt Spielstände von Programmen mit eigenem Interrupt vollständig (z. B. Eye of the Beholder), die der Original-Kernal von DolphinDOS 2/3 abbricht.
+
+### Kernal C128DolphinDos26
+
+- Die Protokolle des C64-Kernals im C128-Modus: DolphinDOS parallel, JiffyDOS (auch blockweises Schnellladen in jede Speicherbank) und seriell. Burst-Laufwerke wie die 1571 behalten den Commodore-Schnellmodus.
+- `LOADING DD:` / `LOADING JF:` und unter der BASIC-Einschaltmeldung die DolphinDos26-Zeilen mit `PAL SYSTEM` bzw. `NTSC SYSTEM`.
+- `@`-Wedge: `@` (Status), `@befehl`, `@$` (Directory ohne Programmverlust), `@8` bis `@11` (Standardgerät, auch für `LOAD`/`SAVE` ohne Gerätenummer).
+- Funktionstasten wie beim C64-Kernal, einschließlich der SD2IEC-Tasten auf der C=-Ebene, damit man beim Wechsel des Modus nicht umlernen muss. F1 bis F8 lassen sich weiter mit `KEY` ändern.
+- Enthält die Commodore-Korrekturen von 318020-05, die dem Original-Dolphin-C128-Kernal fehlen, zum Beispiel `BOOT"datei"`, CAPS-LOCK-Q und DMA in alle Speicherbänke.
+- Technische Einzelheiten: [docs/de/c128-kernal.md](docs/de/c128-kernal.md).
 
 ### DolphinDos26UL
 
@@ -299,6 +326,8 @@ Programm mit 16 000 Bytes, nach Protokoll (ebenfalls in VICE gemessen):
 
 **C64 II:** `C64IIDolphinDos26.bin` (16 KB) brennen und anstelle des kombinierten BASIC-/Kernal-ROMs einsetzen.
 
+**C128:** `C128DolphinDos26.bin` (16 KB) brennen und anstelle des Kernal-ROMs 318020 einsetzen. Für den C64-Modus ersetzt `C64IIDolphinDos26.bin` das ROM 251913.
+
 **C64 Ultimate:** Beide Dateien auf einen USB-Stick oder eine SD-Karte kopieren. Im Menü für Laufwerk A einstellen: ein, Typ 1541, Gerät 8, 1541-ROM `C1541_DOLPHINDOS26UL.bin`, 8 KB RAM bei $6000 bis $7FFF, Parallelkabel ein. `C64DolphinDos26.bin` als Kernal wählen, speichern und kalt starten. `@` zeigt dann `73,DOLPHINDOS26 C64U,00,00`.
 
 Alle Schritte und die Fehlersuche stehen in den Handbüchern.
@@ -311,20 +340,21 @@ Alle Schritte und die Fehlersuche stehen in den Handbüchern.
 - `MS-MEMTEST512` überschreibt den RAM-Inhalt.
 - Programme mit eigenem Schnelllader oder Kopierschutz laufen mitunter nur mit Original-Kernal und Original-DOS.
 - DolphinDos26 verwendet wie DolphinDOS illegale NMOS-6502-Befehle und läuft daher nicht auf einer WDC 65C02.
+- Der C128-Kernal hat keine Kassetten- und keine Kernal-RS-232-Routinen: OPEN auf Gerät 1 oder 2 meldet ILLEGAL DEVICE. Programme mit eigenem RS-232-Treiber sind nicht betroffen. `LOAD"name"` ohne Gerätenummer lädt vom Standardgerät an den BASIC-Anfang, wie beim C128 üblich.
 
 ## Was liegt in diesem Repository?
 
 ```
-rom/             Laufwerks-ROMs und C64-Kernal
+rom/             Laufwerks-ROMs, C64- und C128-Kernal
 manuals/en, de   Handbücher als PDF
 ms-tools/        ms-tools.d64, ms-15seccopy.d64 und die einzelnen Programme
-docs/en, de      Technische Notizen (Firmware, Kernal, MS-Tools)
+docs/en, de      Technische Notizen (Firmware, Kernals, MS-Tools)
 assets/          Bilder für diese Seite
 tools/           Pflegeskript für dieses Repository
 CHECKSUMS.*      MD5 und SHA-256 aller veröffentlichten Dateien
 ```
 
-Der Quelltext ist **nicht** Teil dieses Repositorys. Handbücher und technische Notizen nennen Ordner wie `Builds`, `dd25`, `C64DD26` und `MS-Tools`; das sind die Entwicklungsordner. Siehe [docs/README.md](docs/README.md).
+Der Quelltext ist **nicht** Teil dieses Repositorys. Handbücher und technische Notizen nennen Ordner wie `Builds`, `dd25`, `C64DD26`, `C128DD26` und `MS-Tools`; das sind die Entwicklungsordner. Siehe [docs/README.md](docs/README.md).
 
 Das in den Handbüchern genannte komplette 512-KB-EPROM-Abbild ist **nicht** enthalten, weil es auch andere Firmware enthält, darunter JiffyDOS-Laufwerksfirmware. Stelle dein Abbild aus deinen eigenen Bänken zusammen.
 
@@ -332,11 +362,11 @@ Download prüfen mit `sha256sum -c CHECKSUMS.sha256` oder `md5sum -c CHECKSUMS.m
 
 ## JiffyDOS-Lizenz: bitte prüfen
 
-Der Kernal enthält JiffyDOS-Übertragungsroutinen, die befehlsgleich aus einem JiffyDOS-Kernal stammen. Die JiffyDOS-Firmware für das Laufwerk ist nicht enthalten. Jim Brain von RETRO Innovations, das die JiffyDOS-Lizenzrechte hält, hat die Veröffentlichung dieses Kernals auf GitHub erlaubt. Nach seiner Beschreibung ist für Code, der dasselbe Übertragungsverhalten umsetzt, aber keine genaue Kopie ist, keine Lizenz nötig. Ist der Übertragungscode gleich, wie hier, wäre nach seiner Einschätzung beim Endnutzer eine Lizenz erforderlich.
+Der C64- und der C128-Kernal enthalten JiffyDOS-Übertragungsroutinen, die befehlsgleich aus einem JiffyDOS-Kernal stammen (C64: JiffyDOS-sd2iec-Kernal, C128: JiffyDOS-C128-Kernal). Die JiffyDOS-Firmware für das Laufwerk ist nicht enthalten. Jim Brain von RETRO Innovations, das die JiffyDOS-Lizenzrechte hält, hat die Veröffentlichung des DolphinDos26-Kernals auf GitHub erlaubt. Nach seiner Beschreibung ist für Code, der dasselbe Übertragungsverhalten umsetzt, aber keine genaue Kopie ist, keine Lizenz nötig. Ist der Übertragungscode gleich, wie hier, wäre nach seiner Einschätzung beim Endnutzer eine Lizenz erforderlich.
 
 **Bitte prüfe selbst, ob du wegen der Nutzung eine offizielle JiffyDOS-Lizenz erwerben solltest:** <https://www.jiffydos.com>
 
-Einzelheiten: [docs/de/c64-kernal.md](docs/de/c64-kernal.md).
+Einzelheiten: [docs/de/c64-kernal.md](docs/de/c64-kernal.md), [docs/de/c128-kernal.md](docs/de/c128-kernal.md).
 
 ## Dank
 
@@ -348,7 +378,7 @@ Einzelheiten: [docs/de/c64-kernal.md](docs/de/c64-kernal.md).
 |---|---|
 | Günther Jilg, Jan Bubela (Dolphin Software) | DolphinDOS, die Grundlage dieses Projekts |
 | Mark Fellows / Creative Micro Designs | JiffyDOS |
-| Commodore | CBM-DOS 1541, C64-Kernal und BASIC |
+| Commodore | CBM-DOS 1541, C64-Kernal und BASIC, C128-Kernal und Bildschirmeditor |
 | Mike Pall | 15 Seconds Copy (1986), die Grundlage von MS-15SECCOPY |
 | Pete Rittwage, Markus Brenner | nibtools und MNIB, das Vorbild für MS-NIBCOPY512 |
 | Magnus Lind | Exomizer, der Packer der MS-Tools |
