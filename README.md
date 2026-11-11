@@ -11,7 +11,15 @@
 | Multi-Speeder V3 manual | [PDF](manuals/en/DolphinDos26_Manual.pdf) | [PDF](manuals/de/DolphinDos26_Handbuch.pdf) |
 | C64 Ultimate / DolphinDOS 2 hardware manual | [PDF](manuals/en/DolphinDos26UL_Manual.pdf) | [PDF](manuals/de/DolphinDos26UL_Handbuch.pdf) |
 | JiffyDOS manual (JiffyDOS 6.01, new edition) | [PDF](manuals/en/JiffyDOS_Manual.pdf) | [PDF](manuals/de/JiffyDOS_Handbuch.pdf) |
+| 1571 Multi-Speeder V3 manual (C128DCR: hardware, build, BOM) | [PDF](manuals/en/MultiSpeederC128DCR-1571_Manual.pdf) | [PDF](manuals/de/MultiSpeederC128DCR-1571_Handbuch.pdf) |
 | Technical notes | [docs/en](docs/en) | [docs/de](docs/de) |
+
+**Hardware projects / Hardware-Projekte:**
+
+| Project / Projekt | Repository |
+|---|---|
+| Switchless 8x Multi-Floppy-Speeder for the 1541 / für die 1541 | [github.com/FraEgg/commodore-1541-switchless-floppydrive-8x-multi-floppy-speeder](https://github.com/FraEgg/commodore-1541-switchless-floppydrive-8x-multi-floppy-speeder) |
+| Switchless 8x Multi-Floppy-Speeder V3 for the C128DCR (1571) / für den C128DCR (1571) | [github.com/FraEgg/Switchless-Multi-Speeder-Commodore-C128DCR-1571](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-C128DCR-1571) |
 
 > **Status:** The C64 kernal, also as C64 II ROM, the DolphinDos26 and DolphinDos26DD2 firmware for the 1541 Multi-Speeder and MS-FASTCOPY512 run on real hardware. Reports from real hardware are very welcome.
 
@@ -45,7 +53,7 @@ The project consists of seven parts:
 | **Commodore 64 Ultimate** (emulated drive) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL manual](manuals/en/DolphinDos26UL_Manual.pdf) |
 | **Real 1541 with DolphinDOS 2 hardware** (VIA1 cable, 8 KB RAM) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL manual](manuals/en/DolphinDos26UL_Manual.pdf) |
 | **1541 with Switchless Multi-Speeder V3 and SpeedDOS-style cable** (512 KB, VIA1 cable) | [`C1541_DOLPHINDOS26DD2.bin`](rom/C1541_DOLPHINDOS26DD2.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Manual](manuals/en/DolphinDos26_Manual.pdf), chapter 8; differences in the [firmware notes](docs/en/firmware-source-notes.md#dolphindos26dd2-multi-speeder-v3-with-speeddos-parallel-cable) |
-| **C128DCR with 1571 Multi-Speeder V3** (512 KB, 6821 PIA) | [`C1571_DOLPHINDOS26.bin`](rom/C1571_DOLPHINDOS26.bin), bank 4 | [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (C128 mode), [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (C64 mode) | [Manual](manuals/en/DolphinDos26_Manual.pdf), chapter 9; [1571 notes](docs/en/c1571-firmware.md) |
+| **C128DCR with 1571 Multi-Speeder V3** (512 KB, 6821 PIA) | [`C1571_DOLPHINDOS26.bin`](rom/C1571_DOLPHINDOS26.bin), bank 4 | [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (C128 mode), [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (C64 mode) | [Manual](manuals/en/DolphinDos26_Manual.pdf), chapter 9; [1571 manual](manuals/en/MultiSpeederC128DCR-1571_Manual.pdf); [1571 notes](docs/en/c1571-firmware.md); hardware: [repository](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-C128DCR-1571) |
 
 **C64 II (short board):** BASIC and kernal share one ROM chip. Use [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (16 KB) there instead of `C64DolphinDos26.bin`. It holds the unchanged BASIC 901226-01 at offset `$0000` and the kernal at offset `$2000`.
 
@@ -168,7 +176,7 @@ C128DCR with 1571 Multi-Speeder and C1571DolphinDos26 (also measured in VICE):
 
 ## Installation in short
 
-**Multi-Speeder V3:** Put `1541DolphinDos26.bin` (64 KB) into bank 8 of your 512 KB EPROM image (the last 64 KB, offset `$70000`), program a 27C040 or 29F040 and fit it. Switch with `@I:8@RNROM`. The drive then reports `73, DOLPHINDOS26 1541`. Fit `C64DolphinDos26.bin` as the C64 kernal.
+**Multi-Speeder V3:** Put `1541DolphinDos26.bin` (64 KB) into bank 8 of your 512 KB EPROM image (the last 64 KB, offset `$70000`), program a 29F040 (alternatively 27C040 or SST39SF040) and fit it. Switch with `@I:8@RNROM`. The drive then reports `73, DOLPHINDOS26 1541`. Fit `C64DolphinDos26.bin` as the C64 kernal.
 
 **Multi-Speeder V3 with SpeedDOS-style cable:** As above, but with `C1541_DOLPHINDOS26DD2.bin` as bank 8. The drive then reports `73, DOLPHINDOS26  DD2`. At every drive reset the PIA data port and CA2 are inputs, so its lines may run 1:1 parallel to the cable.
 
@@ -176,7 +184,7 @@ C128DCR with 1571 Multi-Speeder and C1571DolphinDos26 (also measured in VICE):
 
 **C128:** Program `C128DolphinDos26.bin` (16 KB) and fit it in place of the kernal ROM 318020. For C64 mode, `C64IIDolphinDos26.bin` replaces the ROM 251913.
 
-**C128DCR with 1571 Multi-Speeder V3:** Put `C1571_DOLPHINDOS26.bin` (64 KB) at offset `$30000` of the 512 KB image of the 1571 Multi-Speeder EPROM (bank 4), program a 27C040 or 29F040 and fit it. Switch with `@I:4@RNROM`; the drive then reports `73,DOLPHINDOS26 1571`. On the C128 use `C128DolphinDos26.bin` and, for C64 mode, `C64IIDolphinDos26.bin`.
+**C128DCR with 1571 Multi-Speeder V3:** Put `C1571_DOLPHINDOS26.bin` (64 KB) at offset `$30000` of the 512 KB image of the 1571 Multi-Speeder EPROM (bank 4), program a 29F040 (alternatively 27C040 or SST39SF040) and fit it. Switch with `@I:4@RNROM`; the drive then reports `73,DOLPHINDOS26 1571`. On the C128 use `C128DolphinDos26.bin` and, for C64 mode, `C64IIDolphinDos26.bin`.
 
 **C64 Ultimate:** Copy both files to a USB stick or SD card. In the menu set for drive A: on, type 1541, device 8, 1541 ROM `C1541_DOLPHINDOS26UL.bin`, 8 KB RAM at $6000 to $7FFF, parallel cable on. Select `C64DolphinDos26.bin` as the kernal, save and cold start. `@` then shows `73,DOLPHINDOS26 C64U,00,00`.
 
@@ -271,7 +279,7 @@ Das Projekt besteht aus sieben Teilen:
 | **Commodore 64 Ultimate** (emuliertes Laufwerk) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL-Handbuch](manuals/de/DolphinDos26UL_Handbuch.pdf) |
 | **Echte 1541 mit DolphinDOS-2-Hardware** (VIA1-Kabel, 8 KB RAM) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL-Handbuch](manuals/de/DolphinDos26UL_Handbuch.pdf) |
 | **1541 mit Switchless Multi-Speeder V3 und SpeedDOS-Kabel** (512 KB, VIA1-Kabel) | [`C1541_DOLPHINDOS26DD2.bin`](rom/C1541_DOLPHINDOS26DD2.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Handbuch](manuals/de/DolphinDos26_Handbuch.pdf), Kapitel 8; Unterschiede in den [Firmware-Notizen](docs/de/firmware-source-notes.md#dolphindos26dd2-multi-speeder-v3-mit-speeddos-parallelkabel) |
-| **C128DCR mit 1571 Multi-Speeder V3** (512 KB, 6821-PIA) | [`C1571_DOLPHINDOS26.bin`](rom/C1571_DOLPHINDOS26.bin), Bank 4 | [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (C128-Modus), [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (C64-Modus) | [Handbuch](manuals/de/DolphinDos26_Handbuch.pdf), Kapitel 9; [1571-Notizen](docs/de/c1571-firmware.md) |
+| **C128DCR mit 1571 Multi-Speeder V3** (512 KB, 6821-PIA) | [`C1571_DOLPHINDOS26.bin`](rom/C1571_DOLPHINDOS26.bin), Bank 4 | [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (C128-Modus), [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (C64-Modus) | [Handbuch](manuals/de/DolphinDos26_Handbuch.pdf), Kapitel 9; [1571-Handbuch](manuals/de/MultiSpeederC128DCR-1571_Handbuch.pdf); [1571-Notizen](docs/de/c1571-firmware.md); Hardware: [Repository](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-C128DCR-1571) |
 
 **C64 II (Kurzplatine):** BASIC und Kernal liegen in einem einzigen ROM-Baustein. Dort [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (16 KB) statt `C64DolphinDos26.bin` verwenden. Die Datei enthält das unveränderte BASIC 901226-01 bei Offset `$0000` und den Kernal bei Offset `$2000`.
 
@@ -387,7 +395,7 @@ C128DCR mit 1571 Multi-Speeder und C1571DolphinDos26 (ebenfalls in VICE gemessen
 
 ## Installation in Kürze
 
-**Multi-Speeder V3:** `1541DolphinDos26.bin` (64 KB) in Bank 8 deines 512-KB-EPROM-Abbilds legen (die letzten 64 KB, Offset `$70000`), ein 27C040 oder 29F040 brennen und einsetzen. Umschalten mit `@I:8@RNROM`. Das Laufwerk meldet dann `73, DOLPHINDOS26 1541`. `C64DolphinDos26.bin` als C64-Kernal einsetzen.
+**Multi-Speeder V3:** `1541DolphinDos26.bin` (64 KB) in Bank 8 deines 512-KB-EPROM-Abbilds legen (die letzten 64 KB, Offset `$70000`), einen 29F040 (alternativ 27C040 oder SST39SF040) brennen und einsetzen. Umschalten mit `@I:8@RNROM`. Das Laufwerk meldet dann `73, DOLPHINDOS26 1541`. `C64DolphinDos26.bin` als C64-Kernal einsetzen.
 
 **Multi-Speeder V3 mit SpeedDOS-Kabel:** Wie oben, aber mit `C1541_DOLPHINDOS26DD2.bin` als Bank 8. Das Laufwerk meldet dann `73, DOLPHINDOS26  DD2`. Bei jedem Laufwerks-Reset sind der Datenport des PIA und CA2 Eingänge, seine Leitungen dürfen also 1:1 parallel zum Kabel liegen.
 
@@ -395,7 +403,7 @@ C128DCR mit 1571 Multi-Speeder und C1571DolphinDos26 (ebenfalls in VICE gemessen
 
 **C128:** `C128DolphinDos26.bin` (16 KB) brennen und anstelle des Kernal-ROMs 318020 einsetzen. Für den C64-Modus ersetzt `C64IIDolphinDos26.bin` das ROM 251913.
 
-**C128DCR mit 1571 Multi-Speeder V3:** `C1571_DOLPHINDOS26.bin` (64 KB) an Offset `$30000` des 512-KB-Abbilds des 1571-Multi-Speeder-EPROMs legen (Bank 4), ein 27C040 oder 29F040 brennen und einsetzen. Umschalten mit `@I:4@RNROM`; das Laufwerk meldet dann `73,DOLPHINDOS26 1571`. Am C128 `C128DolphinDos26.bin` und für den C64-Modus `C64IIDolphinDos26.bin` verwenden.
+**C128DCR mit 1571 Multi-Speeder V3:** `C1571_DOLPHINDOS26.bin` (64 KB) an Offset `$30000` des 512-KB-Abbilds des 1571-Multi-Speeder-EPROMs legen (Bank 4), einen 29F040 (alternativ 27C040 oder SST39SF040) brennen und einsetzen. Umschalten mit `@I:4@RNROM`; das Laufwerk meldet dann `73,DOLPHINDOS26 1571`. Am C128 `C128DolphinDos26.bin` und für den C64-Modus `C64IIDolphinDos26.bin` verwenden.
 
 **C64 Ultimate:** Beide Dateien auf einen USB-Stick oder eine SD-Karte kopieren. Im Menü für Laufwerk A einstellen: ein, Typ 1541, Gerät 8, 1541-ROM `C1541_DOLPHINDOS26UL.bin`, 8 KB RAM bei $6000 bis $7FFF, Parallelkabel ein. `C64DolphinDos26.bin` als Kernal wählen, speichern und kalt starten. `@` zeigt dann `73,DOLPHINDOS26 C64U,00,00`.
 
