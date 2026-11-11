@@ -26,7 +26,18 @@ import sys
 import tempfile
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-ROOT = REPO.parent
+
+
+def find_root(start):
+    """Project folder: the first parent with Builds and dd25 (the repository lives in
+    Git/DolphinDOS26; this also works from a worktree below .claude/worktrees)."""
+    for d in start.parents:
+        if (d / 'Builds').is_dir() and (d / 'dd25').is_dir():
+            return d
+    return start.parent
+
+
+ROOT = find_root(REPO)
 # German development note -> name in docs/de and docs/en, with its git repository
 NOTES = {
     'firmware-source-notes.md': ('dd25', 'README.md'),
