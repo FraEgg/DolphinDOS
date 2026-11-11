@@ -8,15 +8,40 @@ an DolphinDos26, wie beim C64 (`../C64DD26`).
 ## Bauen
 
 ```
-make            # build/c128dd26.bin + byteweiser Vergleich mit ref/
+make            # build/c128dd26.bin (US) + byteweiser Vergleich mit ref/, build/c128dd26-de.bin (DE)
+make de         # nur die DE-Fassung (ca65 -D DIN), prüft den DIN-Treiber gegen 315078-03
 make B=tmp/x    # anderes Build-Verzeichnis
-make builds     # zusätzlich nach ../Builds kopieren: C128DolphinDos26-DE.BIN (mit MD5)
+make builds     # beide nach ../Builds: C128DolphinDos26-US.BIN und C128DolphinDos26-DE.BIN (mit MD5),
+                # dazu C128DCR_KERNAL_29F040-DE.BIN und -US.BIN für den Kernal-Switcher (tools/u32_image.py)
 make generiere  # src/ neu erzeugen (überschreibt src/!)
 ```
 
 Benötigt `ca65`/`ld65` (cc65). Der Tag `c128dd26-2026-11-10` ist byte-identisch zum Original
 (MD5 `854901919a2446bccf68e8392325c021`). Seit `cbm-fixes` vergleicht `make`
 mit `ref/kernal-dolphin128-05.bin` (Original + Commodore-Korrekturen).
+
+## DE- und US-Fassung
+
+Aus demselben Quelltext entstehen zwei Kernals:
+
+| Datei | Markt | Tastatur |
+|---|---|---|
+| `C128DolphinDos26-US.BIN` | international, USA | US-Editor 318020-05; CAPS LOCK wie gewohnt |
+| `C128DolphinDos26-DE.BIN` | deutschsprachiger Raum | zusätzlich der deutsche Tastaturtreiber aus 315078-03: die CAPS-LOCK-Taste ist die **ASCII/DIN-Taste** (eingerastet = DIN mit ä ö ü ß, vertauschtem Y/Z und Tottasten, oben = ASCII), beim Umschalten wird der Zeichensatz ins 80-Zeichen-RAM geladen |
+
+Der Treiber (`src/c128dd/din_treiber.s`, 524 Byte) stammt aus `EDITOR_C128_DIN/german.src`. Beim Original liegt er bei $FC80, dort stehen in DolphinDos26 die JiffyDOS-Routinen. In der DE-Fassung liegt er deshalb in der Lücke hinter dem Wedge ($E7C5–$E9D0, Tabellen auf Seite $E8). Eingehängt ist er wie beim deutschen Editor an fünf Stellen (`.ifdef DIN`): Sprungtabelle `scnkey` ($C012), CINT (`nat_init`, Tabellen-Init über `ascii_din`/`nat_scnkey`), Tastenabfrage in der Editorschleife und `keychk` in ed3 (`nat_keychk`). `tools/din_vergleich.py` assembliert den Treiber testweise bei $FC80 und vergleicht ihn byteweise mit 315078-03 (0 Abweichungen). Ohne `DIN` ist das ROM byte-gleich mit der bisherigen Fassung (MD5 `859493314e98777a595d0f2a039e6800`).
+
+Für die richtige Darstellung von ä ö ü ß braucht der deutsche C128 sein deutsches Zeichensatz-ROM (315079-01); mit dem US-Zeichensatz erscheinen an diesen Stellen die US-Zeichen. In VICE liegt die ASCII/DIN-Taste auf F12.
+
+`make builds` baut mit `tools/u32_image.py` auch die beiden 512-KB-Abbilder für den Kernal-Switcher (U32) des C128DCR, passend zu den Bänken von `C1571_C128DCR_29F040.BIN`. Je Bank wird nur die obere Hälfte genutzt ($x8000 C64-BASIC, $xA000 C64-Kernal, $xC000 C128-Kernal):
+
+| Bank | Laufwerk | `C128DCR_KERNAL_29F040-DE.BIN` | `C128DCR_KERNAL_29F040-US.BIN` |
+|---|---|---|---|
+| 1, 2, 5–8 | CBM-DOS 1571 | 901226-01, 901227-03, 315078-03 (deutsch) | 901226-01, 901227-03, 318020-05 |
+| 3 | DolphinDOS 3 | 901226-01, DolphinDOS-3.0-C64-Kernal, Dolphin-C128-Kernal | gleich |
+| 4 | DolphinDos26 | `C64IIDolphinDos26.bin`, `C128DolphinDos26-DE.BIN` | `C64IIDolphinDos26.bin`, `C128DolphinDos26-US.BIN` |
+
+Die Quell-ROMs liegen in `ref/orig` (der DolphinDOS-3.0-C64-Kernal stammt aus Bank 3 der früheren Veröffentlichung). Der originale Dolphin-C128-Kernal hat einen US-Editor; eine deutsche Fassung davon gibt es nicht.
 
 ## Wie der Quelltext entsteht
 
@@ -256,7 +281,7 @@ sind davon nicht betroffen; `OPEN …,2` über den Kernal gibt es nicht mehr.
 ## Freier Platz für DD26
 
 Rund 1170 Byte (Füllung $FF, die DD26-Lücken sind mit `frei_…` markiert):
-$E7C5–$EA1B (599, hinter dem Wedge), $EE51–$EEB6 (102), $F06B–$F0CA (96),
+$E7C5–$EA1B (599, hinter dem Wedge; in der DE-Fassung belegt der DIN-Treiber davon 524, frei bleiben $E9D1–$EA1B), $EE51–$EEB6 (102), $F06B–$F0CA (96),
 $EA4B–$EAA0 (86), $EF27–$EF5B (53), $F1A1–$F1CE (46), $CF9E–$CFBF (34, Editor),
 $EF8E–$EFAA (29), $CEEA–$CEFF (22, hinter der F-Tastentabelle),
 $EF67–$EF78 (18), $FC55–$FC66 (18) sowie kleinere Reste von 7 bis 12 Byte.

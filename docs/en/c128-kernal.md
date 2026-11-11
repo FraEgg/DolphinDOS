@@ -8,15 +8,40 @@ DolphinDos26, as with the C64 (`../C64DD26`).
 ## Building
 
 ```
-make            # build/c128dd26.bin + byte-by-byte comparison with ref/
+make            # build/c128dd26.bin (US) + byte-by-byte comparison with ref/, build/c128dd26-de.bin (DE)
+make de         # only the DE version (ca65 -D DIN), checks the DIN driver against 315078-03
 make B=tmp/x    # other build folder
-make builds     # also copy to ../Builds: C128DolphinDos26-DE.BIN (with MD5)
+make builds     # both to ../Builds: C128DolphinDos26-US.BIN and C128DolphinDos26-DE.BIN (with MD5),
+                # plus C128DCR_KERNAL_29F040-DE.BIN and -US.BIN for the kernal switcher (tools/u32_image.py)
 make generiere  # regenerate src/ (overwrites src/!)
 ```
 
 Needs `ca65`/`ld65` (cc65). The tag `c128dd26-2026-11-10` is byte-identical to
 the original (MD5 `854901919a2446bccf68e8392325c021`). Since `cbm-fixes`, `make`
 compares with `ref/kernal-dolphin128-05.bin` (original + Commodore fixes).
+
+## DE and US version
+
+Two kernals are built from the same source code:
+
+| File | Market | Keyboard |
+|---|---|---|
+| `C128DolphinDos26-US.BIN` | international, USA | US editor 318020-05; CAPS LOCK as usual |
+| `C128DolphinDos26-DE.BIN` | German-speaking countries | additionally the German keyboard driver from 315078-03: the CAPS LOCK key is the **ASCII/DIN key** (locked down = DIN with the German umlauts and the sharp s, swapped Y/Z and dead keys, up = ASCII); when switching, the character set is loaded into the 80-column RAM |
+
+The driver (`src/c128dd/din_treiber.s`, 524 bytes) comes from `EDITOR_C128_DIN/german.src`. In the original it sits at $FC80; in DolphinDos26 that area holds the JiffyDOS routines. In the DE version it therefore sits in the gap after the wedge ($E7C5–$E9D0, tables on page $E8). As in the German editor it is hooked in at five places (`.ifdef DIN`): jump table `scnkey` ($C012), CINT (`nat_init`, table init via `ascii_din`/`nat_scnkey`), the key scan in the editor loop and `keychk` in ed3 (`nat_keychk`). `tools/din_vergleich.py` assembles the driver at $FC80 as a test and compares it byte by byte with 315078-03 (0 differences). Without `DIN` the ROM is byte-identical to the previous version (MD5 `859493314e98777a595d0f2a039e6800`).
+
+To show the umlauts correctly, the German C128 needs its German character ROM (315079-01); with the US character set the US characters appear in their place. In VICE the ASCII/DIN key is on F12.
+
+`make builds` uses `tools/u32_image.py` to build the two 512 KB images for the kernal switcher (U32) of the C128DCR as well, matching the banks of `C1571_C128DCR_29F040.BIN`. Only the upper half of each bank is used ($x8000 C64 BASIC, $xA000 C64 kernal, $xC000 C128 kernal):
+
+| Bank | Drive | `C128DCR_KERNAL_29F040-DE.BIN` | `C128DCR_KERNAL_29F040-US.BIN` |
+|---|---|---|---|
+| 1, 2, 5–8 | CBM DOS 1571 | 901226-01, 901227-03, 315078-03 (German) | 901226-01, 901227-03, 318020-05 |
+| 3 | DolphinDOS 3 | 901226-01, DolphinDOS 3.0 C64 kernal, Dolphin C128 kernal | same |
+| 4 | DolphinDos26 | `C64IIDolphinDos26.bin`, `C128DolphinDos26-DE.BIN` | `C64IIDolphinDos26.bin`, `C128DolphinDos26-US.BIN` |
+
+The source ROMs are in `ref/orig` (the DolphinDOS 3.0 C64 kernal comes from bank 3 of the earlier release). The original Dolphin C128 kernal has a US editor; there is no German version of it.
 
 ## How the source code is made
 
@@ -257,7 +282,7 @@ longer exists.
 ## Free space for DD26
 
 About 1170 bytes (filled with $FF, the DD26 gaps are marked `frei_…`):
-$E7C5–$EA1B (599, after the wedge), $EE51–$EEB6 (102), $F06B–$F0CA (96),
+$E7C5–$EA1B (599, after the wedge; in the DE version the DIN driver uses 524 of them, $E9D1–$EA1B stays free), $EE51–$EEB6 (102), $F06B–$F0CA (96),
 $EA4B–$EAA0 (86), $EF27–$EF5B (53), $F1A1–$F1CE (46), $CF9E–$CFBF (34, editor),
 $EF8E–$EFAA (29), $CEEA–$CEFF (22, after the function key table),
 $EF67–$EF78 (18), $FC55–$FC66 (18) and smaller remainders of 7 to 12 bytes.
