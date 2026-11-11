@@ -115,7 +115,11 @@ Deutungen sind mit „(vermutlich)“ markiert.
 - RAM-Bänke: Die Banknummer wird bei CRB-Bit 2 = 0 in DDRB (`$5002`)
   geschrieben. Wegen der Pull-ups an PB0–5 gilt: logische Bank n = physische
   Bank 63−n. Logische Bank 0 ist das Arbeits-RAM von DolphinDOS.
-- Es gibt keine ROM-Prüfsummen mehr: DD25 wertet sie beim Reset nicht aus.
+- ROM-Prüfsumme wie im Original (DD26, wieder eingeschaltet): Der Reset summiert
+  `$E000-$FFFF` (Soll `$E0`) und `$C000-$DFFF` (Soll `$C0`); stimmt eine nicht,
+  blinkt das Laufwerk den Fehler. Die Abgleichbytes `$FEE6` (echksm) und `$C000`
+  (cchksm) setzt `tools/pruefsumme.py` nach dem Linken (`make`, `make ul`,
+  `make dd2`); `tools/pruefsumme.py <rom> --pruefen` rechnet nur nach.
 
 ## MS-Addon-API (für C64-Programme)
 

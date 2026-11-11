@@ -115,7 +115,11 @@ interpretations are marked with "(vermutlich)" ("presumably").
 - RAM banks: the bank number is written to DDRB (`$5002`) when CRB bit 2 = 0.
   Because of the pull-ups on PB0–5: logical bank n = physical
   bank 63−n. Logical bank 0 is the working RAM of DolphinDOS.
-- There are no longer any ROM checksums: DD25 does not evaluate them on reset.
+- ROM checksum as in the original (DD26, enabled again): on reset the drive sums
+  `$E000-$FFFF` (target `$E0`) and `$C000-$DFFF` (target `$C0`); if one is wrong,
+  the drive blinks the error. The adjust bytes `$FEE6` (echksm) and `$C000`
+  (cchksm) are set by `tools/pruefsumme.py` after linking (`make`, `make ul`,
+  `make dd2`); `tools/pruefsumme.py <rom> --pruefen` only verifies.
 
 ## MS-Addon API (for C64 programs)
 
