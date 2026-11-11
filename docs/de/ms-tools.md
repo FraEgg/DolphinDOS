@@ -223,7 +223,7 @@ Mindestanforderungen:
 | C64 | C64 oder C128 im C64-Modus, auch C64U |
 | REU (zwingend) | mindestens 256 KB für 35 Spuren, 512 KB für 40 Spuren |
 | Parallelkabel (zwingend) | am VIA1 der 1541 (SpeedDOS-Kabel) oder am PIA (DolphinDOS 3, Multi-Speeder); liegt bei `$5000` kein PIA (z. B. unter DolphinDOS 2.0 auf dem Multi-Speeder), ist `PIA` gesperrt (`NO PIA AT $5000 IN THIS DRIVE ROM`); ob ein Kabel steckt, prüft das Programm nicht |
-| Laufwerk | 1541 als Gerät 8; das Original-ROM genügt, DolphinDos26, Multi-Speeder und RAM-Erweiterung sind nicht nötig |
+| Laufwerk | 1541 oder 1571 als Gerät 8; das Original-ROM genügt, DolphinDos26, Multi-Speeder und RAM-Erweiterung sind nicht nötig; eine 1571 mit DolphinDOS stellt das Programm für `BACKUP` und `VERIFY` mit `X-` auf 1 MHz und danach mit `X+` wieder auf 2 MHz |
 | C64-Kernal | der Original-Kernal genügt |
 
 Auf echter Hardware (C64U, 1541, REU) liefen `BACKUP` und `VERIFY` über alle 683 Blöcke ohne Fehler,
