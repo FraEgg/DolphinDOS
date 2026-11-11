@@ -10,7 +10,7 @@ an DolphinDos26, wie beim C64 (`../C64DD26`).
 ```
 make            # build/c128dd26.bin + byteweiser Vergleich mit ref/
 make B=tmp/x    # anderes Build-Verzeichnis
-make builds     # zusätzlich nach ../Builds kopieren: C128DolphinDos26.bin (mit MD5)
+make builds     # zusätzlich nach ../Builds kopieren: C128DolphinDos26-DE.BIN (mit MD5)
 make generiere  # src/ neu erzeugen (überschreibt src/!)
 ```
 
