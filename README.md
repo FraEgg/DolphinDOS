@@ -57,7 +57,7 @@ The project consists of seven parts:
 
 **C64 II (short board):** BASIC and kernal share one ROM chip. Use [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (16 KB) there instead of `C64DolphinDos26.bin`. It holds the unchanged BASIC 901226-01 at offset `$0000` and the kernal at offset `$2000`.
 
-**C128:** For C128 mode use [`C128DolphinDos26-DE.BIN`](rom/C128DolphinDos26-DE.BIN) (16 KB) in place of the kernal ROM 318020 (screen editor, Z80 part and kernal). For C64 mode the C128 has the same combined BASIC/kernal ROM 251913 as the C64 II, so `C64IIDolphinDos26.bin` fits there. Both work with all drive ROMs in the table above. In the 8-bank EPROM of the C128DCR, each 64 KB bank holds the C128 BASIC at `$0000`–`$7FFF`, the C64 mode at `$8000`–`$BFFF` (`C64IIDolphinDos26.bin`) and the C128 kernal at `$C000`–`$FFFF` (`C128DolphinDos26-DE.BIN`).
+**C128:** For C128 mode use [`C128DolphinDos26-DE.BIN`](rom/C128DolphinDos26-DE.BIN) (16 KB) in place of the kernal ROM 318020 (screen editor, Z80 part and kernal). For C64 mode the C128 has the same combined BASIC/kernal ROM 251913 as the C64 II, so `C64IIDolphinDos26.bin` fits there. Both work with all drive ROMs in the table above. In the 8-bank EPROM of the C128DCR kernal switcher (U32), only the upper half of each 64 KB bank is used: the C64 mode at `$8000`–`$BFFF` (`C64IIDolphinDos26.bin`) and the C128 kernal at `$C000`–`$FFFF` (`C128DolphinDos26-DE.BIN`); `$0000`–`$7FFF` stays free. The C128 BASIC is not in U32.
 
 > **The drive ROMs are not interchangeable.** DolphinDos26 transfers over the PIA of the Multi-Speeder, DolphinDos26UL and DolphinDos26DD2 over VIA1. With the wrong ROM the parallel transfer hangs.
 
@@ -283,7 +283,7 @@ Das Projekt besteht aus sieben Teilen:
 
 **C64 II (Kurzplatine):** BASIC und Kernal liegen in einem einzigen ROM-Baustein. Dort [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (16 KB) statt `C64DolphinDos26.bin` verwenden. Die Datei enthält das unveränderte BASIC 901226-01 bei Offset `$0000` und den Kernal bei Offset `$2000`.
 
-**C128:** Für den C128-Modus [`C128DolphinDos26-DE.BIN`](rom/C128DolphinDos26-DE.BIN) (16 KB) anstelle des Kernal-ROMs 318020 verwenden (Bildschirmeditor, Z80-Teil und Kernal). Für den C64-Modus hat der C128 dasselbe kombinierte BASIC-/Kernal-ROM 251913 wie der C64 II, dort passt also `C64IIDolphinDos26.bin`. Beide arbeiten mit allen Laufwerks-ROMs der Tabelle oben. Im 8-Bank-EPROM des C128DCR liegt je 64-KB-Bank das C128-BASIC bei `$0000`–`$7FFF`, der C64-Modus bei `$8000`–`$BFFF` (`C64IIDolphinDos26.bin`) und der C128-Kernal bei `$C000`–`$FFFF` (`C128DolphinDos26-DE.BIN`).
+**C128:** Für den C128-Modus [`C128DolphinDos26-DE.BIN`](rom/C128DolphinDos26-DE.BIN) (16 KB) anstelle des Kernal-ROMs 318020 verwenden (Bildschirmeditor, Z80-Teil und Kernal). Für den C64-Modus hat der C128 dasselbe kombinierte BASIC-/Kernal-ROM 251913 wie der C64 II, dort passt also `C64IIDolphinDos26.bin`. Beide arbeiten mit allen Laufwerks-ROMs der Tabelle oben. Im 8-Bank-EPROM des Kernal-Switchers (U32) im C128DCR wird je 64-KB-Bank nur die obere Hälfte genutzt: der C64-Modus bei `$8000`–`$BFFF` (`C64IIDolphinDos26.bin`) und der C128-Kernal bei `$C000`–`$FFFF` (`C128DolphinDos26-DE.BIN`); `$0000`–`$7FFF` bleibt frei. Das C128-BASIC liegt nicht in U32.
 
 > **Die Laufwerks-ROMs sind nicht austauschbar.** DolphinDos26 überträgt über den PIA des Multi-Speeders, DolphinDos26UL und DolphinDos26DD2 über den VIA1. Mit dem falschen ROM hängt die Parallelübertragung.
 
