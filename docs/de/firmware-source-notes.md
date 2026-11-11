@@ -47,7 +47,7 @@ ersetzt `1541DolphinDos26.bin` als Bank 8 des Multi-Speeder-EPROMs (`$70000`).
 - Einschaltmeldung `73, DOLPHINDOS26  DD2` (gleiche Länge wie `1541`).
 - Kaltstart wie bei UL, Kennung `$A5 $5A` aber in `$60ED` (`$60F0` ist hier
   `ms_trks`). `UJ` behält Einstellungen und RAM-Disk.
-- MS-NIBCOPY512 braucht mindestens Build 48. Ältere Builds finden den PIA und
+- MS-NIBCOPY braucht mindestens Build 48. Ältere Builds finden den PIA und
   senden dort; sie melden am DD2-ROM `NO ANSWER FROM DRIVE CODE`.
 
 Test: `tests/test_dd2.py`.
@@ -140,4 +140,4 @@ Fassung (z. B. für die 1571) stellt dieselbe Tabelle bereit.
 Aufruf: `"M-E" <lo> <hi> <p1> <p2> <p3>` an Kanal 15, die Parameter stehen
 ab `cmdbuf+5`. Das Ergebnis steht wie bei jedem Befehl im Fehlerkanal
 (`00, OK,00,00` oder z. B. `23,READ ERROR,17,05`). Programme prüfen vorher
-Kennung und Version per `M-R` ab `$3FFC`. Beispiel: MS-FASTCOPY512.
+Kennung und Version per `M-R` ab `$3FFC`. Beispiel: MS-FASTCOPY.
