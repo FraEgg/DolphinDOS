@@ -38,13 +38,14 @@ EPROM offset = CPU address):
 ## Installation
 
 1. Put `C1571_DOLPHINDOS26.bin` at offset `$30000` of the 512 KB image of the
-   1571 Multi-Speeder EPROM (replaces bank 4), program a 27C040 or 29F040 and
-   fit it.
+   1571 Multi-Speeder EPROM (replaces bank 4), program a 29F040 (alternatively
+   27C040 or SST39SF040) and fit it.
 2. On the C128, fit the kernal **C128DolphinDos26** (C128 mode) and
-   **C64IIDolphinDos26** for C64 mode. In the 8-bank EPROM of the C128, each
-   64 KB bank holds the C128 BASIC at `$0000`–`$7FFF`, the C64 mode (BASIC +
+   **C64IIDolphinDos26** for C64 mode. In the 8-bank EPROM of the kernal switcher
+   (U32), only the upper half of each 64 KB bank is used: the C64 mode (BASIC +
    kernal, 16 KB like `C64IIDolphinDos26.bin`) at `$8000`–`$BFFF` and the C128
-   kernal (16 KB, `C128DolphinDos26-DE.BIN`) at `$C000`–`$FFFF`.
+   kernal (16 KB, `C128DolphinDos26-DE.BIN`) at `$C000`–`$FFFF`; `$0000`–`$7FFF`
+   stays free. The C128 BASIC is not in U32.
 3. Switch with `4@RNROM`. The drive reports `73,DOLPHINDOS26 1571`.
 
 ## Functions
