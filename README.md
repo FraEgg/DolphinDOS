@@ -2,7 +2,7 @@
 
 # DolphinDos26
 
-**Drive firmware, C64 and C128 kernal and tools for the Commodore 1541, the 1541 Switchless 8x Multi-Floppy-Speeder V3 and the Commodore 64 Ultimate.**
+**Drive firmware, C64 and C128 kernal and tools for the Commodore 1541, the 1541 Switchless 8x Multi-Floppy-Speeder V3, the 1571 of the C128DCR with the 1571 Multi-Speeder V3 and the Commodore 64 Ultimate.**
 
 **Language:** [English](#english) · [Deutsch](#deutsch)
 
@@ -23,7 +23,7 @@
 
 DolphinDos26 (DD26) is a further development of **DolphinDOS 3.0** by Günther Jilg and Jan Bubela. The number stands for the year 2026. It stays compatible in daily use with DolphinDOS 3.0: parallel transfer, track cache, the `@` and `X` commands, the 40-track format and the function keys work as before.
 
-The project consists of six parts:
+The project consists of seven parts:
 
 | Part | What it does | Runs on |
 |---|---|---|
@@ -32,6 +32,7 @@ The project consists of six parts:
 | **DolphinDos26DD2** | All functions of DolphinDos26, but with the parallel cable on VIA1 like DolphinDos26UL | 1541 with Switchless Multi-Speeder V3 |
 | **C64DolphinDos26** | C64 kernal that combines DolphinDOS parallel, JiffyDOS and standard serial | C64, C64 II, and C128 in C64 mode |
 | **C128DolphinDos26** | C128 kernal with the same protocols, an `@` wedge and the function keys of the C64 kernal | C128 in C128 mode |
+| **C1571DolphinDos26** | Drive firmware for the 1571 with all DolphinDos26 functions and double-sided disks | 1571 of the C128DCR with 1571 Multi-Speeder V3 |
 | **MS-Tools** | C64 programs for testing and copying | C64 mode, with the firmware above |
 
 <p align="center"><img src="assets/01_startbild.png" alt="Boot screen of the DolphinDos26 kernal" width="480"></p>
@@ -44,10 +45,11 @@ The project consists of six parts:
 | **Commodore 64 Ultimate** (emulated drive) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL manual](manuals/en/DolphinDos26UL_Manual.pdf) |
 | **Real 1541 with DolphinDOS 2 hardware** (VIA1 cable, 8 KB RAM) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL manual](manuals/en/DolphinDos26UL_Manual.pdf) |
 | **1541 with Switchless Multi-Speeder V3 and SpeedDOS-style cable** (512 KB, VIA1 cable) | [`C1541_DOLPHINDOS26DD2.bin`](rom/C1541_DOLPHINDOS26DD2.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Manual](manuals/en/DolphinDos26_Manual.pdf), chapter 8; differences in the [firmware notes](docs/en/firmware-source-notes.md#dolphindos26dd2-multi-speeder-v3-with-speeddos-parallel-cable) |
+| **C128DCR with 1571 Multi-Speeder V3** (512 KB, 6821 PIA) | [`C1571_DOLPHINDOS26.bin`](rom/C1571_DOLPHINDOS26.bin), bank 4 | [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (C128 mode), [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (C64 mode) | [Manual](manuals/en/DolphinDos26_Manual.pdf), chapter 9; [1571 notes](docs/en/c1571-firmware.md) |
 
 **C64 II (short board):** BASIC and kernal share one ROM chip. Use [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (16 KB) there instead of `C64DolphinDos26.bin`. It holds the unchanged BASIC 901226-01 at offset `$0000` and the kernal at offset `$2000`.
 
-**C128:** For C128 mode use [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (16 KB) in place of the kernal ROM 318020 (screen editor, Z80 part and kernal). For C64 mode the C128 has the same combined BASIC/kernal ROM 251913 as the C64 II, so `C64IIDolphinDos26.bin` fits there. Both work with all drive ROMs in the table above. The C128DCR combines its ROMs differently; these files are not prepared for it.
+**C128:** For C128 mode use [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (16 KB) in place of the kernal ROM 318020 (screen editor, Z80 part and kernal). For C64 mode the C128 has the same combined BASIC/kernal ROM 251913 as the C64 II, so `C64IIDolphinDos26.bin` fits there. Both work with all drive ROMs in the table above. In the 8-bank EPROM of the C128DCR, each 64 KB bank holds the C128 BASIC at `$0000`–`$7FFF`, the C64 mode at `$8000`–`$BFFF` (`C64IIDolphinDos26.bin`) and the C128 kernal at `$C000`–`$FFFF` (`C128DolphinDos26.bin`).
 
 > **The drive ROMs are not interchangeable.** DolphinDos26 transfers over the PIA of the Multi-Speeder, DolphinDos26UL and DolphinDos26DD2 over VIA1. With the wrong ROM the parallel transfer hangs.
 
@@ -75,6 +77,26 @@ The project consists of six parts:
 - Function keys as with the C64 kernal, including the SD2IEC keys on the C= level, so nothing has to be relearned when switching modes. F1 to F8 can still be changed with `KEY`.
 - Contains the Commodore fixes of 318020-05 that the original Dolphin C128 kernal lacks, for example `BOOT"file"`, CAPS LOCK Q and DMA into all memory banks.
 - Technical details: [docs/en/c128-kernal.md](docs/en/c128-kernal.md).
+
+### C1571DolphinDos26 (1571 Multi-Speeder V3, C128DCR)
+
+- DolphinDos26 for the internal 1571 of the C128DCR: parallel transfer, track cache, `CDR`/`CDW`, the RAM disk `CDM` and the MS-Addon-API as on the 1541, in C128 and in C64 mode.
+- **Double-sided disks:** `CDRD` reads both sides into the two RAM sides, `CDWD` writes them back, `CDMD` turns both RAM sides into one double-sided RAM disk (tracks 1 to 70).
+- The MS-Addon-API accepts side 3 for a double-sided disk; table and version are unchanged, so the MS-Tools keep working (C128 in C64 mode).
+- Replaces bank 4 of the 1571 Multi-Speeder EPROM, switched with `4@RNROM`; banks 1 to 3 hold the Commodore ROMs and the original DolphinDOS 3, banks 5 to 8 JiffyDOS.
+- Technical details: [docs/en/c1571-firmware.md](docs/en/c1571-firmware.md).
+
+#### Clock of the 1571, fast loaders and 1541 floppy code
+
+The 1571 can run at 1 MHz like a 1541 or at 2 MHz. Like the original DolphinDOS 3, **C1571DolphinDos26 always runs at 2 MHz**, also when the C128 is in C64 mode (the Commodore ROM uses 1 MHz there). DolphinDOS needs it for its track cache; the parallel transfer uses a handshake and does not depend on the clock.
+
+Fast loaders, copy programs and other 1541 floppy code that load their own code into the drive (`M-E`, `B-E`, `U3`–`U8`, `&`) and rely on exact timing run twice as fast at 2 MHz and may fail. For them:
+
+| Command | Clock | Effect |
+|---|---|---|
+| `@X-` | 1 MHz | DolphinDOS off (no track cache, no parallel transfer); the drive behaves like a 1571 with Commodore ROM in 1541 mode. Survives a drive reset. |
+| `@X+` | 2 MHz | DolphinDOS on again with all functions |
+| `@I:1@RNROM` | 1 MHz | Commodore ROM 1571CR for programs that expect an unmodified drive; back with `@I:4@RNROM` |
 
 ### DolphinDos26UL
 
@@ -134,6 +156,16 @@ Program with 16,000 bytes, by protocol (also measured in VICE):
 | LOAD | 2.1 s | 6.7 s | 41.2 s |
 | SAVE | 4.6 s | 19.1 s | 48.4 s |
 
+C128DCR with 1571 Multi-Speeder and C1571DolphinDos26 (also measured in VICE):
+
+| Operation | Time |
+|---|---|
+| Load 30 KB program, parallel, C128 mode / C64 mode | 6.3 s / 5.3 s |
+| Load 30 KB program from the RAM disk | 3.8 s |
+| Read disk (35 tracks) into RAM, `CDR1` | 16.0 s |
+| Write RAM to disk, `CDW1` | 23.3 s |
+| Read / write double-sided disk, `CDRD` / `CDWD` | 40 s / 59 s |
+
 ## Installation in short
 
 **Multi-Speeder V3:** Put `1541DolphinDos26.bin` (64 KB) into bank 8 of your 512 KB EPROM image (the last 64 KB, offset `$70000`), program a 27C040 or 29F040 and fit it. Switch with `@I:8@RNROM`. The drive then reports `73, DOLPHINDOS26 1541`. Fit `C64DolphinDos26.bin` as the C64 kernal.
@@ -143,6 +175,8 @@ Program with 16,000 bytes, by protocol (also measured in VICE):
 **C64 II:** Program `C64IIDolphinDos26.bin` (16 KB) and fit it in place of the combined BASIC/kernal ROM.
 
 **C128:** Program `C128DolphinDos26.bin` (16 KB) and fit it in place of the kernal ROM 318020. For C64 mode, `C64IIDolphinDos26.bin` replaces the ROM 251913.
+
+**C128DCR with 1571 Multi-Speeder V3:** Put `C1571_DOLPHINDOS26.bin` (64 KB) at offset `$30000` of the 512 KB image of the 1571 Multi-Speeder EPROM (bank 4), program a 27C040 or 29F040 and fit it. Switch with `@I:4@RNROM`; the drive then reports `73,DOLPHINDOS26 1571`. On the C128 use `C128DolphinDos26.bin` and, for C64 mode, `C64IIDolphinDos26.bin`.
 
 **C64 Ultimate:** Copy both files to a USB stick or SD card. In the menu set for drive A: on, type 1541, device 8, 1541 ROM `C1541_DOLPHINDOS26UL.bin`, 8 KB RAM at $6000 to $7FFF, parallel cable on. Select `C64DolphinDos26.bin` as the kernal, save and cold start. `@` then shows `73,DOLPHINDOS26 C64U,00,00`.
 
@@ -156,6 +190,7 @@ Full steps and troubleshooting are in the manuals.
 - `MS-MEMTEST512` overwrites the RAM content.
 - Programs with their own fast loader or copy protection sometimes only run with the original kernal and original DOS.
 - DolphinDos26 uses illegal NMOS 6502 instructions like DolphinDOS, so it does not run on a WDC 65C02.
+- C1571DolphinDos26 always runs at 2 MHz like the original DolphinDOS 3. Enter `@X-` before loading programs with their own fast loader, or switch to the Commodore ROM with `@I:1@RNROM`. MS-NIBCOPY512 and MS-15SECCOPY are written for the 1541, not for the 1571.
 - The C128 kernal has no tape and no kernal RS-232 routines: OPEN to device 1 or 2 reports ILLEGAL DEVICE. Programs with their own RS-232 driver are not affected. `LOAD"name"` without a device number loads from the default device to the start of BASIC, as usual on the C128.
 
 ## What is in this repository?
@@ -170,7 +205,7 @@ tools/           Maintenance script for this repository
 CHECKSUMS.*      MD5 and SHA-256 of all published files
 ```
 
-The source code is **not** part of this repository. The manuals and technical notes mention folders such as `Builds`, `dd25`, `C64DD26`, `C128DD26` and `MS-Tools`; these are the development folders. See [docs/README.md](docs/README.md).
+The source code is **not** part of this repository. The manuals and technical notes mention folders such as `Builds`, `dd25`, `C64DD26`, `C128DD26`, `C1571DD26` and `MS-Tools`; these are the development folders. See [docs/README.md](docs/README.md).
 
 The complete 512 KB EPROM image named in the manuals is **not** included, because it also holds other firmware, including JiffyDOS drive firmware. Build your own image from your own banks.
 
@@ -194,7 +229,7 @@ Details: [docs/en/c64-kernal.md](docs/en/c64-kernal.md), [docs/en/c128-kernal.md
 |---|---|
 | Günther Jilg, Jan Bubela (Dolphin Software) | DolphinDOS, the base of this project |
 | Mark Fellows / Creative Micro Designs | JiffyDOS |
-| Commodore | CBM DOS 1541, C64 kernal and BASIC, C128 kernal and screen editor |
+| Commodore | CBM DOS 1541 and 1571, C64 kernal and BASIC, C128 kernal and screen editor |
 | Mike Pall | 15 Seconds Copy (1986), the basis of MS-15SECCOPY |
 | Pete Rittwage, Markus Brenner | nibtools and MNIB, the model for MS-NIBCOPY512 |
 | Magnus Lind | Exomizer, the packer of the MS-Tools |
@@ -216,7 +251,7 @@ Terms of use: [LICENSE.md](LICENSE.md). JiffyDOS is licensed today via Jim Brain
 
 DolphinDos26 (DD26) ist eine Weiterentwicklung von **DolphinDOS 3.0** von Günther Jilg und Jan Bubela. Die Zahl steht für das Jahr 2026. In der Bedienung bleibt es kompatibel zu DolphinDOS 3.0: Parallelübertragung, Track-Cache, die `@`- und `X`-Befehle, das 40-Spur-Format und die Funktionstasten funktionieren wie gewohnt.
 
-Das Projekt besteht aus sechs Teilen:
+Das Projekt besteht aus sieben Teilen:
 
 | Teil | Aufgabe | Läuft auf |
 |---|---|---|
@@ -225,6 +260,7 @@ Das Projekt besteht aus sechs Teilen:
 | **DolphinDos26DD2** | Alle Funktionen von DolphinDos26, aber mit dem Parallelkabel am VIA1 wie DolphinDos26UL | 1541 mit Switchless Multi-Speeder V3 |
 | **C64DolphinDos26** | C64-Kernal, der DolphinDOS parallel, JiffyDOS und seriell vereint | C64, C64 II und C128 im C64-Modus |
 | **C128DolphinDos26** | C128-Kernal mit denselben Protokollen, `@`-Wedge und den Funktionstasten des C64-Kernals | C128 im C128-Modus |
+| **C1571DolphinDos26** | Laufwerks-Firmware für die 1571 mit allen Funktionen von DolphinDos26 und doppelseitigen Disketten | 1571 des C128DCR mit 1571 Multi-Speeder V3 |
 | **MS-Tools** | C64-Programme zum Prüfen und Kopieren | C64-Modus, mit der Firmware oben |
 
 ## Welche Dateien brauche ich?
@@ -235,10 +271,11 @@ Das Projekt besteht aus sechs Teilen:
 | **Commodore 64 Ultimate** (emuliertes Laufwerk) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL-Handbuch](manuals/de/DolphinDos26UL_Handbuch.pdf) |
 | **Echte 1541 mit DolphinDOS-2-Hardware** (VIA1-Kabel, 8 KB RAM) | [`C1541_DOLPHINDOS26UL.bin`](rom/C1541_DOLPHINDOS26UL.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [UL-Handbuch](manuals/de/DolphinDos26UL_Handbuch.pdf) |
 | **1541 mit Switchless Multi-Speeder V3 und SpeedDOS-Kabel** (512 KB, VIA1-Kabel) | [`C1541_DOLPHINDOS26DD2.bin`](rom/C1541_DOLPHINDOS26DD2.bin) | [`C64DolphinDos26.bin`](rom/C64DolphinDos26.bin) | [Handbuch](manuals/de/DolphinDos26_Handbuch.pdf), Kapitel 8; Unterschiede in den [Firmware-Notizen](docs/de/firmware-source-notes.md#dolphindos26dd2-multi-speeder-v3-mit-speeddos-parallelkabel) |
+| **C128DCR mit 1571 Multi-Speeder V3** (512 KB, 6821-PIA) | [`C1571_DOLPHINDOS26.bin`](rom/C1571_DOLPHINDOS26.bin), Bank 4 | [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (C128-Modus), [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (C64-Modus) | [Handbuch](manuals/de/DolphinDos26_Handbuch.pdf), Kapitel 9; [1571-Notizen](docs/de/c1571-firmware.md) |
 
 **C64 II (Kurzplatine):** BASIC und Kernal liegen in einem einzigen ROM-Baustein. Dort [`C64IIDolphinDos26.bin`](rom/C64IIDolphinDos26.bin) (16 KB) statt `C64DolphinDos26.bin` verwenden. Die Datei enthält das unveränderte BASIC 901226-01 bei Offset `$0000` und den Kernal bei Offset `$2000`.
 
-**C128:** Für den C128-Modus [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (16 KB) anstelle des Kernal-ROMs 318020 verwenden (Bildschirmeditor, Z80-Teil und Kernal). Für den C64-Modus hat der C128 dasselbe kombinierte BASIC-/Kernal-ROM 251913 wie der C64 II, dort passt also `C64IIDolphinDos26.bin`. Beide arbeiten mit allen Laufwerks-ROMs der Tabelle oben. Der C128DCR fasst seine ROMs anders zusammen; dafür sind diese Dateien nicht vorbereitet.
+**C128:** Für den C128-Modus [`C128DolphinDos26.bin`](rom/C128DolphinDos26.bin) (16 KB) anstelle des Kernal-ROMs 318020 verwenden (Bildschirmeditor, Z80-Teil und Kernal). Für den C64-Modus hat der C128 dasselbe kombinierte BASIC-/Kernal-ROM 251913 wie der C64 II, dort passt also `C64IIDolphinDos26.bin`. Beide arbeiten mit allen Laufwerks-ROMs der Tabelle oben. Im 8-Bank-EPROM des C128DCR liegt je 64-KB-Bank das C128-BASIC bei `$0000`–`$7FFF`, der C64-Modus bei `$8000`–`$BFFF` (`C64IIDolphinDos26.bin`) und der C128-Kernal bei `$C000`–`$FFFF` (`C128DolphinDos26.bin`).
 
 > **Die Laufwerks-ROMs sind nicht austauschbar.** DolphinDos26 überträgt über den PIA des Multi-Speeders, DolphinDos26UL und DolphinDos26DD2 über den VIA1. Mit dem falschen ROM hängt die Parallelübertragung.
 
@@ -266,6 +303,26 @@ Das Projekt besteht aus sechs Teilen:
 - Funktionstasten wie beim C64-Kernal, einschließlich der SD2IEC-Tasten auf der C=-Ebene, damit man beim Wechsel des Modus nicht umlernen muss. F1 bis F8 lassen sich weiter mit `KEY` ändern.
 - Enthält die Commodore-Korrekturen von 318020-05, die dem Original-Dolphin-C128-Kernal fehlen, zum Beispiel `BOOT"datei"`, CAPS-LOCK-Q und DMA in alle Speicherbänke.
 - Technische Einzelheiten: [docs/de/c128-kernal.md](docs/de/c128-kernal.md).
+
+### C1571DolphinDos26 (1571 Multi-Speeder V3, C128DCR)
+
+- DolphinDos26 für die interne 1571 des C128DCR: Parallelübertragung, Track-Cache, `CDR`/`CDW`, die RAM-Disk `CDM` und die MS-Addon-API wie bei der 1541, im C128- und im C64-Modus.
+- **Doppelseitige Disketten:** `CDRD` liest beide Seiten in die beiden RAM-Seiten, `CDWD` schreibt sie zurück, `CDMD` macht aus beiden RAM-Seiten eine doppelseitige RAM-Disk (Spur 1 bis 70).
+- Die MS-Addon-API nimmt Seite 3 für eine doppelseitige Diskette; Tabelle und Version sind unverändert, die MS-Tools laufen weiter (C128 im C64-Modus).
+- Ersetzt Bank 4 des 1571-Multi-Speeder-EPROMs, Umschalten mit `4@RNROM`; die Bänke 1 bis 3 enthalten die Commodore-ROMs und das originale DolphinDOS 3, die Bänke 5 bis 8 JiffyDOS.
+- Technische Einzelheiten: [docs/de/c1571-firmware.md](docs/de/c1571-firmware.md).
+
+#### Takt der 1571, Schnelllader und 1541-Floppycode
+
+Die 1571 kann mit 1 MHz wie eine 1541 oder mit 2 MHz laufen. Wie das originale DolphinDOS 3 läuft **C1571DolphinDos26 immer mit 2 MHz**, auch wenn der C128 im C64-Modus arbeitet (das Commodore-ROM nimmt dort 1 MHz). DolphinDOS braucht das für seinen Track-Cache; die Parallelübertragung arbeitet mit Handshake und hängt nicht vom Takt ab.
+
+Schnelllader, Kopierprogramme und anderer 1541-Floppycode, die eigenen Code ins Laufwerk laden (`M-E`, `B-E`, `U3`–`U8`, `&`) und auf genaues Timing angewiesen sind, laufen mit 2 MHz doppelt so schnell und können versagen. Dafür gibt es:
+
+| Befehl | Takt | Wirkung |
+|---|---|---|
+| `@X-` | 1 MHz | DolphinDOS aus (kein Track-Cache, keine Parallelübertragung); das Laufwerk verhält sich wie eine 1571 mit Commodore-ROM im 1541-Modus. Übersteht einen Laufwerks-Reset. |
+| `@X+` | 2 MHz | DolphinDOS wieder mit allen Funktionen |
+| `@I:1@RNROM` | 1 MHz | Commodore-ROM 1571CR für Programme, die ein unverändertes Laufwerk erwarten; zurück mit `@I:4@RNROM` |
 
 ### DolphinDos26UL
 
@@ -318,6 +375,16 @@ Programm mit 16 000 Bytes, nach Protokoll (ebenfalls in VICE gemessen):
 | LOAD | 2,1 s | 6,7 s | 41,2 s |
 | SAVE | 4,6 s | 19,1 s | 48,4 s |
 
+C128DCR mit 1571 Multi-Speeder und C1571DolphinDos26 (ebenfalls in VICE gemessen):
+
+| Vorgang | Zeit |
+|---|---|
+| Programm 30 KB laden, parallel, C128-Modus / C64-Modus | 6,3 s / 5,3 s |
+| Programm 30 KB laden aus der RAM-Disk | 3,8 s |
+| Diskette (35 Spuren) ins RAM lesen, `CDR1` | 16,0 s |
+| RAM auf Diskette schreiben, `CDW1` | 23,3 s |
+| Doppelseitige Diskette lesen / schreiben, `CDRD` / `CDWD` | 40 s / 59 s |
+
 ## Installation in Kürze
 
 **Multi-Speeder V3:** `1541DolphinDos26.bin` (64 KB) in Bank 8 deines 512-KB-EPROM-Abbilds legen (die letzten 64 KB, Offset `$70000`), ein 27C040 oder 29F040 brennen und einsetzen. Umschalten mit `@I:8@RNROM`. Das Laufwerk meldet dann `73, DOLPHINDOS26 1541`. `C64DolphinDos26.bin` als C64-Kernal einsetzen.
@@ -327,6 +394,8 @@ Programm mit 16 000 Bytes, nach Protokoll (ebenfalls in VICE gemessen):
 **C64 II:** `C64IIDolphinDos26.bin` (16 KB) brennen und anstelle des kombinierten BASIC-/Kernal-ROMs einsetzen.
 
 **C128:** `C128DolphinDos26.bin` (16 KB) brennen und anstelle des Kernal-ROMs 318020 einsetzen. Für den C64-Modus ersetzt `C64IIDolphinDos26.bin` das ROM 251913.
+
+**C128DCR mit 1571 Multi-Speeder V3:** `C1571_DOLPHINDOS26.bin` (64 KB) an Offset `$30000` des 512-KB-Abbilds des 1571-Multi-Speeder-EPROMs legen (Bank 4), ein 27C040 oder 29F040 brennen und einsetzen. Umschalten mit `@I:4@RNROM`; das Laufwerk meldet dann `73,DOLPHINDOS26 1571`. Am C128 `C128DolphinDos26.bin` und für den C64-Modus `C64IIDolphinDos26.bin` verwenden.
 
 **C64 Ultimate:** Beide Dateien auf einen USB-Stick oder eine SD-Karte kopieren. Im Menü für Laufwerk A einstellen: ein, Typ 1541, Gerät 8, 1541-ROM `C1541_DOLPHINDOS26UL.bin`, 8 KB RAM bei $6000 bis $7FFF, Parallelkabel ein. `C64DolphinDos26.bin` als Kernal wählen, speichern und kalt starten. `@` zeigt dann `73,DOLPHINDOS26 C64U,00,00`.
 
@@ -340,6 +409,7 @@ Alle Schritte und die Fehlersuche stehen in den Handbüchern.
 - `MS-MEMTEST512` überschreibt den RAM-Inhalt.
 - Programme mit eigenem Schnelllader oder Kopierschutz laufen mitunter nur mit Original-Kernal und Original-DOS.
 - DolphinDos26 verwendet wie DolphinDOS illegale NMOS-6502-Befehle und läuft daher nicht auf einer WDC 65C02.
+- C1571DolphinDos26 läuft wie das originale DolphinDOS 3 immer mit 2 MHz. Vor dem Laden von Programmen mit eigenem Schnelllader `@X-` eingeben oder mit `@I:1@RNROM` auf das Commodore-ROM umschalten. MS-NIBCOPY512 und MS-15SECCOPY sind für die 1541 geschrieben, nicht für die 1571.
 - Der C128-Kernal hat keine Kassetten- und keine Kernal-RS-232-Routinen: OPEN auf Gerät 1 oder 2 meldet ILLEGAL DEVICE. Programme mit eigenem RS-232-Treiber sind nicht betroffen. `LOAD"name"` ohne Gerätenummer lädt vom Standardgerät an den BASIC-Anfang, wie beim C128 üblich.
 
 ## Was liegt in diesem Repository?
@@ -354,7 +424,7 @@ tools/           Pflegeskript für dieses Repository
 CHECKSUMS.*      MD5 und SHA-256 aller veröffentlichten Dateien
 ```
 
-Der Quelltext ist **nicht** Teil dieses Repositorys. Handbücher und technische Notizen nennen Ordner wie `Builds`, `dd25`, `C64DD26`, `C128DD26` und `MS-Tools`; das sind die Entwicklungsordner. Siehe [docs/README.md](docs/README.md).
+Der Quelltext ist **nicht** Teil dieses Repositorys. Handbücher und technische Notizen nennen Ordner wie `Builds`, `dd25`, `C64DD26`, `C128DD26`, `C1571DD26` und `MS-Tools`; das sind die Entwicklungsordner. Siehe [docs/README.md](docs/README.md).
 
 Das in den Handbüchern genannte komplette 512-KB-EPROM-Abbild ist **nicht** enthalten, weil es auch andere Firmware enthält, darunter JiffyDOS-Laufwerksfirmware. Stelle dein Abbild aus deinen eigenen Bänken zusammen.
 
@@ -378,7 +448,7 @@ Einzelheiten: [docs/de/c64-kernal.md](docs/de/c64-kernal.md), [docs/de/c128-kern
 |---|---|
 | Günther Jilg, Jan Bubela (Dolphin Software) | DolphinDOS, die Grundlage dieses Projekts |
 | Mark Fellows / Creative Micro Designs | JiffyDOS |
-| Commodore | CBM-DOS 1541, C64-Kernal und BASIC, C128-Kernal und Bildschirmeditor |
+| Commodore | CBM-DOS 1541 und 1571, C64-Kernal und BASIC, C128-Kernal und Bildschirmeditor |
 | Mike Pall | 15 Seconds Copy (1986), die Grundlage von MS-15SECCOPY |
 | Pete Rittwage, Markus Brenner | nibtools und MNIB, das Vorbild für MS-NIBCOPY512 |
 | Magnus Lind | Exomizer, der Packer der MS-Tools |
