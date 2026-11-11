@@ -2,7 +2,7 @@
 
 # DolphinDos26
 
-**Drive firmware, C64 and C128 kernal and tools for the Commodore 1541, the 1541 Switchless 8x Multi-Floppy-Speeder V3, the 1571 of the C128DCR with the 1571 Multi-Speeder V3 and the Commodore 64 Ultimate.**
+**Drive firmware, C64 and C128 kernal and tools for the Commodore 1541, the 1541/1571 Switchless 8x Multi-Floppy-Speeder V3 (512 KB) in the 1541 and in the 1571 of the C128DCR, and the Commodore 64 Ultimate.**
 
 **Language:** [English](#english) · [Deutsch](#deutsch)
 
