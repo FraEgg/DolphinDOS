@@ -36,7 +36,7 @@ NOTES = {
     'c1571-firmware.md': ('C1571DD26', 'README.md'),
 }
 ROMS = ['1541DolphinDos26.bin', 'C1541_DOLPHINDOS26UL.bin', 'C1541_DOLPHINDOS26DD2.bin',
-        'C64DolphinDos26.bin', 'C64IIDolphinDos26.bin', 'C128DolphinDos26.bin', 'C1571_DOLPHINDOS26.bin']
+        'C64DolphinDos26.bin', 'C64IIDolphinDos26.bin', 'C128DolphinDos26-DE.BIN', 'C1571_DOLPHINDOS26.bin']
 # Every manual goes to manuals/de and manuals/en as PDF (German from Builds,
 # English from --manuals-en); new manuals are added here, never to docs/.
 MANUALS = {'DolphinDos26_Handbuch.pdf': 'DolphinDos26_Manual.pdf',
@@ -136,7 +136,7 @@ def main():
         flat = re.sub(r'\s+', '', txt)
         files = ['C64DolphinDos26.bin', 'C1541_DOLPHINDOS26UL.bin']
         if 'UL' not in pdf.name:
-            files += ['1541DolphinDos26.bin', 'C64IIDolphinDos26.bin', 'C128DolphinDos26.bin', 'C1571_DOLPHINDOS26.bin']
+            files += ['1541DolphinDos26.bin', 'C64IIDolphinDos26.bin', 'C128DolphinDos26-DE.BIN', 'C1571_DOLPHINDOS26.bin']
         for f in [REPO / 'rom' / x for x in files]:
             # table cells wrap long checksums in the PDF text, so compare the first 16 digits
             if f.exists() and hashlib.md5(f.read_bytes()).hexdigest()[:16] not in flat:

@@ -44,7 +44,7 @@ EPROM offset = CPU address):
    **C64IIDolphinDos26** for C64 mode. In the 8-bank EPROM of the C128, each
    64 KB bank holds the C128 BASIC at `$0000`–`$7FFF`, the C64 mode (BASIC +
    kernal, 16 KB like `C64IIDolphinDos26.bin`) at `$8000`–`$BFFF` and the C128
-   kernal (16 KB, `C128DolphinDos26.bin`) at `$C000`–`$FFFF`.
+   kernal (16 KB, `C128DolphinDos26-DE.BIN`) at `$C000`–`$FFFF`.
 3. Switch with `4@RNROM`. The drive reports `73,DOLPHINDOS26 1571`.
 
 ## Functions
