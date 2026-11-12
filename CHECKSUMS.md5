@@ -1,11 +1,11 @@
 9b5ad3c1c26da054e523db51604f0525  manuals/de/DolphinDos26UL_Handbuch.pdf
-33d0e03cf0ded2dca7658582b2c73423  manuals/de/DolphinDos26_Handbuch.pdf
+b33065a9a32461223d17c84afc24b333  manuals/de/DolphinDos26_Handbuch.pdf
 c4a4eb8704a469354de93dbf41676272  manuals/de/JiffyDOS_Handbuch.pdf
-0fc7881dea553fcb0c0b5475eed08f87  manuals/de/MultiSpeederC128DCR-1571_Handbuch.pdf
+ad19b2d088e75077081d08c98a7e9278  manuals/de/MultiSpeederC128DCR-1571_Handbuch.pdf
 66073c99c2114e9cf7eb04f850a078f0  manuals/en/DolphinDos26UL_Manual.pdf
-4152175d29fb3282b8bffa344008f9c2  manuals/en/DolphinDos26_Manual.pdf
+98752b97dd9366aff0f6a31edcf4adb3  manuals/en/DolphinDos26_Manual.pdf
 c509ac6d08845455447f3a5405fc6d7a  manuals/en/JiffyDOS_Manual.pdf
-a2afb4a5b3a7f327b5a2c0919376a7f9  manuals/en/MultiSpeederC128DCR-1571_Manual.pdf
+e45e28fee43243b4ba614b504a53e6fb  manuals/en/MultiSpeederC128DCR-1571_Manual.pdf
 43bdd6a2c9ac552436d8370d443b684f  ms-tools/ms-15seccopy.d64
 5937fdcb215f9076162873a8018ae497  ms-tools/ms-tools.d64
 0d54dfc1ff1391ad6b675eba5111f10e  ms-tools/prg/MS-15SECCOPY.prg
@@ -20,6 +20,6 @@ a2afb4a5b3a7f327b5a2c0919376a7f9  manuals/en/MultiSpeederC128DCR-1571_Manual.pdf
 859493314e98777a595d0f2a039e6800  rom/C128DolphinDos26-US.BIN
 e9be35823d67c7987845b8488f003943  rom/C1541_DOLPHINDOS26DD2.bin
 a9291fdac2e697ff2bf13331d2a289f9  rom/C1541_DOLPHINDOS26UL.bin
-f593f5efcb714819b22db6ca6536a97d  rom/C1571_DOLPHINDOS26.bin
+a1a1bf9e5ba2ea91dc35b807fc56e8ca  rom/C1571_DOLPHINDOS26.bin
 a9bf3125240ec59846492a4dd65eaea6  rom/C64DolphinDos26.bin
 54fa1120daf6baafe39c31495a22f448  rom/C64IIDolphinDos26.bin
