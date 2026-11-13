@@ -55,7 +55,8 @@ MANUALS = {'DolphinDos26_Handbuch.pdf': 'DolphinDos26_Manual.pdf',
            'DolphinDos26UL_Handbuch.pdf': 'DolphinDos26UL_Manual.pdf',
            'JiffyDOS_Handbuch.pdf': 'JiffyDOS_Manual.pdf',
            'MultiSpeederC128DCR-1571_Handbuch.pdf': 'MultiSpeederC128DCR-1571_Manual.pdf',
-           'MultiSpeeder1571_Handbuch.pdf': 'MultiSpeeder1571_Manual.pdf'}
+           'MultiSpeeder1571_Handbuch.pdf': 'MultiSpeeder1571_Manual.pdf',
+           'MultiSpeeder1541_Handbuch.pdf': 'MultiSpeeder1541_Manual.pdf'}
 # Manuals that state the MD5 checksums of the published ROMs
 ROM_MANUALS = ('DolphinDos26_Handbuch.pdf', 'DolphinDos26_Manual.pdf',
                'DolphinDos26UL_Handbuch.pdf', 'DolphinDos26UL_Manual.pdf')
