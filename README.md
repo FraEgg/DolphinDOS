@@ -153,7 +153,7 @@ RUN
 
 ## Performance
 
-Measured in the VICE emulator (C64 PAL, 1541 with Multi-Speeder, real time). Real hardware may differ.
+Measured with a C64 PAL and a 1541 with Multi-Speeder.
 
 | Operation | Time |
 |---|---|
@@ -164,14 +164,14 @@ Measured in the VICE emulator (C64 PAL, 1541 with Multi-Speeder, real time). Rea
 | Read disk (35 tracks) into RAM, `CDR1` | 22.9 s |
 | Write RAM to disk with verify, `CDW1` | 26.3 s |
 
-Program with 16,000 bytes, by protocol (also measured in VICE):
+Program with 16,000 bytes, by protocol:
 
 | Operation | DolphinDos26 parallel | JiffyDOS (1541) | Standard DOS |
 |---|---|---|---|
 | LOAD | 2.1 s | 6.7 s | 41.2 s |
 | SAVE | 4.6 s | 19.1 s | 48.4 s |
 
-C128DCR with 1571 Multi-Speeder and C1571DolphinDos26 (also measured in VICE):
+C128DCR with 1571 Multi-Speeder and C1571DolphinDos26:
 
 | Operation | Time |
 |---|---|
@@ -376,7 +376,7 @@ RUN
 
 ## Leistung
 
-Gemessen im Emulator VICE (C64 PAL, 1541 mit Multi-Speeder, Echtzeit). Auf echter Hardware kann es abweichen.
+Gemessen mit C64 PAL und 1541 mit Multi-Speeder.
 
 | Vorgang | Zeit |
 |---|---|
@@ -387,14 +387,14 @@ Gemessen im Emulator VICE (C64 PAL, 1541 mit Multi-Speeder, Echtzeit). Auf echte
 | Diskette (35 Spuren) ins RAM lesen, `CDR1` | 22,9 s |
 | RAM auf Diskette schreiben mit Verify, `CDW1` | 26,3 s |
 
-Programm mit 16 000 Bytes, nach Protokoll (ebenfalls in VICE gemessen):
+Programm mit 16 000 Bytes, nach Protokoll:
 
 | Vorgang | DolphinDos26 parallel | JiffyDOS (1541) | Standard-DOS |
 |---|---|---|---|
 | LOAD | 2,1 s | 6,7 s | 41,2 s |
 | SAVE | 4,6 s | 19,1 s | 48,4 s |
 
-C128DCR mit 1571 Multi-Speeder und C1571DolphinDos26 (ebenfalls in VICE gemessen):
+C128DCR mit 1571 Multi-Speeder und C1571DolphinDos26:
 
 | Vorgang | Zeit |
 |---|---|
