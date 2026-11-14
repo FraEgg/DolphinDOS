@@ -20,6 +20,8 @@
 
 | Project / Projekt | Repository |
 |---|---|
+| Multi-Speeder project (entry page) / Multi-Speeder-Projekt (Einstieg) | [github.com/FraEgg/Switchless-Multi-Speeder-Project](https://github.com/FraEgg/Switchless-Multi-Speeder-Project) |
+| SpeedDos26 (sub-project / Unterprojekt): kernals and drive firmware for the SpeedDOS parallel cable | [github.com/FraEgg/SpeedDOS](https://github.com/FraEgg/SpeedDOS) |
 | Switchless 8x Multi-Floppy-Speeder V3 for the 1541 / für die 1541 | [github.com/FraEgg/Switchless-Multi-Speeder-Commodore-1541](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-1541) |
 | Switchless 8x Multi-Floppy-Speeder V3 for the C128DCR (1571) / für den C128DCR (1571) | [github.com/FraEgg/Switchless-Multi-Speeder-Commodore-C128DCR-1571](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-C128DCR-1571) |
 | Switchless 8x Multi-Floppy-Speeder V3 for the external 1571 / für die externe 1571 | [github.com/FraEgg/Switchless-Multi-Speeder-Commodore-1571](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-1571) |
@@ -255,7 +257,7 @@ Details: [docs/en/c64-kernal.md](docs/en/c64-kernal.md), [docs/en/c128-kernal.md
 Terms of use: [LICENSE.md](LICENSE.md). JiffyDOS is licensed today via Jim Brain, RETRO Innovations. In short: private, non-commercial use, no sale without asking the developer. This is a private hobby project, provided without any warranty and used at your own risk. Formatting and writing change disks irreversibly, so make backups first. Observe copyright when copying disks.
 
 - Developer: Frank Eggen, <frankeggen@emden.net>
-- Projects: <https://github.com/fraegg>
+- Projects: <https://github.com/FraEgg/Switchless-Multi-Speeder-Project>
 - Voluntary donation: [PayPal](https://www.paypal.com/donate/?cmd=_s-xclick&hosted_button_id=Q8HXKYARXKT4L&ssrt=1714757590172)
 
 ---
@@ -478,5 +480,5 @@ Einzelheiten: [docs/de/c64-kernal.md](docs/de/c64-kernal.md), [docs/de/c128-kern
 Nutzungsbedingungen: [LICENSE.md](LICENSE.md). JiffyDOS wird heute über Jim Brain, RETRO Innovations, lizenziert. Kurz: privater, nicht kommerzieller Gebrauch, kein Verkauf ohne Rücksprache mit dem Entwickler. Dies ist ein privates Hobbyprojekt, ohne jede Gewährleistung und auf eigene Gefahr. Formatieren und Schreiben verändern Disketten unwiderruflich, daher vorher Sicherungskopien anlegen. Beim Kopieren von Disketten sind die Urheberrechte zu beachten.
 
 - Entwickler: Frank Eggen, <frankeggen@emden.net>
-- Projekte: <https://github.com/fraegg>
+- Projekte: <https://github.com/FraEgg/Switchless-Multi-Speeder-Project>
 - Freiwillige Spende: [PayPal](https://www.paypal.com/donate/?cmd=_s-xclick&hosted_button_id=Q8HXKYARXKT4L&ssrt=1714757590172)
