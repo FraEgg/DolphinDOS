@@ -79,17 +79,18 @@ The project consists of seven parts:
 ### C64DolphinDos26 kernal
 
 - Three protocols in one kernal: DolphinDOS parallel, JiffyDOS and standard serial. For each access it picks the fastest method the addressed device supports, without any switching.
-- Shows the transfer type while loading: `LOADING DD:` for DolphinDOS parallel, `LOADING JF:` for JiffyDOS.
+- Shows the transfer type while loading: `LOADING DD:` for DolphinDOS parallel, `LOADING JD:` for JiffyDOS.
 - Function keys for SD2IEC to change directories and disk images and to load directly from the directory.
 - `@8` to `@11` (in general `@0` to `@19`) set the default device for the `@` commands and for `LOAD`/`SAVE` without a device number.
+- CTRL-D changes to the next drive that is present (devices 8 to 19) and shows its number, as with JiffyDOS; F7 shows the directory.
 - Also tested with S-JiffyDOS 1541 (SJD41), an extension of the JiffyDOS ROM for the 1541 by Jochen Adler that the kernal addresses like a JiffyDOS drive. Further information: [S-JIFFYDOS 1541 (funet.fi / zimmers.net)](https://bio.nic.funet.fi/pub/cbm/c64/diskutil/misc/s-jiffydos1541.html), [Commodore News: SJD41 (2013)](https://www.commodore-news.com/news/item/2755/en/mobile), [RetroTechCollection: JiffyDOS Kernal Upgrade](https://wiki.retrotechcollection.com/JiffyDOS_Kernal_Upgrade).
 - Saves and loads game states of programs with their own interrupt handler completely (for example Eye of the Beholder), which the original DolphinDOS 2/3 kernal aborts.
 
 ### C128DolphinDos26 kernal
 
 - The protocols of the C64 kernal in C128 mode: DolphinDOS parallel, JiffyDOS (also block-wise fast loading into any memory bank) and standard serial. Burst drives such as the 1571 keep the Commodore fast mode.
-- `LOADING DD:` / `LOADING JF:`, and below the BASIC boot message the DolphinDos26 lines with `PAL SYSTEM` or `NTSC SYSTEM`.
-- `@` wedge: `@` (status), `@command`, `@$` (directory without losing the program), `@8` to `@11` (default device, also for `LOAD`/`SAVE` without a device number).
+- `LOADING DD:` / `LOADING JD:`, and below the BASIC boot message the DolphinDos26 lines with `PAL SYSTEM` or `NTSC SYSTEM`.
+- `@` wedge: `@` (status), `@command`, `@$` (directory without losing the program), `@8` to `@19` (default device, also for `LOAD`/`SAVE` without a device number); CTRL-D changes to the next drive that is present.
 - Function keys as with the C64 kernal, including the SD2IEC keys on the C= level, so nothing has to be relearned when switching modes. F1 to F8 can still be changed with `KEY`.
 - Contains the Commodore fixes of 318020-05 that the original Dolphin C128 kernal lacks, for example `BOOT"file"`, CAPS LOCK Q and DMA into all memory banks.
 - Technical details: [docs/en/c128-kernal.md](docs/en/c128-kernal.md).
@@ -310,17 +311,18 @@ Das Projekt besteht aus sieben Teilen:
 ### Kernal C64DolphinDos26
 
 - Drei Protokolle in einem Kernal: DolphinDOS parallel, JiffyDOS und seriell. Bei jedem Zugriff wählt er das schnellste Verfahren, das das angesprochene Gerät beherrscht, ohne Umschalten.
-- Zeigt beim Laden die Übertragungsart an: `LOADING DD:` für DolphinDOS parallel, `LOADING JF:` für JiffyDOS.
+- Zeigt beim Laden die Übertragungsart an: `LOADING DD:` für DolphinDOS parallel, `LOADING JD:` für JiffyDOS.
 - Funktionstasten für SD2IEC zum Wechseln von Verzeichnissen und Disk-Images und zum Laden direkt aus dem Directory.
 - `@8` bis `@11` (allgemein `@0` bis `@19`) stellen das Standardgerät für die `@`-Befehle und für `LOAD`/`SAVE` ohne Gerätenummer ein.
+- CTRL-D wechselt zum nächsten vorhandenen Laufwerk (Geräte 8 bis 19) und zeigt dessen Nummer an, wie bei JiffyDOS; das Directory zeigt F7.
 - Auch mit S-JiffyDOS 1541 (SJD41) getestet, einer Erweiterung des JiffyDOS-ROMs für die 1541 von Jochen Adler, die der Kernal wie ein JiffyDOS-Laufwerk anspricht. Weitere Informationen: [S-JIFFYDOS 1541 (funet.fi / zimmers.net)](https://bio.nic.funet.fi/pub/cbm/c64/diskutil/misc/s-jiffydos1541.html), [Commodore News: SJD41 (2013)](https://www.commodore-news.com/news/item/2755/en/mobile), [RetroTechCollection: JiffyDOS Kernal Upgrade](https://wiki.retrotechcollection.com/JiffyDOS_Kernal_Upgrade).
 - Speichert und lädt Spielstände von Programmen mit eigenem Interrupt vollständig (z. B. Eye of the Beholder), die der Original-Kernal von DolphinDOS 2/3 abbricht.
 
 ### Kernal C128DolphinDos26
 
 - Die Protokolle des C64-Kernals im C128-Modus: DolphinDOS parallel, JiffyDOS (auch blockweises Schnellladen in jede Speicherbank) und seriell. Burst-Laufwerke wie die 1571 behalten den Commodore-Schnellmodus.
-- `LOADING DD:` / `LOADING JF:` und unter der BASIC-Einschaltmeldung die DolphinDos26-Zeilen mit `PAL SYSTEM` bzw. `NTSC SYSTEM`.
-- `@`-Wedge: `@` (Status), `@befehl`, `@$` (Directory ohne Programmverlust), `@8` bis `@11` (Standardgerät, auch für `LOAD`/`SAVE` ohne Gerätenummer).
+- `LOADING DD:` / `LOADING JD:` und unter der BASIC-Einschaltmeldung die DolphinDos26-Zeilen mit `PAL SYSTEM` bzw. `NTSC SYSTEM`.
+- `@`-Wedge: `@` (Status), `@befehl`, `@$` (Directory ohne Programmverlust), `@8` bis `@19` (Standardgerät, auch für `LOAD`/`SAVE` ohne Gerätenummer); CTRL-D wechselt zum nächsten vorhandenen Laufwerk.
 - Funktionstasten wie beim C64-Kernal, einschließlich der SD2IEC-Tasten auf der C=-Ebene, damit man beim Wechsel des Modus nicht umlernen muss. F1 bis F8 lassen sich weiter mit `KEY` ändern.
 - Enthält die Commodore-Korrekturen von 318020-05, die dem Original-Dolphin-C128-Kernal fehlen, zum Beispiel `BOOT"datei"`, CAPS-LOCK-Q und DMA in alle Speicherbänke.
 - Technische Einzelheiten: [docs/de/c128-kernal.md](docs/de/c128-kernal.md).
