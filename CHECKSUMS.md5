@@ -1,11 +1,11 @@
 9e15a3c67c14f40bd6e90e976ee19d78  manuals/de/DolphinDos26UL_Handbuch.pdf
-0dd1ceff3c51fb15a8372f67802558ec  manuals/de/DolphinDos26_Handbuch.pdf
+eaa52680b4d85171d4599350712dbb2e  manuals/de/DolphinDos26_Handbuch.pdf
 41d4fac795ba710724b1e9b857b4bde4  manuals/de/JiffyDOS_Handbuch.pdf
 bd90215fc95e4408e370e0e0225e3370  manuals/de/MultiSpeeder1541_Handbuch.pdf
 d1b18cccda05a74655c9477963eba79f  manuals/de/MultiSpeeder1571_Handbuch.pdf
 9f78bb29ef5282caafbc8483ab6ca875  manuals/de/MultiSpeederC128DCR-1571_Handbuch.pdf
 714345e75b1803a5e16c6122cab6ecca  manuals/en/DolphinDos26UL_Manual.pdf
-9f1bc9ad0758966e8d312b12ac8a0d4e  manuals/en/DolphinDos26_Manual.pdf
+29b8a330bb7f4dd4b99f488accedbc22  manuals/en/DolphinDos26_Manual.pdf
 e5336446c0cd90de6510f703e7076160  manuals/en/JiffyDOS_Manual.pdf
 e97b90552e9c64f14688ea0b7155dc80  manuals/en/MultiSpeeder1541_Manual.pdf
 3a550468e80f9bdedabd35ffcf159c6b  manuals/en/MultiSpeeder1571_Manual.pdf
@@ -27,5 +27,5 @@ a9291fdac2e697ff2bf13331d2a289f9  rom/C1541_DOLPHINDOS26UL.bin
 947041a25c15acaa979fa87181f07ab1  rom/C1571_DOLPHINDOS26.bin
 caa927113379f801d3cc5b12f99fb0e7  rom/C64DolphinDos26.bin
 79d63d9378c70151aa6b3d217a69e883  rom/C64IIDolphinDos26.bin
-04a04c39723f1d4ac18d891a69d76e63  rom/VIC20DolphinDos26NTSC.bin
-eef2bb9e4fd42c9dd024917910846ff7  rom/VIC20DolphinDos26PAL.bin
+60e3af3d5654b2be22496c06aff29515  rom/VIC20DolphinDos26NTSC.bin
+e7952692a4ecb1bd6b39da34dd292752  rom/VIC20DolphinDos26PAL.bin
