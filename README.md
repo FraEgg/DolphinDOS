@@ -243,7 +243,7 @@ CHECKSUMS.*      MD5 and SHA-256 of all published files
 
 The source code is **not** part of this repository. The manuals and technical notes mention folders such as `Builds`, `dd25`, `C64DD26`, `C128DD26`, `C1571DD26`, `VIC20DD26` and `MS-Tools`; these are the development folders. See [docs/README.md](docs/README.md).
 
-The complete 512 KB EPROM image named in the manuals is **not** included, because it also holds other firmware, including JiffyDOS drive firmware. Build your own image from your own banks.
+The 512 KB EPROM templates named in the manuals are not in this repository but in the hardware repositories: `C1541_29F040.BIN` for the [1541](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-1541), `C1571_29F040.BIN` for the [external 1571](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-1571) and `C1571_C128DCR_29F040.BIN` for the [C128DCR](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-C128DCR-1571). The browser tool MS-ROM-Builder there assembles your own image from your own banks.
 
 Verify your download with `sha256sum -c CHECKSUMS.sha256` or `md5sum -c CHECKSUMS.md5`.
 
@@ -485,7 +485,7 @@ CHECKSUMS.*      MD5 und SHA-256 aller veröffentlichten Dateien
 
 Der Quelltext ist **nicht** Teil dieses Repositorys. Handbücher und technische Notizen nennen Ordner wie `Builds`, `dd25`, `C64DD26`, `C128DD26`, `C1571DD26`, `VIC20DD26` und `MS-Tools`; das sind die Entwicklungsordner. Siehe [docs/README.md](docs/README.md).
 
-Das in den Handbüchern genannte komplette 512-KB-EPROM-Abbild ist **nicht** enthalten, weil es auch andere Firmware enthält, darunter JiffyDOS-Laufwerksfirmware. Stelle dein Abbild aus deinen eigenen Bänken zusammen.
+Die in den Handbüchern genannten 512-KB-EPROM-Vorlagen liegen nicht in diesem Repository, sondern in den Hardware-Repositorys: `C1541_29F040.BIN` für die [1541](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-1541), `C1571_29F040.BIN` für die [externe 1571](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-1571) und `C1571_C128DCR_29F040.BIN` für den [C128DCR](https://github.com/FraEgg/Switchless-Multi-Speeder-Commodore-C128DCR-1571). Mit dem Browser-Tool MS-ROM-Builder dort lässt sich ein eigenes Abbild aus eigenen Bänken zusammenstellen.
 
 Download prüfen mit `sha256sum -c CHECKSUMS.sha256` oder `md5sum -c CHECKSUMS.md5`.
 
