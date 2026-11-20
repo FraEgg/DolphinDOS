@@ -143,7 +143,7 @@ für den Speicher REU ein aktives Parallelkabel, ein DolphinDOS-Kernal (empfohle
 Kopiert eine Diskette in einem Durchgang über das RAM des Multi-Speeders,
 Spur für Spur mit Anzeige (Datenkopie wie `CDR`/`CDW`).
 Benutzt die MS-Addon-API von DolphinDos26 (Sprungtabelle ab `$3FFF`, siehe
-`dd25/README.md`).
+`dd26/README.md`).
 
 Menü zweispaltig wie bei MS-NIBCOPY: links `SETTINGS`, rechts `ACTIONS`.
 CRSR hoch/runter geht durch alle Punkte, CRSR links/rechts ändert eine
