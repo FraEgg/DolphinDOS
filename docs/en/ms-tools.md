@@ -143,7 +143,7 @@ required; without it nothing is copied and only DIRECTORY remains.
 Copies a disk in one pass via the Multi-Speeder's RAM,
 track by track with display (data copy like `CDR`/`CDW`).
 Uses the MS-Addon API of DolphinDos26 (jump table from `$3FFF`, see
-`dd25/README.md`).
+`dd26/README.md`).
 
 Two-column menu as in MS-NIBCOPY: `SETTINGS` on the left, `ACTIONS` on the right.
 CRSR up/down moves through all items, CRSR left/right changes a setting or
