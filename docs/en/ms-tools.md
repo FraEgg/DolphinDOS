@@ -166,7 +166,7 @@ drive. Three parts:
    the same feature, no switching can be proven (error). Banks with the same contents
    cannot be told apart by the program. At the end back to the start bank: switch from
    bank 8 downwards until the feature is again the one from the start.
-3. **Disk** (13 steps, BASIC ROM off, file buffer `$3900`-`$CDFF`):
+3. **Disk** (13 steps, BASIC ROM off, file buffer `$3B00`-`$CFFF`):
    `N:MS-DIAG,26+` (40 tracks, recognised by more than 700 free blocks); four files of
    150 blocks and small files (10-20 blocks) until fewer than 10 blocks are free; read
    side 2 through the API (OPEN, TRACK 1-40, CLOSE, INFO, SECTOR with disk name); `CDR1`,
@@ -181,18 +181,47 @@ Measurement uses the clock of CIA 2 (it also runs with interrupts disabled): wri
 read speed in bytes per second across all files of a step (only the time in SAVE or
 LOAD), for formatting, API reading, CDR and CDW the duration.
 
-**Waiting for the restart after `n@RNROM`:** the KERNAL must not address the drive during
-that time. The circuit in the drive pulls DATA by itself on ATN, but the DOS does not
-answer yet – LISTEN then waits without a time limit. `bus_probe` therefore sends LISTEN,
-the secondary address 15 and UNLISTEN itself (`ser_cmd`, sequence as in the KERNAL, every
-waiting point with a time limit), without a data byte. Afterwards only the addressed
-device holds DATA pulled; a second drive on the bus therefore does not disturb the
-query. The secondary address is necessary: without a valid channel the DOS gives up
-again right after LISTEN (`listen` → `idle`) and releases DATA – after a restart always.
-The bus accesses are placed as in the KERNAL (right after ATN and twice after the
-waiting time): emulated devices in emulators advance their state only on accesses. Only
-when the drive has once not answered after the command and then answers again does the
-KERNAL fetch the message (73).
+**Own bus routines in the ROM part:** the whole ROM part does not address the drive
+through the KERNAL but through its own serial routines, in which every waiting point has
+a time limit: `sx_send` (LISTEN, secondary address 15, bytes with EOI, UNLISTEN),
+`sx_status` (TALK, read the message, UNTALK), `sx_mr` (`M-R`) and `bus_probe` (LISTEN,
+secondary address 15, UNLISTEN without a data byte: does the drive answer?). Reasons, all
+found on real hardware:
+
+- The KERNAL waits without a time limit when a drive pulls DATA but does not answer –
+  such as a drive that is restarting (the circuit pulls DATA by itself on ATN).
+- The KERNAL takes a drive for a DolphinDOS with parallel cable as soon as a FLAG pulse
+  arrives after the secondary address. On the same cable another DOS can trigger that as
+  well (SpeedDos26 in bank 3); the KERNAL then waits for a parallel transfer that never
+  comes.
+- After `n@RNROM` the bus stays untouched for `ROM_WAIT` = 8 seconds (blinking and
+  restart): queries during the switching disturb some DOS versions. After that
+  `bus_probe` asks until the drive answers, and `sx_status` must return message 73.
+
+Details of the bus routines:
+
+- After LISTEN only the addressed device holds DATA pulled; a second drive on the bus
+  therefore does not disturb. The secondary address is necessary: without a valid channel
+  the DOS gives up again right after LISTEN (`listen` → `idle`) and releases DATA – after
+  a restart always.
+- Bit times when sending as in the KERNAL (CLK pulled about 70, released about 30
+  microseconds), not slower: JiffyDOS drives take a pause before the last bit as the mark
+  of a JiffyDOS computer.
+- When receiving, DATA is taken from the same debounced read access that shows CLK
+  released (like ACPTR in the KERNAL). A later second access comes too late after a bad
+  line and reads a wrong bit.
+- The bus accesses are placed as in the KERNAL (right after ATN and twice after the
+  waiting time): emulated devices in emulators advance their state only on accesses.
+
+If a bank change also fails at the third attempt, the reason follows `FAIL`:
+`NO ANSWER` (the drive does not answer even before the command), `NO RESTART` (no answer
+after the switching), `BUS ERROR` (transfer aborted), `MSG nn` (a message other than 73,
+so no restart) or `CHANGED` (contents different from the first visit). Before every test
+and after the ROM part `bus_probe` checks whether the drive answers; otherwise
+`DRIVE DOES NOT ANSWER` instead of a KERNAL call that would hang.
+
+The tables `st`, `fsz` and the command buffer `cbuf` are in the cassette buffer
+(`$033C`-`$03FB`) so that the program has room below the file buffer.
 
 **Jumps:** the tests and steps are called through `callvec` in the DATA segment (`JMP`
 with the target inserted), not through `JMP (vec)`: on the 6502 that jumps wrongly when

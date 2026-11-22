@@ -165,7 +165,7 @@ Bank hält das Laufwerk an. Drei Teile:
    Bänke dasselbe Merkmal, ist kein Umschalten nachweisbar (Fehler). Bänke mit gleichem
    Inhalt kann das Programm nicht unterscheiden. Am Ende zurück in die Startbank: von
    Bank 8 abwärts umschalten, bis das Merkmal wieder das vom Start ist.
-3. **Diskette** (13 Schritte, BASIC-ROM aus, Dateipuffer `$3900`-`$CDFF`):
+3. **Diskette** (13 Schritte, BASIC-ROM aus, Dateipuffer `$3B00`-`$CFFF`):
    `N:MS-DIAG,26+` (40 Spuren, erkannt an mehr als 700 freien Blöcken); vier Dateien zu
    150 Blöcken und kleine Dateien (10-20 Blöcke), bis weniger als 10 Blöcke frei sind;
    Seite 2 über die API lesen (OPEN, TRACK 1-40, CLOSE, INFO, SECTOR mit Diskname);
@@ -180,17 +180,47 @@ Gemessen wird mit der Uhr des CIA 2 (läuft auch bei gesperrtem Interrupt): Schr
 Lesegeschwindigkeit in Bytes je Sekunde über alle Dateien eines Schritts (nur die Zeit in
 SAVE bzw. LOAD), bei Formatieren, API-Lesen, CDR und CDW die Dauer.
 
-**Warten auf den Neustart nach `n@RNROM`:** Der KERNAL darf das Laufwerk währenddessen
-nicht ansprechen. Die Schaltung im Laufwerk zieht bei ATN von selbst DATA, das DOS
-antwortet aber noch nicht – LISTEN wartet dann ohne Zeitgrenze. `bus_probe` sendet
-deshalb LISTEN, die Sekundäradresse 15 und UNLISTEN selbst (`ser_cmd`, Ablauf wie im
-KERNAL, jede Wartestelle mit Zeitgrenze), ohne Datenbyte. Danach hält nur das
-angesprochene Gerät DATA gezogen; ein zweites Laufwerk am Bus stört die Abfrage deshalb
-nicht. Die Sekundäradresse ist nötig: Ohne gültigen Kanal gibt das DOS nach LISTEN sofort
-wieder auf (`listen` → `idle`) und lässt DATA los – nach einem Neustart also immer. Die
-Buszugriffe liegen wie beim KERNAL (gleich nach ATN und zweimal nach der Wartezeit):
-Nachgebildete Geräte in Emulatoren schalten ihren Zustand nur bei Zugriffen weiter. Erst wenn das Laufwerk nach dem Befehl
-einmal nicht geantwortet hat und dann wieder antwortet, holt der KERNAL die Meldung (73).
+**Eigene Busroutinen im ROM-Teil:** Der ganze ROM-Teil spricht das Laufwerk nicht über den
+KERNAL an, sondern über eigene serielle Routinen, in denen jede Wartestelle eine Zeitgrenze
+hat: `sx_send` (LISTEN, Sekundäradresse 15, Bytes mit EOI, UNLISTEN), `sx_status` (TALK,
+Meldung lesen, UNTALK), `sx_mr` (`M-R`) und `bus_probe` (LISTEN, Sekundäradresse 15,
+UNLISTEN ohne Datenbyte: antwortet das Laufwerk?). Gründe, alle auf echter Hardware
+gefunden:
+
+- Der KERNAL wartet ohne Zeitgrenze, wenn ein Laufwerk DATA zieht, aber nicht antwortet –
+  so ein Laufwerk im Neustart (die Schaltung zieht bei ATN von selbst DATA).
+- Der KERNAL hält ein Laufwerk für ein DolphinDOS mit Parallelkabel, sobald nach der
+  Sekundäradresse ein FLAG-Impuls kommt. Den kann am selben Kabel auch ein anderes DOS
+  auslösen (SpeedDos26 in Bank 3); dann wartet der KERNAL auf eine Parallelübertragung,
+  die nie kommt.
+- Nach `n@RNROM` bleibt der Bus `ROM_WAIT` = 8 Sekunden unberührt (Blinken und Neustart):
+  Abfragen während des Umschaltens stören manches DOS. Danach fragt `bus_probe`, bis das
+  Laufwerk antwortet, und `sx_status` muss die Meldung 73 liefern.
+
+Einzelheiten der Busroutinen:
+
+- Nach LISTEN hält nur das angesprochene Gerät DATA gezogen; ein zweites Laufwerk am Bus
+  stört deshalb nicht. Die Sekundäradresse ist nötig: Ohne gültigen Kanal gibt das DOS
+  nach LISTEN sofort wieder auf (`listen` → `idle`) und lässt DATA los – nach einem
+  Neustart also immer.
+- Bitzeiten beim Senden wie im KERNAL (CLK gezogen etwa 70, frei etwa 30 Mikrosekunden),
+  nicht langsamer: JiffyDOS-Laufwerke werten eine Pause vor dem letzten Bit als Kennung
+  eines JiffyDOS-Rechners.
+- Beim Empfangen wird DATA aus demselben entprellten Lesezugriff genommen, der CLK frei
+  zeigt (wie ACPTR im KERNAL). Ein späterer zweiter Zugriff kommt nach einer Badline zu
+  spät und liest ein falsches Bit.
+- Die Buszugriffe liegen wie beim KERNAL (gleich nach ATN und zweimal nach der Wartezeit):
+  Nachgebildete Geräte in Emulatoren schalten ihren Zustand nur bei Zugriffen weiter.
+
+Scheitert ein Bankwechsel auch im dritten Versuch, steht hinter `FAIL` der Grund:
+`NO ANSWER` (Laufwerk antwortet schon vor dem Befehl nicht), `NO RESTART` (nach dem
+Umschalten keine Antwort), `BUS ERROR` (Übertragung abgebrochen), `MSG nn` (andere
+Meldung als 73, also kein Neustart) oder `CHANGED` (Inhalt anders als beim ersten
+Besuch). Vor jedem Test und nach dem ROM-Teil prüft `bus_probe`, ob das Laufwerk
+antwortet; sonst `DRIVE DOES NOT ANSWER` statt eines KERNAL-Aufrufs, der hängen würde.
+
+Die Tabellen `st`, `fsz` und der Befehlspuffer `cbuf` liegen im Kassettenpuffer
+(`$033C`-`$03FB`), damit das Programm unter dem Dateipuffer Platz hat.
 
 **Sprünge:** Der Aufruf der Tests und Schritte geht über `callvec` im Segment DATA (`JMP`
 mit eingesetztem Ziel), nicht über `JMP (vec)`: der springt beim 6502 falsch, wenn der
