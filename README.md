@@ -109,6 +109,12 @@ The project consists of eight parts:
 - Cassette and kernal RS-232 are removed. Not everything of the C64 kernal fits into the 8 KB; the differences are listed in the notes.
 - Technical details: [docs/en/vic20-kernal.md](docs/en/vic20-kernal.md).
 
+<p align="center">
+<img src="assets/vic_01_startbild.png" alt="Power-on screen of the VIC-20 kernal DolphinDos26" width="400">
+<img src="assets/vic_02_status.png" alt="VIC-20: @ shows the message of the drive" width="400">
+</p>
+<p align="center"><em>VIC-20 with the DolphinDos26 kernal: power-on screen and the message of the drive with <code>@</code></em></p>
+
 ### C1571DolphinDos26 (1571 Multi-Speeder V3, C128DCR)
 
 - DolphinDos26 for the internal 1571 of the C128DCR: parallel transfer, track cache, `CDR`/`CDW`, the RAM disk `CDM` and the MS-Addon-API as on the 1541, in C128 and in C64 mode.
@@ -356,6 +362,12 @@ Das Projekt besteht aus acht Teilen:
 - Das Parallelkabel nutzt die VIA 1 am Userport: Daten an denselben Pins wie am C64, die Quittungsleitung an Pin M statt Pin 8.
 - Kassette und Kernal-RS-232 sind entfernt. Nicht alles aus dem C64-Kernal passt in die 8 KB; die Unterschiede stehen in den Notizen.
 - Technische Einzelheiten: [docs/de/vic20-kernal.md](docs/de/vic20-kernal.md).
+
+<p align="center">
+<img src="assets/vic_01_startbild.png" alt="Einschaltbild des VIC-20-Kernals DolphinDos26" width="400">
+<img src="assets/vic_02_status.png" alt="VIC-20: @ zeigt die Meldung des Laufwerks" width="400">
+</p>
+<p align="center"><em>VIC-20 mit dem DolphinDos26-Kernal: Einschaltbild und die Meldung des Laufwerks mit <code>@</code></em></p>
 
 ### C1571DolphinDos26 (1571 Multi-Speeder V3, C128DCR)
 
