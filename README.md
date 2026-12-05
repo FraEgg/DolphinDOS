@@ -153,8 +153,8 @@ RUN
 | Tool | Build | Purpose |
 |---|---|---|
 | `MS-DIAG` | 31 | Diagnostics for the Multi-Speeder: memory test of the 512 KB SRAM (64 banks, 4 patterns), parallel test (PIA or VIA1, all eight data lines), Multi-Speeder test (MS-Addon-API, switching of the ROM banks 1 to 8, CDR/CDW and RAM disk with a test disk, with speed measurement) and burn-in with 1 to 99 runs |
-| `MS-FASTCOPY` | 46 | Disk copy through the 512 KB RAM or a REU (`TRANSFER: FAST` with its own fast drive code), 35/40/auto tracks, verify on/off, `ON ERROR: STOP/SKIP` (skip faulty tracks and count them), several copies, directory view, D64 file import and export; on the 1571 also double-sided disks and D71 files |
-| `MS-NIBCOPY` | 52 (BETA) | Nibble copier after the model of nibtools: reads and writes tracks bit by bit (syncs, gaps, tracks 36 to 42, half tracks, weak bits), storage in the Multi-Speeder RAM or a REU, G64 import and export; on the 1571 with index hole (same track position as the original), on the C128 at 2 MHz |
+| `MS-FASTCOPY` | 56 | Disk copy through the 512 KB RAM or a REU (`TRANSFER: FAST` with its own fast drive code), 35/40/auto tracks, verify on/off, `ON ERROR: STOP/SKIP` (skip faulty tracks and count them), several copies, directory view, D64 file import and export with drive list and file browser (SD2IEC subdirectories); on the 1571 also double-sided disks and D71 files |
+| `MS-NIBCOPY` | 54 (BETA) | Nibble copier after the model of nibtools: reads and writes tracks bit by bit (syncs, gaps, tracks 36 to 42, half tracks, weak bits), storage in the Multi-Speeder RAM or a REU, G64 import and export with drive list and file browser; on the 1571 with index hole (same track position as the original), on the C128 at 2 MHz |
 | `MS-RS232` | 3 | RS-232 driver in RAM at $9800 to $9FFF, because the kernal has no RS-232 routines |
 | `MS-15SECCOPY` | 19 | New version of 15 Seconds Copy by Mike Pall: copies normally formatted disks as raw GCR over the parallel cable |
 
@@ -406,8 +406,8 @@ RUN
 | Tool | Build | Zweck |
 |---|---|---|
 | `MS-DIAG` | 31 | Diagnose für den Multi-Speeder: Speichertest der 512 KB SRAM (64 Bänke, 4 Muster), Paralleltest (PIA oder VIA1, alle acht Datenleitungen), Multi-Speeder-Test (MS-Addon-API, Umschalten der ROM-Bänke 1 bis 8, CDR/CDW und RAM-Disk mit einer Testdiskette, mit Geschwindigkeitsmessung) und Burn-In mit 1 bis 99 Durchläufen |
-| `MS-FASTCOPY` | 46 | Diskettenkopie über das 512-KB-RAM oder eine REU (`TRANSFER: FAST` mit eigenem schnellen Laufwerkscode), 35/40/AUTO Spuren, Verify an/aus, `ON ERROR: STOP/SKIP` (fehlerhafte Spuren überspringen und zählen), mehrere Kopien, Directory-Anzeige, D64-Import und -Export; an der 1571 auch doppelseitige Disketten und D71-Dateien |
-| `MS-NIBCOPY` | 52 (BETA) | Nibble-Kopierer nach dem Vorbild der nibtools: Spuren bitgenau lesen und schreiben (Syncs, Lücken, Spur 36 bis 42, Halbspuren, Weak Bits), Ablage im Multi-Speeder-RAM oder in einer REU, G64-Import und -Export; an der 1571 mit Indexloch (gleiche Spurlage wie das Original), am C128 mit 2 MHz |
+| `MS-FASTCOPY` | 56 | Diskettenkopie über das 512-KB-RAM oder eine REU (`TRANSFER: FAST` mit eigenem schnellen Laufwerkscode), 35/40/AUTO Spuren, Verify an/aus, `ON ERROR: STOP/SKIP` (fehlerhafte Spuren überspringen und zählen), mehrere Kopien, Directory-Anzeige, D64-Import und -Export mit Laufwerksliste und Dateibrowser (SD2IEC-Unterverzeichnisse); an der 1571 auch doppelseitige Disketten und D71-Dateien |
+| `MS-NIBCOPY` | 54 (BETA) | Nibble-Kopierer nach dem Vorbild der nibtools: Spuren bitgenau lesen und schreiben (Syncs, Lücken, Spur 36 bis 42, Halbspuren, Weak Bits), Ablage im Multi-Speeder-RAM oder in einer REU, G64-Import und -Export mit Laufwerksliste und Dateibrowser; an der 1571 mit Indexloch (gleiche Spurlage wie das Original), am C128 mit 2 MHz |
 | `MS-RS232` | 3 | RS-232-Treiber im RAM bei $9800 bis $9FFF, weil der Kernal keine RS-232-Routinen hat |
 | `MS-15SECCOPY` | 19 | Neue Fassung von 15 Seconds Copy von Mike Pall: kopiert normal formatierte Disketten als rohes GCR über das Parallelkabel |
 
