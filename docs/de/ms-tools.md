@@ -44,6 +44,29 @@ Routinen: `ui_init`, `ui_exit`, `ui_puts` (Text bei `ui_row`/`ui_col` in
 `ui_color`, `ui_rev`), `ui_clrrow`, `ui_help`, `ui_menu` (`ui_mtab`,
 `ui_mcnt`, `ui_msel`), `ui_getkey`.
 
+### Laufwerksliste und Dateibrowser
+
+MS-FASTCOPY und MS-NIBCOPY wählen bei IMPORT/EXPORT Laufwerk und Datei mit
+`include/filebrowser.inc` (gemeinsam; Konzept angelehnt an den CBM-FileBrowser,
+Code eigen):
+
+- Laufwerksliste: alle Geräte 8-30 am seriellen Bus (LISTEN + UNLISTEN, ST
+  Bit 7 = fehlt; ein Treffer muss sich viermal im Abstand von 1/60 s
+  bestätigen, sonst erscheinen Phantom-Laufwerke). Das Laufwerk mit dem
+  MS-RAM steht als `MS-RAM (BUSY)` darin und ist nicht wählbar. CRSR
+  hoch/runter, RETURN, `←` bricht ab.
+- Dateibrowser: Directory des Laufwerks (`dir_read` legt mit `dfb` Einträge
+  statt Bildschirmzeilen ab; `.` und `..` werden ausgeblendet). RETURN auf
+  `DIR` sendet `CD:name`, DEL bzw. `← PARENT DIRECTORY` `CD:..` (bei Fehler
+  `CD:←`), `// ROOT DIRECTORY` `CD//`; `←` zurück zur Laufwerksliste,
+  RUN/STOP Abbruch. Import: RETURN auf einer passenden Abbilddatei (grün;
+  FASTCOPY `.D64`, an der 1571 auch `.D71`, NIBCOPY `.G64`). Export:
+  `> EXPORT TO THIS DIRECTORY` (vorausgewählt), dann `FILE NAME:`; eine
+  gewählte vorhandene Datei liefert den Namen und wird ersetzt.
+- Einsprünge des Tools: `fb_setup` (Titel, `fbimp`, `fb_rdev`, `fb_kmask`),
+  `fb_redraw`, `fb_take`. FASTCOPY legt den Puffer in `gcrbuf`, NIBCOPY
+  führt den Browser in CODE2 bei $A000-$BFFF aus.
+
 ## Aufbau
 
 | Datei | Inhalt |
@@ -63,6 +86,8 @@ Routinen: `ui_init`, `ui_exit`, `ui_puts` (Text bei `ui_row`/`ui_col` in
 | `tests/test_fastcopy.py [on/off] [40] [side2]` | MS-FASTCOPY: lesen und zwei Kopien, Ziel-D64 byte-gleich zur Quelle |
 | `tests/test_fastcopy_reu.py [fall]` | MS-FASTCOPY mit REU: VIA1/PIA-Erkennung, Kopien byte-gleich, 40 Spuren, Formatieren, Schreibschutz, ohne REU/Parallel |
 | `tests/test_fastcopy_d64.py [fall]` | MS-FASTCOPY: IMPORT/EXPORT D64 FILE mit MS-RAM und REU, 35/40 Spuren, Datei = Diskette, ungültige Dateien |
+| `tests/test_fastcopy_fb.py` | MS-FASTCOPY: Laufwerksliste und Dateibrowser bei IMPORT/EXPORT (Unterverzeichnisse, DEL/Pfeil links, Datei ersetzen) |
+| `tests/test_fastcopy_fblist.py [anzahl]` | MS-FASTCOPY: Laufwerksliste wiederholt öffnen (keine Phantom-Laufwerke) |
 | `tests/test_fastcopy_fast.py [fall]` | MS-FASTCOPY `TRANSFER: FAST`: VIA1, PIA, DD2, 40 Spuren, unformatiert, Schreibschutz |
 | `tests/test_fastcopy_led.py` | MS-FASTCOPY: rote LED beim Lesen/Schreiben, DIRECTORY mit Blättern, fehlendes Laufwerk |
 | `tests/test_nibcopy.py` | MS-NIBCOPY: Lesen/Schreiben über MS-RAM und REU, Ziel bitweise = Quelle, TRACK INFO, Presets (20 Prüfungen) |
@@ -71,7 +96,8 @@ Routinen: `ui_init`, `ui_exit`, `ui_puts` (Text bei `ui_row`/`ui_col` in
 | `tests/test_nibcopy_index.py [1571\|cr\|1541] [off]` | MS-NIBCOPY: Kopie mit Indexloch (1571, 1571CR im C128DCR), gleiche Lage jeder Spur zum Loch; 1541: passender Payload ohne Index |
 | `tests/test_nibcopy_1571.py [1571\|cr]` | MS-NIBCOPY: Befehle des 1571-Payloads (INDEX, READ/WRITE ab Index) direkt |
 | `tests/test_nibcopy_dir.py` | MS-NIBCOPY: DIRECTORY, END TRACK nach dem Import, Spuren im MS-RAM überstehen das Directory |
-| `tests/test_nibcopy_names.py [Füllbyte ...]` | MS-NIBCOPY: Vorschlag und Eingabe von Laufwerk und Dateiname bei vorbelegtem RAM |
+| `tests/test_nibcopy_names.py [Füllbyte ...]` | MS-NIBCOPY: Vorschlag von Laufwerk und Dateiname, Eingabe, Browser bei vorbelegtem RAM |
+| `tests/test_nibcopy_fb.py` | MS-NIBCOPY: Laufwerksliste und Dateibrowser bei IMPORT/EXPORT G64 (D64 abgewiesen, Datei ersetzen) |
 | `tests/test_led.py` | MS-NIBCOPY: rote LED beim Lesen an, danach aus |
 | `tests/test_export.py [name\|test] [reu]` | MS-NIBCOPY: EXPORT G64 FILE auf Laufwerk 9 (Verzeichnis), Datei = Quelle, bei Spielen aus `../G64` Start der exportierten Datei |
 | `tests/test_protected.py` u. a. | MS-NIBCOPY mit G64-Images mit Kopierschutz (Ordner `../G64`), Profiling (`profile_*.py`) |
@@ -275,9 +301,10 @@ Einstellung bzw. springt von rechts nach links.
   jedem Schreiben fragt `ANOTHER COPY?` – so entstehen beliebig viele Kopien aus
   einer Lesung
 - `EXPORT D64 FILE` / `IMPORT D64 FILE`: Inhalt des Speichers als D64-Datei auf
-  ein Laufwerk schreiben bzw. von dort laden, typischerweise ein SD2IEC. Dialoge
-  wie bei MS-NIBCOPY (`EXPORT TO DRIVE: 09`, `FILE NAME:`, `.D64` wird
-  angehängt, eine vorhandene Datei wird beim Export ersetzt). Import: 35 oder 40
+  ein Laufwerk schreiben bzw. von dort laden, typischerweise ein SD2IEC. Laufwerk
+  und Datei werden in Laufwerksliste und Dateibrowser gewählt (siehe unten
+  "Laufwerksliste und Dateibrowser"; `.D64` wird angehängt, eine vorhandene
+  Datei wird beim Export ohne Rückfrage ersetzt). Import: 35 oder 40
   Spuren, auch mit Fehlertabelle (wird ignoriert), andere Größen melden
   `NOT A VALID D64 FILE`. Bei `MS-RAM` kann dessen Laufwerk nicht Ziel oder Quelle
   sein; das Schreiben ins MS-RAM braucht keine neue API (Sektor per `#0` nach
@@ -411,17 +438,17 @@ ebenfalls über ein Parallelkabel, 8 KB je Spur.
 - Schreiben: Schreibschutz, Drehzahl und Kapazität je Dichte messen, dann
   Spur für Spur mit Verify (bis zu 3 Versuche)
 - EXPORT G64 FILE: den Speicher (MS-RAM oder REU) als G64-Datei auf ein
-  anderes Laufwerk schreiben, z. B. ein SD2IEC. Abfrage `EXPORT TO DRIVE:`
-  (CRSR links/rechts 8-11, RETURN; das Gerät wird geprüft; bei MS-RAM ist
-  das Lese-Laufwerk gesperrt, weil es die Daten liefert) und
-  `FILE NAME:` (bis 12 Zeichen, `.G64` wird angehängt, gleichnamige Datei
-  wird ersetzt). Je Halbspur wie beim Schreiben ausgerichtet, Syncs
+  anderes Laufwerk schreiben, z. B. ein SD2IEC. Laufwerksliste und
+  Dateibrowser wie bei MS-FASTCOPY (bei MS-RAM ist das Lese-Laufwerk
+  gesperrt, weil es die Daten liefert), dann `FILE NAME:` (bis 12 Zeichen,
+  `.G64` wird angehängt, gleichnamige Datei wird ohne Rückfrage ersetzt). Je Halbspur wie beim Schreiben ausgerichtet, Syncs
   verlängert; Spurlänge = Kapazität der Dichte bei 300 U/min (längere
   Spuren: ihre Länge), Weak Bits als `$00`; G64 mit 84 Plätzen zu 7928
   Bytes (etwa 300 KB). Bei MS-RAM öffnet das Tool je Spur kurz eine
   Payload-Sitzung, damit der serielle Bus für das Ziel frei ist.
-- IMPORT G64 FILE: G64-Datei von einem Laufwerk (`IMPORT FROM DRIVE:`,
-  `FILE NAME:`) in den Speicher laden, danach WRITE DISK. Je Halbspur:
+- IMPORT G64 FILE: G64-Datei von einem Laufwerk (Laufwerksliste, im
+  Dateibrowser die .G64-Datei wählen; D64-Dateien werden abgewiesen) in den
+  Speicher laden, danach WRITE DISK. Je Halbspur:
   Daten nach TBUF, bis 8192 Bytes wiederholt, Killer/ohne Sync erkennen,
   auswerten wie eine Lesung; passt die gefundene Länge nicht zur Datei,
   gilt die Spur ab ihrem Anfang. Die Bytes werden unverändert geschrieben

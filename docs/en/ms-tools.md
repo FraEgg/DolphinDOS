@@ -44,6 +44,28 @@ Routines: `ui_init`, `ui_exit`, `ui_puts` (text at `ui_row`/`ui_col` in
 `ui_color`, `ui_rev`), `ui_clrrow`, `ui_help`, `ui_menu` (`ui_mtab`,
 `ui_mcnt`, `ui_msel`), `ui_getkey`.
 
+### Drive list and file browser
+
+MS-FASTCOPY and MS-NIBCOPY choose drive and file for IMPORT/EXPORT with
+`include/filebrowser.inc` (shared; concept modelled on the CBM-FileBrowser,
+own code):
+
+- Drive list: all devices 8-30 on the serial bus (LISTEN + UNLISTEN, ST
+  bit 7 = absent; a hit must be confirmed four times 1/60 s apart, otherwise
+  phantom drives appear). The drive holding the MS-RAM is listed as
+  `MS-RAM (BUSY)` and cannot be selected. CRSR up/down, RETURN, `←` cancels.
+- File browser: directory of the drive (`dir_read` stores entries instead of
+  screen lines when `dfb` is set; `.` and `..` are hidden). RETURN on `DIR`
+  sends `CD:name`, DEL or `← PARENT DIRECTORY` `CD:..` (on error `CD:←`),
+  `// ROOT DIRECTORY` `CD//`; `←` back to the drive list, RUN/STOP cancels.
+  Import: RETURN on a matching image file (green; FASTCOPY `.D64`, on the 1571
+  also `.D71`, NIBCOPY `.G64`). Export: `> EXPORT TO THIS DIRECTORY`
+  (preselected), then `FILE NAME:`; a selected existing file supplies the name
+  and is replaced.
+- Entry points of the tool: `fb_setup` (title, `fbimp`, `fb_rdev`,
+  `fb_kmask`), `fb_redraw`, `fb_take`. FASTCOPY puts the buffer in `gcrbuf`,
+  NIBCOPY runs the browser in CODE2 at $A000-$BFFF.
+
 ## Structure
 
 | File | Contents |
@@ -276,9 +298,10 @@ jumps from right to left.
   each write, `ANOTHER COPY?` asks – this produces any number of copies from
   one read
 - `EXPORT D64 FILE` / `IMPORT D64 FILE`: write the contents of the memory as a D64
-  file to a drive or load it from there, typically an SD2IEC. Dialogs as in
-  MS-NIBCOPY (`EXPORT TO DRIVE: 09`, `FILE NAME:`, `.D64` is appended, an
-  existing file is replaced on export). Import: 35 or 40 tracks, also with an
+  file to a drive or load it from there, typically an SD2IEC. Drive and file
+  are chosen in the drive list and file browser (see "Drive list and file
+  browser" above; `.D64` is appended, an existing file is replaced on export
+  without asking). Import: 35 or 40 tracks, also with an
   error table (ignored), other sizes report `NOT A VALID D64 FILE`. With `MS-RAM`,
   its drive cannot be target or source; writing into the MS-RAM needs no new API
   (sector via `#0` to `$0300`, code in the `M-E` command copies it into the bank)
@@ -411,17 +434,17 @@ cable, 8 KB per track.
 - Writing: measure write protection, rotation speed and capacity per density, then
   track by track with verify (up to 3 attempts)
 - EXPORT G64 FILE: write the storage (MS-RAM or REU) as a G64 file to a
-  different drive, e.g. an SD2IEC. Prompts `EXPORT TO DRIVE:`
-  (CRSR left/right 8-11, RETURN; the device is checked; with MS-RAM,
-  the read drive is locked because it supplies the data) and
-  `FILE NAME:` (up to 12 characters, `.G64` is appended, a file of the same name
-  is replaced). Each half track aligned as when writing, syncs
+  different drive, e.g. an SD2IEC. Drive list and file browser as in
+  MS-FASTCOPY (with MS-RAM, the read drive is locked because it supplies the
+  data), then `FILE NAME:` (up to 12 characters, `.G64` is appended, a file of
+  the same name is replaced without asking). Each half track aligned as when writing, syncs
   lengthened; track length = capacity of the density at 300 rpm (longer
   tracks: their length), weak bits as `$00`; G64 with 84 slots of 7928
   bytes (about 300 KB). With MS-RAM, the tool briefly opens a
   payload session per track so that the serial bus is free for the target.
-- IMPORT G64 FILE: load a G64 file from a drive (`IMPORT FROM DRIVE:`,
-  `FILE NAME:`) into the storage, then WRITE DISK. Per half track:
+- IMPORT G64 FILE: load a G64 file from a drive (drive list, select the .G64
+  file in the file browser; D64 files are refused) into the storage, then
+  WRITE DISK. Per half track:
   data to TBUF, repeated up to 8192 bytes, detect killer tracks/tracks without sync,
   evaluate like a read; if the length found does not match the file,
   the track applies from its start. The bytes are written unchanged
