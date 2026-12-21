@@ -92,6 +92,7 @@ Code eigen):
 | `tests/test_fastcopy_led.py` | MS-FASTCOPY: rote LED beim Lesen/Schreiben, DIRECTORY mit Blättern, fehlendes Laufwerk |
 | `tests/test_nibcopy.py` | MS-NIBCOPY: Lesen/Schreiben über MS-RAM und REU, Ziel bitweise = Quelle, TRACK INFO, Presets (20 Prüfungen) |
 | `tests/test_rs232.py` | MS-RS232: LIST-Kopf, Installieren, Senden/Empfangen über die RS-232-Emulation von VICE (TCP-Testserver), Floppyzugriff bei offener RS-232-Datei, Aushängen, Wiedereinhängen (8 Prüfungen) |
+| `tests/test_stress.py` | MS-STRESS: Hauptbild, ein Durchlauf ohne Fehler, ein im Puffer verfälschtes Byte wird gezählt und angezeigt, die Diskette im Laufwerk bleibt unverändert |
 | `tests/test_import.py [name\|test] [reu]` | MS-NIBCOPY: IMPORT G64 FILE von Laufwerk 9, WRITE DISK, Ziel = G64-Datei, bei Spielen Start der Kopie |
 | `tests/test_nibcopy_index.py [1571\|cr\|1541] [off]` | MS-NIBCOPY: Kopie mit Indexloch (1571, 1571CR im C128DCR), gleiche Lage jeder Spur zum Loch; 1541: passender Payload ohne Index |
 | `tests/test_nibcopy_1571.py [1571\|cr]` | MS-NIBCOPY: Befehle des 1571-Payloads (INDEX, READ/WRITE ab Index) direkt |
@@ -132,6 +133,7 @@ Testfall in `tests/test_tools.py` ergänzen.
 | `MS-FASTCOPY` | Diskettenkopie über das 512-KB-RAM (Datenkopie wie CDR/CDW), 35/40/AUTO Spuren, Verify an/aus, CDR1/CDR2 und CDW1/CDW2, mehrere Kopien |
 | `MS-NIBCOPY` (BETA) | Nibble-Kopierer nach dem Vorbild der nibtools: Spuren bitgenau lesen und schreiben (Syncs, Lücken, Spur 36–42, Halbspuren, Weak Bits), Ablage im Multi-Speeder-RAM oder in der REU; läuft auch mit DolphinDos26UL (C64U), dann nur mit REU |
 | `MS-RS232` | RS-232-Treiber für Gerät 2 am User-Port (der DolphinDos26-Kernal hat keine RS-232-Routinen): Routinen des Original-Kernals im RAM bei $9800-$9FFF, OPEN 2,2,… wie beim Original-C64 |
+| `MS-STRESS` | Dauertest der beiden RAM-Disks (`@CDM1`, `@CDM2`) und der Datenübertragung: schreibt Zufallsdaten mit SAVE, liest sie mit LOAD zurück und vergleicht Byte für Byte; zählt falsche Bytes und zeigt die gekippten Datenbits |
 
 ### MS-DIAG
 
@@ -507,3 +509,52 @@ sind im Kernal nur 167). MS-RS232 bringt sie als RAM-Treiber zurück:
 - RS-232 und das Dolphin-Parallelkabel teilen sich den User-Port; der
   Treiber prüft beim Einhängen, ob die NMI-Behandlung des Kernals bei
   `$FE56`/`$FEB6` liegt (Original-Kernal und DolphinDos26)
+
+### MS-STRESS
+
+Dauertest für die beiden RAM-Disks des Multi-Speeders und für die
+Datenübertragung zwischen Rechner und Laufwerk. Das Programm benutzt LOAD und
+SAVE des Kernals, also denselben Weg wie jedes andere Programm: Mit dem
+DolphinDos26-Kernal und Parallelkabel laufen alle Daten über den
+Parallelport. Die Kopfzeile zeigt, ob die Verbindung parallel arbeitet
+(`MULTI-SPEEDER, PARALLEL`) oder nur seriell.
+
+**Die Diskette im Laufwerk wird nicht angefasst, der Inhalt beider RAM-Disks
+wird überschrieben.** Vor dem Start fragt das Programm nach.
+
+Ein Durchlauf:
+
+1. RAM-Disk 1 wählen (`@CDM1`), formatieren (`N:`), zehn Dateien mit
+   Zufallsdaten schreiben, alle zurücklesen und Byte für Byte vergleichen.
+2. Dasselbe mit RAM-Disk 2 (`@CDM2`) und anderen Daten.
+3. Beide RAM-Disks noch einmal lesen und vergleichen. Das zeigt, ob das
+   Beschreiben der einen RAM-Disk die andere verändert hat.
+
+Die zehn Dateien füllen die RAM-Disk fast ganz (650 von 664 Blöcken): vier
+Dateien zu 150 Blöcken und sechs kleine mit Längen an den Blockgrenzen (1,
+254, 255, 508, 2002 und 9002 Bytes). Die Daten hängen von Durchlauf, RAM-Disk
+und Datei ab, alte Daten fallen deshalb als Fehler auf. Je Durchlauf werden
+321 KB geschrieben und 642 KB gelesen und verglichen.
+
+Ein Fehler beendet den Test nicht; nur wenn `@CDM` oder das Formatieren
+scheitern, bricht er ab. Gezählt werden:
+
+| Zeile | Bedeutung |
+|---|---|
+| `WRITTEN (KB)`, `VERIFIED (KB)` | geschriebene und geprüfte Datenmenge |
+| `WRONG BYTES` | Bytes, die anders zurückkamen als geschrieben |
+| `FILES WITH WRONG BYTES` | Dateien mit mindestens einem falschen Byte |
+| `LOAD ERRORS` | Fehler von LOAD, auch falsche Dateilänge |
+| `SAVE ERRORS` | Fehler von SAVE |
+| `DRIVE ERROR MESSAGES` | Fehlermeldungen des Laufwerks nach LOAD oder SAVE |
+| `WRONG BITS (7-0)` | welche Datenbits in den falschen Bytes gekippt sind |
+| `LAST ERROR` | der letzte Fehler, bei Datenfehlern mit Datei, Stelle, Soll- und Istwert |
+
+Steht in `WRONG BITS` immer dasselbe Bit, liegt der Fehler an einer einzelnen
+Datenleitung (Kabel, Stecker, Portbaustein). Ob ein falsches Byte bei der
+Übertragung oder im RAM entstanden ist, lässt sich an einem einzelnen Fehler
+nicht ablesen.
+
+Einstellungen: `RUNS` 1 bis 99 oder `ENDLESS` (CRSR links/rechts), `DRIVE` 8
+bis 11. RUN/STOP bricht ab. Am Ende schaltet das Programm auf die Diskette
+zurück (`@CDM0`). Das Programm braucht einen Multi-Speeder mit DolphinDos26.

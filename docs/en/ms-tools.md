@@ -89,6 +89,7 @@ own code):
 | `tests/test_fastcopy_led.py` | MS-FASTCOPY: red LED while reading/writing, DIRECTORY with paging, missing drive |
 | `tests/test_nibcopy.py` | MS-NIBCOPY: read/write via MS-RAM and REU, target bit-identical to source, TRACK INFO, presets (20 checks) |
 | `tests/test_rs232.py` | MS-RS232: LIST header, install, send/receive via VICE's RS-232 emulation (TCP test server), floppy access with an open RS-232 file, unhook, rehook (8 checks) |
+| `tests/test_stress.py` | MS-STRESS: main screen, one run without errors, a byte corrupted in the buffer is counted and displayed, the disk in the drive stays unchanged |
 | `tests/test_import.py [name\|test] [reu]` | MS-NIBCOPY: IMPORT G64 FILE from drive 9, WRITE DISK, target = G64 file, for games start of the copy |
 | `tests/test_nibcopy_index.py [1571\|cr\|1541] [off]` | MS-NIBCOPY: copy with index hole (1571, 1571CR in the C128DCR), same position of every track relative to the hole; 1541: matching payload without index |
 | `tests/test_nibcopy_1571.py [1571\|cr]` | MS-NIBCOPY: commands of the 1571 payload (INDEX, READ/WRITE from the index) directly |
@@ -128,6 +129,7 @@ add a test case in `tests/test_tools.py`.
 | `MS-FASTCOPY` | disk copy via the 512 KB RAM (data copy like CDR/CDW), 35/40/AUTO tracks, verify on/off, CDR1/CDR2 and CDW1/CDW2, multiple copies |
 | `MS-NIBCOPY` (BETA) | nibble copier modeled on nibtools: read and write tracks with bit accuracy (syncs, gaps, tracks 36–42, half tracks, weak bits), storage in Multi-Speeder RAM or in the REU; also runs with DolphinDos26UL (C64U), then only with REU |
 | `MS-RS232` | RS-232 driver for device 2 on the user port (the DolphinDos26 kernal has no RS-232 routines): routines of the original kernal in RAM at $9800-$9FFF, OPEN 2,2,… as on the original C64 |
+| `MS-STRESS` | Endurance test of the two RAM disks (`@CDM1`, `@CDM2`) and of the data transfer: writes random data with SAVE, reads them back with LOAD and compares byte by byte; counts wrong bytes and shows the flipped data bits |
 
 ### MS-DIAG
 
@@ -503,3 +505,51 @@ parallel LOAD/SAVE and JiffyDOS (together around 1000 bytes, only
 - RS-232 and the Dolphin parallel cable share the user port; on hooking in, the
   driver checks whether the kernal's NMI handling is at
   `$FE56`/`$FEB6` (original kernal and DolphinDos26)
+
+### MS-STRESS
+
+Endurance test for the two RAM disks of the Multi-Speeder and for the data
+transfer between computer and drive. The program uses the kernal's LOAD and
+SAVE, the same way every other program does: with the DolphinDos26 kernal and
+the parallel cable all data go over the parallel port. The header line shows
+whether the connection works in parallel (`MULTI-SPEEDER, PARALLEL`) or
+serially only.
+
+**The disk in the drive is not touched, the contents of both RAM disks are
+overwritten.** The program asks before it starts.
+
+One run:
+
+1. Select RAM disk 1 (`@CDM1`), format it (`N:`), write ten files of random
+   data, read them all back and compare byte by byte.
+2. The same with RAM disk 2 (`@CDM2`) and different data.
+3. Read and compare both RAM disks once more. This shows whether writing one
+   RAM disk has changed the other.
+
+The ten files fill the RAM disk almost completely (650 of 664 blocks): four
+files of 150 blocks and six small ones with lengths at the block boundaries
+(1, 254, 255, 508, 2002 and 9002 bytes). The data depend on run, RAM disk and
+file, so stale data show up as errors. Each run writes 321 KB and reads and
+compares 642 KB.
+
+An error does not end the test; it stops only if `@CDM` or formatting fails.
+The program counts:
+
+| Line | Meaning |
+|---|---|
+| `WRITTEN (KB)`, `VERIFIED (KB)` | amount of data written and verified |
+| `WRONG BYTES` | bytes that came back different from what was written |
+| `FILES WITH WRONG BYTES` | files with at least one wrong byte |
+| `LOAD ERRORS` | errors from LOAD, including a wrong file length |
+| `SAVE ERRORS` | errors from SAVE |
+| `DRIVE ERROR MESSAGES` | error messages of the drive after LOAD or SAVE |
+| `WRONG BITS (7-0)` | which data bits have flipped in the wrong bytes |
+| `LAST ERROR` | the last error, for data errors with file, position, expected and actual value |
+
+If `WRONG BITS` always shows the same bit, the fault lies in a single data
+line (cable, connector, port chip). Whether a wrong byte arose during transfer
+or in the RAM cannot be told from a single error.
+
+Settings: `RUNS` 1 to 99 or `ENDLESS` (CRSR left/right), `DRIVE` 8 to 11.
+RUN/STOP aborts. At the end the program switches back to the disk (`@CDM0`).
+The program needs a Multi-Speeder with DolphinDos26.
