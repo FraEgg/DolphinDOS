@@ -16,11 +16,16 @@ extended for double-sided disks.
 
 | Command | EPROM offset | Contents |
 |---|---|---|
-| `1@RNROM` | `$00000` | CBM DOS V3.1 1571CR (318047-01) |
-| `2@RNROM` | `$10000` | CBM DOS V3.0 1571 |
+| `1@RNROM`, `2@RNROM` | `$00000`, `$10000` | Commodore DOS 1571CR (318047-01) |
 | `3@RNROM` | `$20000` | DolphinDOS 3 1571 (original) |
 | `4@RNROM` | `$30000` | **C1571DolphinDos26** (previously DolphinDos25 1571) |
-| `5@RNROM` … `8@RNROM` | `$40000` … `$70000` | JiffyDOS 6.0 1571 |
+| `5@RNROM`, `6@RNROM` | `$40000`, `$50000` | SpeedDos26 for the 1571 (`C1571CRSpeedDOS26.bin`) |
+| `7@RNROM`, `8@RNROM` | `$60000`, `$70000` | Commodore DOS 1571CR (318047-01) |
+
+This is the layout of the template `C1571_C128DCR_29F040.BIN`. The template for the
+external 1571, `C1571_29F040.BIN`, has the same structure and holds the Commodore
+DOS of the 1571 (310654-05) instead of the 1571CR DOS. JiffyDOS is not part of any
+template; bank 7 is the recommended place for your own licensed JiffyDOS ROM.
 
 Drive memory (address decoder ATF16V8 "V3_0PIA_1571", the same for all banks,
 EPROM offset = CPU address):
