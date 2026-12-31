@@ -77,6 +77,8 @@ The project consists of eight parts:
 - Read whole disks (35 or 40 tracks) into the drive RAM and write them to any number of target disks without transferring data to the C64 (`CDR`/`CDW`).
 - A RAM disk: drive 8 works directly from memory (`CDM1`/`CDM2`).
 - Faster read and write routines, faster write-back of the directory track, real error messages instead of blanket errors.
+- `CDW` only writes a RAM side that has been filled before (with `CDR`, MS-FASTCOPY or by formatting the RAM disk); otherwise it reports `74,DRIVE NOT READY` and leaves the disk untouched. A side that has not been filled behaves as a RAM disk like an unformatted disk.
+- Validate and scratch read the directory from the track cache without returning to track 18 after every file; validate is a good 10 % faster.
 - A fixed programming interface for C64 programs (MS-Addon-API).
 
 ### C64DolphinDos26 kernal
@@ -118,6 +120,8 @@ The project consists of eight parts:
 
 - DolphinDos26 for the internal 1571 of the C128DCR: parallel transfer, track cache, `CDR`/`CDW`, the RAM disk `CDM` and the MS-Addon-API as on the 1541, in C128 and in C64 mode.
 - **Double-sided disks:** `CDRD` reads both sides into the two RAM sides, `CDWD` writes them back, `CDMD` turns both RAM sides into one double-sided RAM disk (tracks 1 to 70).
+- `CDW1`, `CDW2` and `CDWD` only write what has been filled before, as on the 1541. A double-sided disk in RAM counts as a whole: `CDWD` and `CDMD` need one, and its back side alone cannot be written with `CDW2`.
+- Validate and scratch read the directory from the track cache, as on the 1541; validate is about 15 % faster.
 - The MS-Addon-API accepts side 3 for a double-sided disk; table and version are unchanged, so the MS-Tools keep working (C128 in C64 mode).
 - Replaces bank 4 of the 1571 Multi-Speeder EPROM, switched with `4@RNROM`; banks 1 to 3 hold the Commodore ROMs and the original DolphinDOS 3, banks 5 to 8 JiffyDOS.
 - Technical details: [docs/en/c1571-firmware.md](docs/en/c1571-firmware.md).
@@ -331,6 +335,8 @@ Das Projekt besteht aus acht Teilen:
 - Ganze Disketten (35 oder 40 Spuren) in das Laufwerks-RAM lesen und auf beliebig viele Zieldisketten schreiben, ohne Datenübertragung zum C64 (`CDR`/`CDW`).
 - Eine RAM-Disk: Laufwerk 8 arbeitet direkt aus dem Speicher (`CDM1`/`CDM2`).
 - Schnellere Lese- und Schreibroutinen, schnelleres Zurückschreiben des Directory-Tracks, echte Fehlermeldungen statt pauschaler Fehler.
+- `CDW` schreibt nur eine RAM-Seite, die vorher gefüllt wurde (mit `CDR`, MS-FASTCOPY oder durch Formatieren der RAM-Disk); sonst meldet es `74,DRIVE NOT READY` und lässt die Diskette unberührt. Eine nicht gefüllte Seite verhält sich als RAM-Disk wie eine unformatierte Diskette.
+- Validate und Scratch lesen das Directory aus dem Track-Cache, ohne nach jeder Datei zur Spur 18 zurückzufahren; das Validate ist gut 10 % schneller.
 - Eine feste Programmierschnittstelle für C64-Programme (MS-Addon-API).
 
 ### Kernal C64DolphinDos26
@@ -372,6 +378,8 @@ Das Projekt besteht aus acht Teilen:
 
 - DolphinDos26 für die interne 1571 des C128DCR: Parallelübertragung, Track-Cache, `CDR`/`CDW`, die RAM-Disk `CDM` und die MS-Addon-API wie bei der 1541, im C128- und im C64-Modus.
 - **Doppelseitige Disketten:** `CDRD` liest beide Seiten in die beiden RAM-Seiten, `CDWD` schreibt sie zurück, `CDMD` macht aus beiden RAM-Seiten eine doppelseitige RAM-Disk (Spur 1 bis 70).
+- `CDW1`, `CDW2` und `CDWD` schreiben nur, was vorher gefüllt wurde, wie bei der 1541. Eine doppelseitige Diskette im RAM gilt als Ganzes: `CDWD` und `CDMD` brauchen eine solche, ihre Rückseite allein lässt sich nicht mit `CDW2` schreiben.
+- Validate und Scratch lesen das Directory aus dem Track-Cache, wie bei der 1541; das Validate ist etwa 15 % schneller.
 - Die MS-Addon-API nimmt Seite 3 für eine doppelseitige Diskette; Tabelle und Version sind unverändert, die MS-Tools laufen weiter (C128 im C64-Modus).
 - Ersetzt Bank 4 des 1571-Multi-Speeder-EPROMs, Umschalten mit `4@RNROM`; die Bänke 1 bis 3 enthalten die Commodore-ROMs und das originale DolphinDOS 3, die Bänke 5 bis 8 JiffyDOS.
 - Technische Einzelheiten: [docs/de/c1571-firmware.md](docs/de/c1571-firmware.md).

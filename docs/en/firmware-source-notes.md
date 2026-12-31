@@ -114,6 +114,16 @@ interpretations are marked with "(vermutlich)" ("presumably").
 - RAM banks: the bank number is written to DDRB (`$5002`) when CRB bit 2 = 0.
   Because of the pull-ups on PB0–5: logical bank n = physical
   bank 63−n. Logical bank 0 is the working RAM of DolphinDOS.
+- CDW lock: `CDW1`/`CDW2` only write a side that has been filled (CDR,
+  API/MS-FASTCOPY or `N:name,id` on the RAM disk); otherwise `74,DRIVE NOT READY`.
+  A side that has not been filled behaves as a RAM disk like an unformatted disk
+  (directory 74, `N:name` without ID 21). The RAM disk completes errors itself
+  instead of running into the retry of the DOS (which would access the disk).
+- Validate/scratch: read jobs for the track in the track cache are served even
+  when the head is on another track (`ms_quecache` in `addon/fast.s`).
+  Validate therefore no longer returns to track 18 after every file
+  (11 → approx. 9.6 s). If the cache cannot deliver the sector, `ms_rdfail` moves
+  the head there and the DOS reads itself. Applies to DD26, DD26DD2 and DD26UL.
 - ROM checksum as in the original (DD26, enabled again): on reset the drive sums
   `$E000-$FFFF` (target `$E0`) and `$C000-$DFFF` (target `$C0`); if one is wrong,
   the drive blinks the error. The adjust bytes `$FEE6` (echksm) and `$C000`
