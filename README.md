@@ -123,7 +123,7 @@ The project consists of eight parts:
 - `CDW1`, `CDW2` and `CDWD` only write what has been filled before, as on the 1541. A double-sided disk in RAM counts as a whole: `CDWD` and `CDMD` need one, and its back side alone cannot be written with `CDW2`.
 - Validate and scratch read the directory from the track cache, as on the 1541; validate is about 15 % faster.
 - The MS-Addon-API accepts side 3 for a double-sided disk; table and version are unchanged, so the MS-Tools keep working (C128 in C64 mode).
-- Replaces bank 4 of the 1571 Multi-Speeder EPROM, switched with `4@RNROM`; banks 1 to 3 hold the Commodore ROMs and the original DolphinDOS 3, banks 5 to 8 JiffyDOS.
+- Replaces bank 4 of the 1571 Multi-Speeder EPROM, switched with `4@RNROM`; in the EPROM templates, banks 1 and 2 hold the Commodore DOS, bank 3 the original DolphinDOS 3, banks 5 and 6 SpeedDos26 and banks 7 and 8 the Commodore DOS again. JiffyDOS is not part of any template; bank 7 is the recommended place for your own licensed JiffyDOS ROM.
 - Technical details: [docs/en/c1571-firmware.md](docs/en/c1571-firmware.md).
 
 #### Clock of the 1571, fast loaders and 1541 floppy code
@@ -381,7 +381,7 @@ Das Projekt besteht aus acht Teilen:
 - `CDW1`, `CDW2` und `CDWD` schreiben nur, was vorher gefüllt wurde, wie bei der 1541. Eine doppelseitige Diskette im RAM gilt als Ganzes: `CDWD` und `CDMD` brauchen eine solche, ihre Rückseite allein lässt sich nicht mit `CDW2` schreiben.
 - Validate und Scratch lesen das Directory aus dem Track-Cache, wie bei der 1541; das Validate ist etwa 15 % schneller.
 - Die MS-Addon-API nimmt Seite 3 für eine doppelseitige Diskette; Tabelle und Version sind unverändert, die MS-Tools laufen weiter (C128 im C64-Modus).
-- Ersetzt Bank 4 des 1571-Multi-Speeder-EPROMs, Umschalten mit `4@RNROM`; die Bänke 1 bis 3 enthalten die Commodore-ROMs und das originale DolphinDOS 3, die Bänke 5 bis 8 JiffyDOS.
+- Ersetzt Bank 4 des 1571-Multi-Speeder-EPROMs, Umschalten mit `4@RNROM`; in den EPROM-Vorlagen enthalten die Bänke 1 und 2 das Commodore-DOS, Bank 3 das originale DolphinDOS 3, die Bänke 5 und 6 SpeedDos26 und die Bänke 7 und 8 wieder das Commodore-DOS. JiffyDOS ist in keiner Vorlage enthalten; für ein eigenes, lizenziertes JiffyDOS-ROM ist Bank 7 empfohlen.
 - Technische Einzelheiten: [docs/de/c1571-firmware.md](docs/de/c1571-firmware.md).
 
 #### Takt der 1571, Schnelllader und 1541-Floppycode

@@ -15,11 +15,16 @@ doppelseitige Disketten.
 
 | Befehl | EPROM-Offset | Inhalt |
 |---|---|---|
-| `1@RNROM` | `$00000` | CBM DOS V3.1 1571CR (318047-01) |
-| `2@RNROM` | `$10000` | CBM DOS V3.0 1571 |
+| `1@RNROM`, `2@RNROM` | `$00000`, `$10000` | Commodore-DOS 1571CR (318047-01) |
 | `3@RNROM` | `$20000` | DolphinDOS 3 1571 (Original) |
 | `4@RNROM` | `$30000` | **C1571DolphinDos26** (bisher DolphinDos25 1571) |
-| `5@RNROM` … `8@RNROM` | `$40000` … `$70000` | JiffyDOS 6.0 1571 |
+| `5@RNROM`, `6@RNROM` | `$40000`, `$50000` | SpeedDos26 für die 1571 (`C1571CRSpeedDOS26.bin`) |
+| `7@RNROM`, `8@RNROM` | `$60000`, `$70000` | Commodore-DOS 1571CR (318047-01) |
+
+Das ist die Belegung der Vorlage `C1571_C128DCR_29F040.BIN`. Die Vorlage für die
+externe 1571, `C1571_29F040.BIN`, ist gleich aufgebaut und enthält statt des
+1571CR-DOS das Commodore-DOS der 1571 (310654-05). JiffyDOS ist in keiner Vorlage
+enthalten; für ein eigenes, lizenziertes JiffyDOS-ROM ist Bank 7 empfohlen.
 
 Speicher des Laufwerks (Adressdecoder ATF16V8 „V3_0PIA_1571“, für alle Bänke
 gleich, EPROM-Offset = CPU-Adresse):
