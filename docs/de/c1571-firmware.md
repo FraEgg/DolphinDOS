@@ -53,7 +53,7 @@ gleich, EPROM-Offset = CPU-Adresse):
 |---|---|
 | `CDR1` / `CDR2` | Diskette (Spur 1–35, 40 automatisch) in RAM-Slot 1 bzw. 2 lesen |
 | `CDR1+` / `CDR2+` | immer 40 Spuren lesen (nur 1541-Modus) |
-| `CDW1` / `CDW2` | RAM-Slot auf Diskette schreiben |
+| `CDW1` / `CDW2` | RAM-Slot auf Diskette schreiben (nur, wenn er gefüllt wurde) |
 | **`CDRD`** | **doppelseitige Diskette** lesen: Seite 0 → Slot 1, Seite 1 → Slot 2 |
 | **`CDWD`** | beide Slots auf eine doppelseitige Diskette schreiben |
 | `CDM1` / `CDM2` | RAM-Disk: Laufwerk 8 arbeitet aus Slot 1 bzw. 2 |
@@ -63,6 +63,18 @@ gleich, EPROM-Offset = CPU-Adresse):
 Wie bei der 1541: Spur 18 im Write-back während CDW, CDW ohne Vorlesen der
 Zielspur, XQ/XZ (Schnellladen/-speichern) direkt aus/in die RAM-Disk, die
 RAM-Disk übersteht einen Laufwerks-Reset.
+
+**CDW-Sperre:** `CDW1`, `CDW2` und `CDWD` melden `74,DRIVE NOT READY`, solange das
+Ziel nicht gefüllt wurde (CDR, API/MS-FASTCOPY oder `N:name,id` auf der RAM-Disk).
+Die Kennung `ms_isd71` hält fest, dass beide Slots EINE doppelseitige Diskette
+enthalten (CDRD, API Seite 3, `N:` unter CDMD): Nur dann arbeiten CDWD und CDMD;
+CDW2 und CDM2 gelten dabei als nicht gefüllt. Wird eine Hälfte neu gelesen, ist
+die doppelseitige Diskette ungültig. Eine nicht gefüllte RAM-Disk verhält sich wie
+unformatiert. Nach einem Kaltstart ist das RAM leer (`ms_reset`).
+
+**Validate/Scratch:** Lesejobs für die Spur im Track-Cache werden ohne Kopffahrt
+bedient (`ms_quecache`, `ms_rdfail`). Das Validate fährt nicht mehr nach jeder
+Datei zur Spur 18 zurück und ist etwa 15 % schneller (D64 und D71).
 
 Für CDRD/CDWD/CDMD stellt das Addon DolphinDOS in den 1571-Modus
 (`$6005 = $12`: maxtrk 71, Spur 36–70 auf der Rückseite) und danach wieder

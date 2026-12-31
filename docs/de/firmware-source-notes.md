@@ -114,6 +114,16 @@ Deutungen sind mit „(vermutlich)“ markiert.
 - RAM-Bänke: Die Banknummer wird bei CRB-Bit 2 = 0 in DDRB (`$5002`)
   geschrieben. Wegen der Pull-ups an PB0–5 gilt: logische Bank n = physische
   Bank 63−n. Logische Bank 0 ist das Arbeits-RAM von DolphinDOS.
+- CDW-Sperre: `CDW1`/`CDW2` schreiben nur eine Seite, die gefüllt wurde (CDR,
+  API/MS-FASTCOPY oder `N:name,id` auf der RAM-Disk); sonst `74,DRIVE NOT READY`.
+  Eine nicht gefüllte Seite verhält sich als RAM-Disk wie unformatiert
+  (Directory 74, `N:name` ohne ID 21). Die RAM-Disk schließt Fehler selbst ab,
+  statt in die Wiederholung des DOS zu laufen (die griffe auf die Diskette zu).
+- Validate/Scratch: Lesejobs für die Spur im Track-Cache werden bedient, auch
+  wenn der Kopf auf einer anderen Spur steht (`ms_quecache` in `addon/fast.s`).
+  Das Validate fährt dadurch nicht mehr nach jeder Datei zur Spur 18 zurück
+  (11 → ca. 9,6 s). Liefert der Cache den Sektor nicht, fährt `ms_rdfail` den
+  Kopf hin, und das DOS liest selbst. Gilt für DD26, DD26DD2 und DD26UL.
 - ROM-Prüfsumme wie im Original (DD26, wieder eingeschaltet): Der Reset summiert
   `$E000-$FFFF` (Soll `$E0`) und `$C000-$DFFF` (Soll `$C0`); stimmt eine nicht,
   blinkt das Laufwerk den Fehler. Die Abgleichbytes `$FEE6` (echksm) und `$C000`

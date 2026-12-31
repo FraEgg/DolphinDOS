@@ -54,7 +54,7 @@ EPROM offset = CPU address):
 |---|---|
 | `CDR1` / `CDR2` | read disk (tracks 1–35, 40 automatically) into RAM slot 1 or 2 |
 | `CDR1+` / `CDR2+` | always read 40 tracks (1541 mode only) |
-| `CDW1` / `CDW2` | write RAM slot to disk |
+| `CDW1` / `CDW2` | write RAM slot to disk (only if it has been filled) |
 | **`CDRD`** | read a **double-sided disk**: side 0 → slot 1, side 1 → slot 2 |
 | **`CDWD`** | write both slots to a double-sided disk |
 | `CDM1` / `CDM2` | RAM disk: drive 8 works from slot 1 or 2 |
@@ -64,6 +64,18 @@ EPROM offset = CPU address):
 As on the 1541: track 18 in write-back during CDW, CDW without pre-reading the
 target track, XQ/XZ (fast load/save) directly from/to the RAM disk, the RAM
 disk survives a drive reset.
+
+**CDW lock:** `CDW1`, `CDW2` and `CDWD` report `74,DRIVE NOT READY` as long as the
+target has not been filled (CDR, API/MS-FASTCOPY or `N:name,id` on the RAM disk).
+The flag `ms_isd71` records that both slots hold ONE double-sided disk
+(CDRD, API side 3, `N:` under CDMD): only then do CDWD and CDMD work;
+CDW2 and CDM2 then count as not filled. If one half is read again, the
+double-sided disk is invalid. A RAM disk that has not been filled behaves like an
+unformatted disk. After a cold start the RAM is empty (`ms_reset`).
+
+**Validate/scratch:** read jobs for the track in the track cache are served without
+moving the head (`ms_quecache`, `ms_rdfail`). Validate no longer returns to
+track 18 after every file and is about 15 % faster (D64 and D71).
 
 For CDRD/CDWD/CDMD the addon switches DolphinDOS to 1571 mode
 (`$6005 = $12`: maxtrk 71, tracks 36–70 on the back side) and back afterwards –
