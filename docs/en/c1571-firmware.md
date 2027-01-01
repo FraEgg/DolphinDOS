@@ -184,6 +184,7 @@ The reconstruction itself is byte-identical at tag `referenz-2026-11-10`
     tests/t_d71.py  <eprom> 3     # CDRD/CDWD, CDMD, API side 3 (NOAPI=1 shorter)
     tests/t_c64.py  <eprom> 3     # C64 mode (x128 -go64) with C64DolphinDos26
     tests/t_api.py  <eprom> 3     # API one by one (GO64=1 for C64 mode)
+    tests/t_offbytes.py <eprom> 3 # off bytes $00 $00 after the checksum after CDW1 (MS_GO64=1: C64 mode)
     tests/ms_tools_1571.py build/dd26_1571.bin test_fastcopy.py on
                                   # MS-Tools tests unchanged, x128 -go64 + 1571CR
 

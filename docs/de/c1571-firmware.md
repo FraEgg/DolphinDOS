@@ -183,6 +183,7 @@ Die Rekonstruktion selbst ist mit Tag `referenz-2026-11-10` byte-identisch
     tests/t_d71.py  <eprom> 3     # CDRD/CDWD, CDMD, API Seite 3 (NOAPI=1 kürzer)
     tests/t_c64.py  <eprom> 3     # C64-Modus (x128 -go64) mit C64DolphinDos26
     tests/t_api.py  <eprom> 3     # API einzeln (GO64=1 für den C64-Modus)
+    tests/t_offbytes.py <eprom> 3 # Füllbytes $00 $00 hinter der Prüfsumme nach CDW1 (MS_GO64=1: C64-Modus)
     tests/ms_tools_1571.py build/dd26_1571.bin test_fastcopy.py on
                                   # MS-Tools-Tests unverändert, x128 -go64 + 1571CR
 
