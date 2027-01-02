@@ -18,6 +18,7 @@ tagged with one language lagging behind. --check only reports and changes nothin
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -28,10 +29,21 @@ import tempfile
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
 
+def search_path(start):
+    """Folders to look in for the project folder: $MS_PROJ first, then the parents of the
+    real location of this repository, then the parents of the path the script was called
+    by - the repository may be reached through a symlink (<root>/Git -> another disk)."""
+    if os.environ.get('MS_PROJ'):
+        yield pathlib.Path(os.environ['MS_PROJ'])
+    yield from start.parents
+    called = os.path.join(os.environ.get('PWD') or os.getcwd(), sys.argv[0])
+    yield from pathlib.Path(os.path.normpath(called)).parents
+
+
 def find_root(start):
     """Project folder: the first parent with Builds and dd26 (the repository lives in
     Git/DolphinDOS; this also works from a worktree below .claude/worktrees)."""
-    for d in start.parents:
+    for d in search_path(start):
         if (d / 'Builds').is_dir() and (d / 'dd26').is_dir():
             return d
     return start.parent
